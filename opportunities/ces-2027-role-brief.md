@@ -24,8 +24,10 @@ In the team's **existing private member discussion**, send the coordinator only 
 
 | Role | Window | State today | What moves the state |
 |---|---|---|---|
-| Route research | Pre-show / async | Unconfirmed | Coordinator and volunteer agree privately on the artifact and deadline. |
+| Exhibitor research | Pre-show / async | Unconfirmed | Coordinator and volunteer agree privately on the route artifact and deadline. |
 | Rehearsal | Pre-show / remote | Unconfirmed | Volunteer accepts a specific device or fallback check. |
-| Logistics / materials / notes | Before, during or after, by task | Unconfirmed | Track each role separately when an offer arrives. |
+| Schedule and lodging research | Pre-show / async | Unconfirmed | Volunteer accepts the public-source logistics task privately. |
+| Materials proofreading | Pre-print / remote | Unconfirmed | Volunteer accepts a proof and deadline privately. |
+| Notes and follow-up editing | After a session / async | Unconfirmed | Volunteer accepts a public-safe digest and handoff privately. |
 
 An offer is not placement. Publish only role + broad window + `unconfirmed`, `covered` or `needs handoff`, when safe to aggregate. Never publish the roster or exact travel/sleep windows. If a volunteer withdraws, remove the coverage claim; move the task to async, send it back to the receiver, or leave it unstaffed. Do not assign a substitute without their agreement. [Volunteer workflow PR #1](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/1) is a proposal, not an installed intake service.
