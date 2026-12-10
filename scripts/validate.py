@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Team descriptions are copied from GitHub, where some name the people who lead the team.
 # The public directory must not export them (docs/operators.md).
 LEAD_NAME = re.compile(
-    r"\b(?:initial\s+|interim\s+|co-?)?leads?\s*[:\u2013\u2014-]"   # "Lead: x", "Leads - x", "Co-lead: x"
+    r"\b(?:initial\s+|interim\s+|co-?)?leads?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leads are x"
     r"|\bled\s+by\b"                                                    # "Led by x"
-    r"|\b(?:owners?|contacts?|point\s+of\s+contact|poc)\s*:"          # "Owner: x", "Contact: x"
+    r"|\b(?:owners?|contacts?|point\s+of\s+contact|poc)\s*(?:[:\u2013\u2014-]|(?:is|are)\b)"  # "Owner - x"
     r"|(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*",                           # "@login" (not an e-mail or "Folding@home")
     re.I,
 )
