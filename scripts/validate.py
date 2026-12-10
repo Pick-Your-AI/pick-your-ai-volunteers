@@ -46,6 +46,8 @@ def validate():
     validate_authority(policy, ids)
     # Prevent accidentally exporting internal-directory or application fields.
     assert 'internal-discussion' not in json.dumps(d)
+    # Team descriptions are copied from GitHub; never export the people they name as leads.
+    assert not any(re.search(r'\bleads?\b[^.:]*:', t['description'], re.I) for t in d['teams']), 'Team description names a lead: strip it before export'
     for page in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', * (ROOT / 'docs').glob('*.md')]:
         for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
             if '://' not in target and not target.startswith('#'):

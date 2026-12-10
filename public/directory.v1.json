@@ -1347,7 +1347,7 @@
       "kind": "team",
       "id": "team-20421771",
       "name": "Lead Maintainers - AI Applications",
-      "description": "Lead maintainers for AI Applications. Repository administration is scoped to pick-your-ai-applications. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for AI Applications. Repository administration is scoped to pick-your-ai-applications.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-applications",
@@ -1370,7 +1370,7 @@
       "kind": "team",
       "id": "team-20421768",
       "name": "Lead Maintainers - AI Builder",
-      "description": "Lead maintainers for builder. Repository administration is scoped to pick-your-ai-research. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for builder. Repository administration is scoped to pick-your-ai-research.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-builder",
@@ -1393,7 +1393,7 @@
       "kind": "team",
       "id": "team-20421770",
       "name": "Lead Maintainers - AI Papers & Index",
-      "description": "Lead maintainers for ai-papers-index. Repository administration is scoped to pick-your-ai-papers. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for ai-papers-index. Repository administration is scoped to pick-your-ai-papers.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-papers-index",
@@ -1462,7 +1462,7 @@
       "kind": "team",
       "id": "team-20421773",
       "name": "Lead Maintainers - Catalog Pipeline",
-      "description": "Lead maintainers for catalog-pipeline. Repository administration is scoped to pick-your-ai-catalog-pipeline. Lead: oxferd (oxfern).",
+      "description": "Lead maintainers for catalog-pipeline. Repository administration is scoped to pick-your-ai-catalog-pipeline.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-catalog-pipeline",
@@ -1554,7 +1554,7 @@
       "kind": "team",
       "id": "team-20421774",
       "name": "Lead Maintainers - Datasets & Benchmarks",
-      "description": "Lead maintainers for datasets-benchmarks. Repository administration is scoped to pick-your-ai-datasets. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for datasets-benchmarks. Repository administration is scoped to pick-your-ai-datasets.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-datasets-benchmarks",
@@ -1577,7 +1577,7 @@
       "kind": "team",
       "id": "team-20422282",
       "name": "Lead Maintainers - Education",
-      "description": "Lead maintainers for Education, training and learning. Leads: PUSHINGSQUARES and c666agent666.",
+      "description": "Lead maintainers for Education, training and learning.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-education",
@@ -1739,7 +1739,7 @@
       "kind": "team",
       "id": "team-21006925",
       "name": "Lead Maintainers - Marketing",
-      "description": "Lead maintainers for the Pick Your AI marketing repository. Marketing lead: appletechie.",
+      "description": "Lead maintainers for the Pick Your AI marketing repository.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-marketing",
