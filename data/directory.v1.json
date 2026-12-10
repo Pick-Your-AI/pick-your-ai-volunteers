@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "verified_at": "2026-10-30T05:00:41.518730+00:00",
+  "verified_at": "2026-12-10T15:18:47.375596+00:00",
   "teams": [
     {
       "kind": "team",
@@ -12,7 +12,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-applications",
         "id": 20398335
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-applications"
       ],
@@ -36,7 +36,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-developer-data-tools",
         "id": 20423761
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-developer-data-tools"
       ],
@@ -57,7 +57,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-enterprise-industry-applications",
         "id": 20423765
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-enterprise-industry-applications"
       ],
@@ -78,7 +78,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-personal-productivity-creative-tools",
         "id": 20423759
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-personal-productivity-creative-tools"
       ],
@@ -99,7 +99,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-product-verification-comparisons",
         "id": 20423767
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-applications-product-verification-comparisons"
       ],
@@ -120,7 +120,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder",
         "id": 20184179
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder"
       ],
@@ -143,7 +143,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-compatibility-cost",
         "id": 20423826
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-compatibility-cost"
       ],
@@ -164,7 +164,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-knowledge-retrieval",
         "id": 20423823
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-knowledge-retrieval"
       ],
@@ -185,7 +185,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-models-providers",
         "id": 20423822
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-models-providers"
       ],
@@ -206,7 +206,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-training-fine-tuning",
         "id": 20423825
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-training-fine-tuning"
       ],
@@ -227,7 +227,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-workloads-architecture",
         "id": 20423819
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-builder-workloads-architecture"
       ],
@@ -248,7 +248,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index",
         "id": 20398339
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index"
       ],
@@ -272,7 +272,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-evidence-reproducibility",
         "id": 20423773
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-evidence-reproducibility"
       ],
@@ -293,7 +293,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-publication-rights-editorial-review",
         "id": 20423774
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-publication-rights-editorial-review"
       ],
@@ -314,7 +314,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-scholarly-discovery-indexing",
         "id": 20423768
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-scholarly-discovery-indexing"
       ],
@@ -335,7 +335,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-taxonomy-knowledge-graph",
         "id": 20423770
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/ai-papers-index-taxonomy-knowledge-graph"
       ],
@@ -356,7 +356,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/android",
         "id": 20166812
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/android"
       ],
@@ -379,7 +379,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/android-backend-integrations",
         "id": 20423806
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/android-backend-integrations"
       ],
@@ -400,7 +400,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/android-platform-quality",
         "id": 20423808
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/android-platform-quality"
       ],
@@ -421,7 +421,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/android-ui-ux",
         "id": 20423804
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/android-ui-ux"
       ],
@@ -442,7 +442,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/apple-ios",
         "id": 20166920
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/apple-ios"
       ],
@@ -465,7 +465,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-backend-integrations",
         "id": 20423801
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-backend-integrations"
       ],
@@ -486,7 +486,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-platform-quality",
         "id": 20423803
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-platform-quality"
       ],
@@ -507,7 +507,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-ui-ux",
         "id": 20423800
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/apple-ios-ui-ux"
       ],
@@ -528,7 +528,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline",
         "id": 20398347
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline"
       ],
@@ -552,7 +552,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-identity-normalization",
         "id": 20423781
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-identity-normalization"
       ],
@@ -573,7 +573,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-publishing-consumer-integration",
         "id": 20423784
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-publishing-consumer-integration"
       ],
@@ -594,7 +594,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-sources-connectors",
         "id": 20423777
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-sources-connectors"
       ],
@@ -615,7 +615,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-validation-freshness",
         "id": 20423782
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/catalog-pipeline-validation-freshness"
       ],
@@ -636,7 +636,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents",
         "id": 20421513
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents"
       ],
@@ -659,7 +659,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-deployment-observability",
         "id": 20423751
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-deployment-observability"
       ],
@@ -680,7 +680,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-provider-integrations",
         "id": 20423744
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-provider-integrations"
       ],
@@ -701,7 +701,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-runtime-orchestration",
         "id": 20423746
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-runtime-orchestration"
       ],
@@ -722,7 +722,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-security-evaluation",
         "id": 20423749
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-security-evaluation"
       ],
@@ -743,7 +743,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-tools-mcp-memory",
         "id": 20423747
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/cloud-agents-tools-mcp-memory"
       ],
@@ -764,7 +764,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard",
         "id": 20167030
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard"
       ],
@@ -787,7 +787,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-backend-metrics",
         "id": 20423593
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-backend-metrics"
       ],
@@ -808,7 +808,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-platform-integrity",
         "id": 20423595
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-platform-integrity"
       ],
@@ -829,12 +829,35 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-ui-ux",
         "id": 20423589
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/contributor-leaderboard-ui-ux"
       ],
       "parent_team_id": "team-20167030",
       "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982473",
+      "name": "Data Quality",
+      "description": "Contributors to pick-your-ai-data-quality: verification, rules, coverage and measurements.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/data-quality",
+        "id": 20982473
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/data-quality"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1481588537"
+      ],
       "project_ids": [],
       "membership_observation": "members_present",
       "operational_ownership": "unknown",
@@ -850,7 +873,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks",
         "id": 20398330
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks"
       ],
@@ -874,7 +897,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-benchmarks-evaluation-integrity",
         "id": 20423758
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-benchmarks-evaluation-integrity"
       ],
@@ -895,7 +918,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-dataset-quality-documentation",
         "id": 20423757
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-dataset-quality-documentation"
       ],
@@ -916,7 +939,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-discovery-cataloging",
         "id": 20423752
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-discovery-cataloging"
       ],
@@ -937,7 +960,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-licensing-provenance",
         "id": 20423754
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/datasets-benchmarks-licensing-provenance"
       ],
@@ -958,7 +981,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/early-contributors",
         "id": 20140728
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/early-contributors"
       ],
@@ -968,7 +991,8 @@
         "repo-1422238606",
         "repo-1422874501",
         "repo-1422897313",
-        "repo-1422897390"
+        "repo-1422897390",
+        "repo-1481584837"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -985,7 +1009,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education",
         "id": 20422276
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education"
       ],
@@ -1008,7 +1032,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education-curriculum-learning-paths",
         "id": 20423933
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education-curriculum-learning-paths"
       ],
@@ -1029,7 +1053,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education-learner-support-feedback",
         "id": 20423950
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education-learner-support-feedback"
       ],
@@ -1050,7 +1074,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education-learning-resources",
         "id": 20423945
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education-learning-resources"
       ],
@@ -1071,7 +1095,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education-tutorials-guides",
         "id": 20423936
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education-tutorials-guides"
       ],
@@ -1092,7 +1116,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/education-workshops-training",
         "id": 20423941
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education-workshops-training"
       ],
@@ -1113,7 +1137,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability",
         "id": 20184167
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability"
       ],
@@ -1137,7 +1161,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-donated-compute-services",
         "id": 20423795
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-donated-compute-services"
       ],
@@ -1158,7 +1182,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-grants-applications",
         "id": 20423786
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-grants-applications"
       ],
@@ -1179,7 +1203,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-nonprofit-financial-sustainability",
         "id": 20423798
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-nonprofit-financial-sustainability"
       ],
@@ -1200,7 +1224,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-sponsorships-partnerships",
         "id": 20423793
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability-sponsorships-partnerships"
       ],
@@ -1221,9 +1245,30 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/gpu-compute",
         "id": 20422308
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/gpu-compute"
+      ],
+      "parent_team_id": "team-20422305",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982459",
+      "name": "Hardware",
+      "description": "Contributors to pick-your-ai-hardware, the hardware catalog.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/hardware",
+        "id": 20982459
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/hardware"
       ],
       "parent_team_id": "team-20422305",
       "repository_ids": [],
@@ -1242,13 +1287,14 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/hardware-infrastructure",
         "id": 20422305
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/hardware-infrastructure"
       ],
       "parent_team_id": "team-20136531",
       "repository_ids": [
-        "repo-1421934086"
+        "repo-1421934086",
+        "repo-1481587224"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1265,7 +1311,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/hosting-storage",
         "id": 20422309
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/hosting-storage"
       ],
@@ -1286,7 +1332,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/inference-engines",
         "id": 20422310
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/inference-engines"
       ],
@@ -1301,13 +1347,13 @@
       "kind": "team",
       "id": "team-20421771",
       "name": "Lead Maintainers - AI Applications",
-      "description": "Lead maintainers for AI Applications. Repository administration is scoped to pick-your-ai-applications. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for AI Applications. Repository administration is scoped to pick-your-ai-applications.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-applications",
         "id": 20421771
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-applications"
       ],
@@ -1324,13 +1370,13 @@
       "kind": "team",
       "id": "team-20421768",
       "name": "Lead Maintainers - AI Builder",
-      "description": "Lead maintainers for builder. Repository administration is scoped to pick-your-ai-research. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for builder. Repository administration is scoped to pick-your-ai-research.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-builder",
         "id": 20421768
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-builder"
       ],
@@ -1339,7 +1385,7 @@
         "repo-1421934086"
       ],
       "project_ids": [],
-      "membership_observation": "empty",
+      "membership_observation": "members_present",
       "operational_ownership": "unknown",
       "review_capacity": "unknown"
     },
@@ -1347,13 +1393,13 @@
       "kind": "team",
       "id": "team-20421770",
       "name": "Lead Maintainers - AI Papers & Index",
-      "description": "Lead maintainers for ai-papers-index. Repository administration is scoped to pick-your-ai-papers. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for ai-papers-index. Repository administration is scoped to pick-your-ai-papers.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-papers-index",
         "id": 20421770
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-papers-index"
       ],
@@ -1376,7 +1422,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-android",
         "id": 20423992
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-android"
       ],
@@ -1399,7 +1445,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-apple-ios",
         "id": 20424010
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-apple-ios"
       ],
@@ -1416,13 +1462,13 @@
       "kind": "team",
       "id": "team-20421773",
       "name": "Lead Maintainers - Catalog Pipeline",
-      "description": "Lead maintainers for catalog-pipeline. Repository administration is scoped to pick-your-ai-catalog-pipeline. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for catalog-pipeline. Repository administration is scoped to pick-your-ai-catalog-pipeline.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-catalog-pipeline",
         "id": 20421773
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-catalog-pipeline"
       ],
@@ -1431,7 +1477,7 @@
         "repo-1430404474"
       ],
       "project_ids": [],
-      "membership_observation": "empty",
+      "membership_observation": "members_present",
       "operational_ownership": "unknown",
       "review_capacity": "unknown"
     },
@@ -1445,7 +1491,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-cloud-agents",
         "id": 20421514
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-cloud-agents"
       ],
@@ -1468,7 +1514,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-contributor-leaderboard",
         "id": 20422096
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-contributor-leaderboard"
       ],
@@ -1483,15 +1529,38 @@
     },
     {
       "kind": "team",
+      "id": "team-20982474",
+      "name": "Lead Maintainers - Data Quality",
+      "description": "Lead maintainer for catalog data quality. Repository administration is scoped to pick-your-ai-data-quality; coordinates with Review Leads and the catalog pipeline's validation team.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-data-quality",
+        "id": 20982474
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-data-quality"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1481588537"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
       "id": "team-20421774",
       "name": "Lead Maintainers - Datasets & Benchmarks",
-      "description": "Lead maintainers for datasets-benchmarks. Repository administration is scoped to pick-your-ai-datasets. Initial lead: CompleteDotTech.",
+      "description": "Lead maintainers for datasets-benchmarks. Repository administration is scoped to pick-your-ai-datasets.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-datasets-benchmarks",
         "id": 20421774
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-datasets-benchmarks"
       ],
@@ -1508,19 +1577,43 @@
       "kind": "team",
       "id": "team-20422282",
       "name": "Lead Maintainers - Education",
-      "description": "Lead maintainers for Education, training and learning. Leads: PUSHINGSQUARES and c666agent666.",
+      "description": "Lead maintainers for Education, training and learning.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-education",
         "id": 20422282
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-education"
       ],
       "parent_team_id": "team-20182720",
       "repository_ids": [
         "repo-1439194215"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21025695",
+      "name": "Lead Maintainers - Education Repository",
+      "description": "Lead maintainers for pick-your-ai-education. Repository maintenance is scoped to pick-your-ai-education.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-education-repository",
+        "id": 21025695
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-education-repository"
+      ],
+      "parent_team_id": null,
+      "repository_ids": [
+        "repo-1439194215",
+        "repo-1439241566"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1537,13 +1630,36 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-funding-grants-sustainability",
         "id": 20284775
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-funding-grants-sustainability"
       ],
       "parent_team_id": "team-20136531",
       "repository_ids": [
         "repo-1424960984"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982461",
+      "name": "Lead Maintainers - Hardware",
+      "description": "Lead maintainer for the hardware catalog. Repository administration is scoped to pick-your-ai-hardware; coordinates with Lead Maintainers - Hardware & Infrastructure.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-hardware",
+        "id": 20982461
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-hardware"
+      ],
+      "parent_team_id": "team-20422305",
+      "repository_ids": [
+        "repo-1481587224"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1560,7 +1676,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-hardware-infrastructure",
         "id": 20422306
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-hardware-infrastructure"
       ],
@@ -1583,7 +1699,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-main-website",
         "id": 20423968
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-main-website"
       ],
@@ -1606,13 +1722,59 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-market-competitive-intelligence",
         "id": 20398066
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-market-competitive-intelligence"
       ],
       "parent_team_id": "team-20136531",
       "repository_ids": [
         "repo-1437739257"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21006925",
+      "name": "Lead Maintainers - Marketing",
+      "description": "Lead maintainers for the Pick Your AI marketing repository.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-marketing",
+        "id": 21006925
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-marketing"
+      ],
+      "parent_team_id": "team-20182720",
+      "repository_ids": [
+        "repo-1483008024"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20999779",
+      "name": "Lead Maintainers - Meeting Transcriptions Pipeline",
+      "description": "Lead maintainers for the meeting transcriptions pipeline repository.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-meeting-transcriptions-pipeline",
+        "id": 20999779
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-meeting-transcriptions-pipeline"
+      ],
+      "parent_team_id": null,
+      "repository_ids": [
+        "repo-1439241566"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1629,7 +1791,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-mobile-apps",
         "id": 20191293
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-mobile-apps"
       ],
@@ -1653,7 +1815,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-research",
         "id": 20191279
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-research"
       ],
@@ -1665,7 +1827,103 @@
         "repo-1430404173",
         "repo-1430404474",
         "repo-1431120964",
-        "repo-1437739257"
+        "repo-1437739257",
+        "repo-1481586300",
+        "repo-1481587224",
+        "repo-1481588537"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982450",
+      "name": "Lead Maintainers - Schema",
+      "description": "Lead maintainers for the catalog database schema. Repository administration is scoped to pick-your-ai-schema; contract changes coordinate with pick-your-ai-research #40.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-schema",
+        "id": 20982450
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-schema"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1481586300"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21019812",
+      "name": "Lead Maintainers - Universal Asset Discovery",
+      "description": "Lead maintainers with repository maintenance access scoped to universal-asset-discovery.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-universal-asset-discovery",
+        "id": 21019812
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-universal-asset-discovery"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1484294195"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982419",
+      "name": "Lead Maintainers - Voice Builder",
+      "description": "Lead maintainers for the voice builder. Repository administration is scoped to pick-your-ai-voice-builder; coordinates with Lead Maintainers - Websites.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-voice-builder",
+        "id": 20982419
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-voice-builder"
+      ],
+      "parent_team_id": "team-20169020",
+      "repository_ids": [
+        "repo-1481584837"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21025696",
+      "name": "Lead Maintainers - Volunteers",
+      "description": "Lead maintainers for pick-your-ai-volunteers. Repository maintenance is scoped to pick-your-ai-volunteers.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-volunteers",
+        "id": 21025696
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-volunteers"
+      ],
+      "parent_team_id": null,
+      "repository_ids": [
+        "repo-1439241566",
+        "repo-1439294441"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1682,14 +1940,15 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-websites",
         "id": 20172997
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-websites"
       ],
       "parent_team_id": "team-20169020",
       "repository_ids": [
         "repo-1422238606",
-        "repo-1422874501"
+        "repo-1422874501",
+        "repo-1481584837"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1706,7 +1965,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/main-website",
         "id": 20166984
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/main-website"
       ],
@@ -1729,7 +1988,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/main-website-backend-integrations",
         "id": 20423580
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/main-website-backend-integrations"
       ],
@@ -1750,7 +2009,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/main-website-platform-quality",
         "id": 20423583
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/main-website-platform-quality"
       ],
@@ -1771,7 +2030,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/main-website-ui-ux",
         "id": 20423578
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/main-website-ui-ux"
       ],
@@ -1779,6 +2038,527 @@
       "repository_ids": [],
       "project_ids": [],
       "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045092",
+      "name": "Maintainers - AI Applications",
+      "description": "Maintainers for AI Applications: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-applications",
+        "id": 21045092
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-applications"
+      ],
+      "parent_team_id": "team-20398335",
+      "repository_ids": [
+        "repo-1430403712"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045093",
+      "name": "Maintainers - AI Builder",
+      "description": "Maintainers for AI Builder: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-builder",
+        "id": 21045093
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-builder"
+      ],
+      "parent_team_id": "team-20184179",
+      "repository_ids": [
+        "repo-1421934086"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045094",
+      "name": "Maintainers - AI Papers & Index",
+      "description": "Maintainers for AI Papers & Index: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-papers-index",
+        "id": 21045094
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-ai-papers-index"
+      ],
+      "parent_team_id": "team-20398339",
+      "repository_ids": [
+        "repo-1430404173"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045095",
+      "name": "Maintainers - Android",
+      "description": "Maintainers for Android: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-android",
+        "id": 21045095
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-android"
+      ],
+      "parent_team_id": "team-20166812",
+      "repository_ids": [
+        "repo-1422897313"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045096",
+      "name": "Maintainers - Apple/iOS",
+      "description": "Maintainers for Apple/iOS: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-apple-ios",
+        "id": 21045096
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-apple-ios"
+      ],
+      "parent_team_id": "team-20166920",
+      "repository_ids": [
+        "repo-1422897390"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045097",
+      "name": "Maintainers - Catalog Pipeline",
+      "description": "Maintainers for Catalog Pipeline: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-catalog-pipeline",
+        "id": 21045097
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-catalog-pipeline"
+      ],
+      "parent_team_id": "team-20398347",
+      "repository_ids": [
+        "repo-1430404474"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045098",
+      "name": "Maintainers - Cloud Agents",
+      "description": "Maintainers for Cloud Agents: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-cloud-agents",
+        "id": 21045098
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-cloud-agents"
+      ],
+      "parent_team_id": "team-20421513",
+      "repository_ids": [
+        "repo-1439072266"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045099",
+      "name": "Maintainers - Contributor Leaderboard",
+      "description": "Maintainers for Contributor Leaderboard: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-contributor-leaderboard",
+        "id": 21045099
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-contributor-leaderboard"
+      ],
+      "parent_team_id": "team-20167030",
+      "repository_ids": [
+        "repo-1422874501"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045100",
+      "name": "Maintainers - Data Quality",
+      "description": "Maintainers for Data Quality: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-data-quality",
+        "id": 21045100
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-data-quality"
+      ],
+      "parent_team_id": "team-20982473",
+      "repository_ids": [
+        "repo-1481588537"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045101",
+      "name": "Maintainers - Datasets & Benchmarks",
+      "description": "Maintainers for Datasets & Benchmarks: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-datasets-benchmarks",
+        "id": 21045101
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-datasets-benchmarks"
+      ],
+      "parent_team_id": "team-20398330",
+      "repository_ids": [
+        "repo-1431120964"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045102",
+      "name": "Maintainers - Education",
+      "description": "Maintainers for Education: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-education",
+        "id": 21045102
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-education"
+      ],
+      "parent_team_id": "team-20422276",
+      "repository_ids": [
+        "repo-1439194215"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045103",
+      "name": "Maintainers - Funding, Grants & Sustainability",
+      "description": "Maintainers for Funding, Grants & Sustainability: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-funding-grants-sustainability",
+        "id": 21045103
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-funding-grants-sustainability"
+      ],
+      "parent_team_id": "team-20184167",
+      "repository_ids": [
+        "repo-1424960984"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045104",
+      "name": "Maintainers - GPU & Compute",
+      "description": "Maintainers for GPU & Compute: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-gpu-compute",
+        "id": 21045104
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-gpu-compute"
+      ],
+      "parent_team_id": "team-20422308",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045106",
+      "name": "Maintainers - Hardware",
+      "description": "Maintainers for Hardware: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-hardware",
+        "id": 21045106
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-hardware"
+      ],
+      "parent_team_id": "team-20982459",
+      "repository_ids": [
+        "repo-1481587224"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045107",
+      "name": "Maintainers - Hosting & Storage",
+      "description": "Maintainers for Hosting & Storage: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-hosting-storage",
+        "id": 21045107
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-hosting-storage"
+      ],
+      "parent_team_id": "team-20422309",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045108",
+      "name": "Maintainers - Inference Engines",
+      "description": "Maintainers for Inference Engines: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-inference-engines",
+        "id": 21045108
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-inference-engines"
+      ],
+      "parent_team_id": "team-20422310",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045110",
+      "name": "Maintainers - Main Website",
+      "description": "Maintainers for Main Website: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-main-website",
+        "id": 21045110
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-main-website"
+      ],
+      "parent_team_id": "team-20166984",
+      "repository_ids": [
+        "repo-1422238606"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045112",
+      "name": "Maintainers - Market & Competitive Intelligence",
+      "description": "Maintainers for Market & Competitive Intelligence: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-market-competitive-intelligence",
+        "id": 21045112
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-market-competitive-intelligence"
+      ],
+      "parent_team_id": "team-20184157",
+      "repository_ids": [
+        "repo-1437739257"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045114",
+      "name": "Maintainers - Marketing",
+      "description": "Maintainers for Marketing: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-marketing",
+        "id": 21045114
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-marketing"
+      ],
+      "parent_team_id": "team-21006908",
+      "repository_ids": [
+        "repo-1483008024"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045115",
+      "name": "Maintainers - Meeting Transcriptions Pipeline",
+      "description": "Maintainers for Meeting Transcriptions Pipeline: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-meeting-transcriptions-pipeline",
+        "id": 21045115
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-meeting-transcriptions-pipeline"
+      ],
+      "parent_team_id": "team-20999780",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045117",
+      "name": "Maintainers - Schema",
+      "description": "Maintainers for Schema: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-schema",
+        "id": 21045117
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-schema"
+      ],
+      "parent_team_id": "team-20982449",
+      "repository_ids": [
+        "repo-1481586300"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045118",
+      "name": "Maintainers - Universal Asset Discovery",
+      "description": "Maintainers for Universal Asset Discovery: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-universal-asset-discovery",
+        "id": 21045118
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-universal-asset-discovery"
+      ],
+      "parent_team_id": "team-21019811",
+      "repository_ids": [
+        "repo-1484294195"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21045119",
+      "name": "Maintainers - Voice Builder",
+      "description": "Maintainers for Voice Builder: review, merge and triage",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/maintainers-voice-builder",
+        "id": 21045119
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/maintainers-voice-builder"
+      ],
+      "parent_team_id": "team-20982418",
+      "repository_ids": [
+        "repo-1481584837"
+      ],
+      "project_ids": [],
+      "membership_observation": "empty",
       "operational_ownership": "unknown",
       "review_capacity": "unknown"
     },
@@ -1792,7 +2572,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence",
         "id": 20184157
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence"
       ],
@@ -1816,7 +2596,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-competitors-positioning",
         "id": 20423809
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-competitors-positioning"
       ],
@@ -1837,7 +2617,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-customers-demand",
         "id": 20423812
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-customers-demand"
       ],
@@ -1858,7 +2638,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-pricing-business-models",
         "id": 20423813
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-pricing-business-models"
       ],
@@ -1879,11 +2659,55 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-product-strategy-validation",
         "id": 20423815
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/market-competitive-intelligence-product-strategy-validation"
       ],
       "parent_team_id": "team-20184157",
+      "repository_ids": [],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21006908",
+      "name": "Marketing",
+      "description": "Contributors working on the Pick Your AI brand, social media, public relations, campaigns, community, and events.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/marketing",
+        "id": 21006908
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/marketing"
+      ],
+      "parent_team_id": "team-20182720",
+      "repository_ids": [
+        "repo-1483008024"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20999780",
+      "name": "Meeting Transcriptions Pipeline",
+      "description": "Contributors to the meeting transcriptions pipeline.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/meeting-transcriptions-pipeline",
+        "id": 20999780
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/meeting-transcriptions-pipeline"
+      ],
+      "parent_team_id": null,
       "repository_ids": [],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1900,7 +2724,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/mobile-apps",
         "id": 20182744
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/mobile-apps"
       ],
@@ -1924,7 +2748,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/organization-maintainers",
         "id": 20182720
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/organization-maintainers"
       ],
@@ -1940,7 +2764,12 @@
         "repo-1430404173",
         "repo-1430404474",
         "repo-1431120964",
-        "repo-1437739257"
+        "repo-1437739257",
+        "repo-1439241566",
+        "repo-1481584837",
+        "repo-1481586300",
+        "repo-1481587224",
+        "repo-1481588537"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -1957,7 +2786,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/research",
         "id": 20136531
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/research"
       ],
@@ -1985,7 +2814,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/research-maintainers",
         "id": 20198473
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/research-maintainers"
       ],
@@ -1996,7 +2825,10 @@
         "repo-1430404173",
         "repo-1430404474",
         "repo-1431120964",
-        "repo-1437739257"
+        "repo-1437739257",
+        "repo-1481586300",
+        "repo-1481587224",
+        "repo-1481588537"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -2013,7 +2845,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/review-leads",
         "id": 20424197
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/review-leads"
       ],
@@ -2031,7 +2863,81 @@
         "repo-1431120964",
         "repo-1437739257",
         "repo-1439072266",
-        "repo-1439194215"
+        "repo-1439194215",
+        "repo-1439241566",
+        "repo-1481584837",
+        "repo-1481586300",
+        "repo-1481587224",
+        "repo-1481588537"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982449",
+      "name": "Schema",
+      "description": "Contributors to pick-your-ai-schema, the catalog database design.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/schema",
+        "id": 20982449
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/schema"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1481586300"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-21019811",
+      "name": "Universal Asset Discovery",
+      "description": "Contributors to universal-asset-discovery, the cross-platform hardware and software asset discovery platform.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/universal-asset-discovery",
+        "id": 21019811
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/universal-asset-discovery"
+      ],
+      "parent_team_id": "team-20136531",
+      "repository_ids": [
+        "repo-1484294195"
+      ],
+      "project_ids": [],
+      "membership_observation": "members_present",
+      "operational_ownership": "unknown",
+      "review_capacity": "unknown"
+    },
+    {
+      "kind": "team",
+      "id": "team-20982418",
+      "name": "Voice Builder",
+      "description": "Contributors to pick-your-ai-voice-builder.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/orgs/Pick-Your-AI/teams/voice-builder",
+        "id": 20982418
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/orgs/Pick-Your-AI/teams/voice-builder"
+      ],
+      "parent_team_id": "team-20169020",
+      "repository_ids": [
+        "repo-1481584837"
       ],
       "project_ids": [],
       "membership_observation": "members_present",
@@ -2048,7 +2954,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/teams/websites",
         "id": 20169020
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/websites"
       ],
@@ -2074,7 +2980,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-research",
         "id": 1421934086
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-research"
       ],
@@ -2093,10 +2999,12 @@
         "team-20421768",
         "team-20422305",
         "team-20422306",
-        "team-20424197"
+        "team-20424197",
+        "team-21045093"
       ],
       "project_ids": [
-        "project-PVT_kwDOFHg4Xc4BnUon"
+        "project-PVT_kwDOFHg4Xc4BnUon",
+        "project-PVT_kwDOFHg4Xc4BnViW"
       ]
     },
     {
@@ -2109,7 +3017,7 @@
         "url": "https://github.com/Pick-Your-AI/.github",
         "id": 1422014674
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/.github"
       ],
@@ -2126,7 +3034,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-website",
         "id": 1422238606
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-website"
       ],
@@ -2137,10 +3045,12 @@
         "team-20172997",
         "team-20182720",
         "team-20423968",
-        "team-20424197"
+        "team-20424197",
+        "team-21045110"
       ],
       "project_ids": [
-        "project-PVT_kwDOFHg4Xc4BnX2e"
+        "project-PVT_kwDOFHg4Xc4BnX2e",
+        "project-PVT_kwDOFHg4Xc4BnbMJ"
       ]
     },
     {
@@ -2153,7 +3063,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-leaderboard",
         "id": 1422874501
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-leaderboard"
       ],
@@ -2164,7 +3074,8 @@
         "team-20172997",
         "team-20182720",
         "team-20422096",
-        "team-20424197"
+        "team-20424197",
+        "team-21045099"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BnbgH"
@@ -2180,7 +3091,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-android",
         "id": 1422897313
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-android"
       ],
@@ -2191,7 +3102,8 @@
         "team-20182744",
         "team-20191293",
         "team-20423992",
-        "team-20424197"
+        "team-20424197",
+        "team-21045095"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BnbMJ"
@@ -2207,7 +3119,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-apple",
         "id": 1422897390
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-apple"
       ],
@@ -2218,7 +3130,8 @@
         "team-20182744",
         "team-20191293",
         "team-20424010",
-        "team-20424197"
+        "team-20424197",
+        "team-21045096"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BnbQs"
@@ -2234,7 +3147,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability",
         "id": 1424960984
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability"
       ],
@@ -2244,7 +3157,8 @@
         "team-20191279",
         "team-20198473",
         "team-20284775",
-        "team-20424197"
+        "team-20424197",
+        "team-21045103"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4Bnqgs"
@@ -2260,7 +3174,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-applications",
         "id": 1430403712
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-applications"
       ],
@@ -2271,7 +3185,8 @@
         "team-20198473",
         "team-20398335",
         "team-20421771",
-        "team-20424197"
+        "team-20424197",
+        "team-21045092"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BoUH6"
@@ -2287,7 +3202,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-papers",
         "id": 1430404173
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-papers"
       ],
@@ -2298,7 +3213,8 @@
         "team-20198473",
         "team-20398339",
         "team-20421770",
-        "team-20424197"
+        "team-20424197",
+        "team-21045094"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BoUHz"
@@ -2314,7 +3230,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline",
         "id": 1430404474
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline"
       ],
@@ -2325,7 +3241,8 @@
         "team-20198473",
         "team-20398347",
         "team-20421773",
-        "team-20424197"
+        "team-20424197",
+        "team-21045097"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BoUHM"
@@ -2341,7 +3258,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-datasets",
         "id": 1431120964
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-datasets"
       ],
@@ -2352,7 +3269,8 @@
         "team-20198473",
         "team-20398330",
         "team-20421774",
-        "team-20424197"
+        "team-20424197",
+        "team-21045101"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BoZsU"
@@ -2368,7 +3286,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-market",
         "id": 1437739257
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-market"
       ],
@@ -2378,7 +3296,8 @@
         "team-20191279",
         "team-20198473",
         "team-20398066",
-        "team-20424197"
+        "team-20424197",
+        "team-21045112"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BnViW"
@@ -2388,13 +3307,13 @@
       "kind": "repository",
       "id": "repo-1439072266",
       "name": "pick-your-ai-cloud-agents",
-      "description": "Research home for cloud agent platforms, SDKs, runtimes and architecture across AWS, OpenAI, Anthropic and other providers. Initial organizational setup only.",
+      "description": "Track early research on cloud agent platforms, SDKs, runtimes and architecture across AWS, OpenAI, Anthropic and others.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents",
         "id": 1439072266
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents"
       ],
@@ -2402,7 +3321,8 @@
         "team-20136531",
         "team-20421513",
         "team-20421514",
-        "team-20424197"
+        "team-20424197",
+        "team-21045098"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BpXxK"
@@ -2418,14 +3338,16 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-education",
         "id": 1439194215
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-education"
       ],
       "team_ids": [
         "team-20422276",
         "team-20422282",
-        "team-20424197"
+        "team-20424197",
+        "team-21025695",
+        "team-21045102"
       ],
       "project_ids": [
         "project-PVT_kwDOFHg4Xc4BpYpe"
@@ -2435,17 +3357,23 @@
       "kind": "repository",
       "id": "repo-1439241566",
       "name": "Knowledge-Base",
-      "description": "Description not published",
+      "description": "Collect proposed documentation structures and shared reference notes for the Pick Your AI project.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/Pick-Your-AI/Knowledge-Base",
         "id": 1439241566
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/Knowledge-Base"
       ],
-      "team_ids": [],
+      "team_ids": [
+        "team-20182720",
+        "team-20424197",
+        "team-20999779",
+        "team-21025695",
+        "team-21025696"
+      ],
       "project_ids": []
     },
     {
@@ -2458,14 +3386,190 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers",
         "id": 1439294441
       },
-      "verified_at": "2026-10-30T05:05:17.701534+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/Pick-Your-AI/pick-your-ai-volunteers"
       ],
+      "team_ids": [
+        "team-21025696"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1481584837",
+      "name": "pick-your-ai-voice-builder",
+      "description": "Voice builder for Pick Your AI: a local, voice-driven AI build picker that compares apps, APIs, hosted models, rented GPUs and local hardware.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-voice-builder",
+        "id": 1481584837
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-voice-builder"
+      ],
+      "team_ids": [
+        "team-20140728",
+        "team-20172997",
+        "team-20182720",
+        "team-20424197",
+        "team-20982418",
+        "team-20982419",
+        "team-21045119"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1481586300",
+      "name": "pick-your-ai-schema",
+      "description": "Database schema for the Pick Your AI catalog: Postgres design, migrations and ID decisions, built on the shared contract in pick-your-ai-research.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-schema",
+        "id": 1481586300
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-schema"
+      ],
+      "team_ids": [
+        "team-20182720",
+        "team-20191279",
+        "team-20198473",
+        "team-20424197",
+        "team-20982449",
+        "team-20982450",
+        "team-21045117"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1481587224",
+      "name": "pick-your-ai-hardware",
+      "description": "Hardware catalog for Pick Your AI: GPUs, accelerators, PC parts and complete systems, with specs, prices and measurements, built on the shared contract in pick-your-ai-research.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-hardware",
+        "id": 1481587224
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-hardware"
+      ],
+      "team_ids": [
+        "team-20182720",
+        "team-20191279",
+        "team-20198473",
+        "team-20422305",
+        "team-20424197",
+        "team-20982461",
+        "team-21045106"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1481588537",
+      "name": "pick-your-ai-data-quality",
+      "description": "Data quality for the Pick Your AI catalog: record verification, machine-readable compatibility rules, coverage of every component type, and measurements linked to catalog items.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-data-quality",
+        "id": 1481588537
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-data-quality"
+      ],
+      "team_ids": [
+        "team-20182720",
+        "team-20191279",
+        "team-20198473",
+        "team-20424197",
+        "team-20982473",
+        "team-20982474",
+        "team-21045100"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1481715418",
+      "name": "ai-usage-ledger-skill",
+      "description": "Compile, de-duplicate, price and attribute local AI coding-agent usage into a ledger with a branded dashboard (CompleteTech LLC skill).",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/ai-usage-ledger-skill",
+        "id": 1481715418
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/ai-usage-ledger-skill"
+      ],
       "team_ids": [],
-      "project_ids": [
-        "project-PVT_kwDOFHg4Xc4BpZWN"
-      ]
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1483008024",
+      "name": "pick-your-ai-marketing",
+      "description": "Marketing for Pick Your AI: brand kit, social media, public relations, content, campaigns, community and events.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-marketing",
+        "id": 1483008024
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-marketing"
+      ],
+      "team_ids": [
+        "team-21006908",
+        "team-21006925",
+        "team-21045114"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1484294195",
+      "name": "universal-asset-discovery",
+      "description": "Cross-platform hardware, software, and compute asset discovery using BOINC, Folding@home, Fleet, osquery and native collectors.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/universal-asset-discovery",
+        "id": 1484294195
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/universal-asset-discovery"
+      ],
+      "team_ids": [
+        "team-21019811",
+        "team-21019812",
+        "team-21045118"
+      ],
+      "project_ids": []
+    },
+    {
+      "kind": "repository",
+      "id": "repo-1489264279",
+      "name": "pick-your-ai-brand-kit",
+      "description": "Pick Your AI brand kit: logo, colours, type, voice, and the shared design tokens and CI checks every repo uses.",
+      "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
+      "github": {
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-brand-kit",
+        "id": 1489264279
+      },
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
+      "evidence": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-brand-kit"
+      ],
+      "team_ids": [],
+      "project_ids": []
     }
   ],
   "projects": [
@@ -2479,7 +3583,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/13",
         "id": "PVT_kwDOFHg4Xc4BpYpe"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/13"
       ],
@@ -2489,7 +3593,11 @@
       "team_ids": [
         "team-20422276",
         "team-20422282",
-        "team-20424197"
+        "team-20423933",
+        "team-20423936",
+        "team-20423941",
+        "team-20423945",
+        "team-20423950"
       ]
     },
     {
@@ -2502,7 +3610,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/12",
         "id": "PVT_kwDOFHg4Xc4BpXxK"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/12"
       ],
@@ -2510,10 +3618,13 @@
         "repo-1439072266"
       ],
       "team_ids": [
-        "team-20136531",
         "team-20421513",
         "team-20421514",
-        "team-20424197"
+        "team-20423744",
+        "team-20423746",
+        "team-20423747",
+        "team-20423749",
+        "team-20423751"
       ]
     },
     {
@@ -2526,7 +3637,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/11",
         "id": "PVT_kwDOFHg4Xc4BoZsU"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/11"
       ],
@@ -2534,13 +3645,13 @@
         "repo-1431120964"
       ],
       "team_ids": [
-        "team-20136531",
-        "team-20182720",
         "team-20191279",
-        "team-20198473",
         "team-20398330",
         "team-20421774",
-        "team-20424197"
+        "team-20423752",
+        "team-20423754",
+        "team-20423757",
+        "team-20423758"
       ]
     },
     {
@@ -2553,7 +3664,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/10",
         "id": "PVT_kwDOFHg4Xc4BoUH6"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/10"
       ],
@@ -2561,13 +3672,13 @@
         "repo-1430403712"
       ],
       "team_ids": [
-        "team-20136531",
-        "team-20182720",
         "team-20191279",
-        "team-20198473",
         "team-20398335",
         "team-20421771",
-        "team-20424197"
+        "team-20423759",
+        "team-20423761",
+        "team-20423765",
+        "team-20423767"
       ]
     },
     {
@@ -2580,7 +3691,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/9",
         "id": "PVT_kwDOFHg4Xc4BoUHz"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/9"
       ],
@@ -2588,13 +3699,13 @@
         "repo-1430404173"
       ],
       "team_ids": [
-        "team-20136531",
-        "team-20182720",
         "team-20191279",
-        "team-20198473",
         "team-20398339",
         "team-20421770",
-        "team-20424197"
+        "team-20423768",
+        "team-20423770",
+        "team-20423773",
+        "team-20423774"
       ]
     },
     {
@@ -2607,7 +3718,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/8",
         "id": "PVT_kwDOFHg4Xc4BoUHM"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/8"
       ],
@@ -2615,13 +3726,13 @@
         "repo-1430404474"
       ],
       "team_ids": [
-        "team-20136531",
-        "team-20182720",
         "team-20191279",
-        "team-20198473",
         "team-20398347",
         "team-20421773",
-        "team-20424197"
+        "team-20423777",
+        "team-20423781",
+        "team-20423782",
+        "team-20423784"
       ]
     },
     {
@@ -2634,7 +3745,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/7",
         "id": "PVT_kwDOFHg4Xc4Bnqgs"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/7"
       ],
@@ -2642,12 +3753,12 @@
         "repo-1424960984"
       ],
       "team_ids": [
-        "team-20182720",
         "team-20184167",
-        "team-20191279",
-        "team-20198473",
         "team-20284775",
-        "team-20424197"
+        "team-20423786",
+        "team-20423793",
+        "team-20423795",
+        "team-20423798"
       ]
     },
     {
@@ -2660,7 +3771,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/6",
         "id": "PVT_kwDOFHg4Xc4BnbgH"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/6"
       ],
@@ -2668,13 +3779,11 @@
         "repo-1422874501"
       ],
       "team_ids": [
-        "team-20140728",
         "team-20167030",
-        "team-20169020",
-        "team-20172997",
-        "team-20182720",
         "team-20422096",
-        "team-20424197"
+        "team-20423589",
+        "team-20423593",
+        "team-20423595"
       ]
     },
     {
@@ -2687,7 +3796,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/5",
         "id": "PVT_kwDOFHg4Xc4BnbQs"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/5"
       ],
@@ -2695,13 +3804,12 @@
         "repo-1422897390"
       ],
       "team_ids": [
-        "team-20140728",
         "team-20166920",
-        "team-20182720",
-        "team-20182744",
         "team-20191293",
-        "team-20424010",
-        "team-20424197"
+        "team-20423800",
+        "team-20423801",
+        "team-20423803",
+        "team-20424010"
       ]
     },
     {
@@ -2714,21 +3822,21 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/4",
         "id": "PVT_kwDOFHg4Xc4BnbMJ"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/4"
       ],
       "repository_ids": [
+        "repo-1422238606",
         "repo-1422897313"
       ],
       "team_ids": [
-        "team-20140728",
         "team-20166812",
-        "team-20182720",
-        "team-20182744",
         "team-20191293",
-        "team-20423992",
-        "team-20424197"
+        "team-20423804",
+        "team-20423806",
+        "team-20423808",
+        "team-20423992"
       ]
     },
     {
@@ -2741,7 +3849,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/3",
         "id": "PVT_kwDOFHg4Xc4BnX2e"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/3"
       ],
@@ -2749,13 +3857,12 @@
         "repo-1422238606"
       ],
       "team_ids": [
-        "team-20140728",
         "team-20166984",
-        "team-20169020",
         "team-20172997",
-        "team-20182720",
-        "team-20423968",
-        "team-20424197"
+        "team-20423578",
+        "team-20423580",
+        "team-20423583",
+        "team-20423968"
       ]
     },
     {
@@ -2768,20 +3875,21 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/2",
         "id": "PVT_kwDOFHg4Xc4BnViW"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/2"
       ],
       "repository_ids": [
+        "repo-1421934086",
         "repo-1437739257"
       ],
       "team_ids": [
-        "team-20182720",
         "team-20184157",
-        "team-20191279",
-        "team-20198473",
         "team-20398066",
-        "team-20424197"
+        "team-20423809",
+        "team-20423812",
+        "team-20423813",
+        "team-20423815"
       ]
     },
     {
@@ -2794,7 +3902,7 @@
         "url": "https://github.com/orgs/Pick-Your-AI/projects/1",
         "id": "PVT_kwDOFHg4Xc4BnUon"
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/1"
       ],
@@ -2803,39 +3911,33 @@
       ],
       "team_ids": [
         "team-20136531",
-        "team-20140728",
-        "team-20182720",
-        "team-20184157",
-        "team-20184167",
         "team-20184179",
         "team-20191279",
-        "team-20398330",
-        "team-20398335",
-        "team-20398339",
-        "team-20398347",
         "team-20421768",
         "team-20422305",
         "team-20422306",
-        "team-20424197"
+        "team-20423819",
+        "team-20423822",
+        "team-20423823",
+        "team-20423825",
+        "team-20423826"
       ]
     },
     {
       "kind": "project",
       "id": "project-PVT_kwDOFHg4Xc4BpZWN",
       "name": "Pick Your AI — Volunteer Operations",
-      "description": "Public-safe applications, opportunities and staffing readiness.",
+      "description": "Public-safe applications, opportunities and staffing readiness. No private applicant data. Assignees are canonical responsibility.",
       "public_benefit": "Makes community work and readiness visible without private applicant data.",
       "github": {
         "url": "https://github.com/orgs/Pick-Your-AI/projects/14",
         "id": "PVT_kwDOFHg4Xc4BpZWN"
       },
-      "verified_at": "2026-10-30T05:05:17.701534+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/projects/14"
       ],
-      "repository_ids": [
-        "repo-1439294441"
-      ],
+      "repository_ids": [],
       "team_ids": []
     }
   ],
@@ -2906,7 +4008,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/2",
         "id": 6113606119
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-builder",
         "https://github.com/Pick-Your-AI/.github/issues/18"
@@ -2952,7 +4054,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/3",
         "id": 6113606321
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-ai-papers-index",
         "https://github.com/Pick-Your-AI/.github/issues/18"
@@ -2998,7 +4100,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/4",
         "id": 6113606511
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-catalog-pipeline",
         "https://github.com/Pick-Your-AI/.github/issues/18"
@@ -3044,7 +4146,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/5",
         "id": 6113606690
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-datasets-benchmarks",
         "https://github.com/Pick-Your-AI/.github/issues/18"
@@ -3090,7 +4192,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/6",
         "id": 6113606854
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/education"
       ],
@@ -3134,7 +4236,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/7",
         "id": 6113607057
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/funding-grants-sustainability"
       ],
@@ -3178,7 +4280,7 @@
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/8",
         "id": 6113607274
       },
-      "verified_at": "2026-10-30T05:00:41.518730+00:00",
+      "verified_at": "2026-12-10T15:18:47.375596+00:00",
       "evidence": [
         "https://github.com/orgs/Pick-Your-AI/teams/organization-maintainers"
       ],

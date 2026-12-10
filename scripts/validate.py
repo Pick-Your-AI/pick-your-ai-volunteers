@@ -8,6 +8,21 @@ from program import fresh
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Team descriptions are copied from GitHub, where some name the people who lead the team.
+# The public directory must not export them (docs/operators.md).
+LEAD_NAME = re.compile(
+    r"\b(?:initial\s+|interim\s+|co-?)?leads?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leads are x"
+    r"|\bled\s+by\b"                                                    # "Led by x"
+    r"|\b(?:owners?|contacts?|point\s+of\s+contact|poc)\s*(?:[:\u2013\u2014-]|(?:is|are)\b)"  # "Owner - x"
+    r"|(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*",                           # "@login" (not an e-mail or "Folding@home")
+    re.I,
+)
+
+
+def names_a_lead(description):
+    return bool(LEAD_NAME.search(description or ''))
+
+
 def validate_authority(policy, ids):
     schema = json.loads((ROOT / 'schemas/authority.v2.schema.json').read_text(encoding='utf-8'))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(policy)
@@ -46,6 +61,8 @@ def validate():
     validate_authority(policy, ids)
     # Prevent accidentally exporting internal-directory or application fields.
     assert 'internal-discussion' not in json.dumps(d)
+    # Team descriptions are copied from GitHub; never export the people they name as leads.
+    assert not any(names_a_lead(t['description']) for t in d['teams']), 'Team description names a lead: strip it before export'
     for page in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', * (ROOT / 'docs').glob('*.md')]:
         for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
             if '://' not in target and not target.startswith('#'):
