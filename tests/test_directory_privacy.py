@@ -20,6 +20,9 @@ class LeadNameGuardTest(unittest.TestCase):
             "Owner: someone",
             "Point of contact: someone",
             "Ask @someone for access.",
+            "Lead is someone.",
+            "Leads are alice and bob.",
+            "Owner - someone",
         ]:
             with self.subTest(text=text):
                 self.assertTrue(names_a_lead(text))
