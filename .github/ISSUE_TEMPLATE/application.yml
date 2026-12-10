@@ -72,6 +72,7 @@ body:
     - team-20423593 — Contributor Leaderboard - Backend & Metrics
     - team-20423595 — Contributor Leaderboard - Platform & Integrity
     - team-20423589 — Contributor Leaderboard - UI/UX
+    - team-20982473 — Data Quality
     - team-20398330 — Datasets & Benchmarks
     - team-20423758 — Datasets & Benchmarks - Benchmarks & Evaluation Integrity
     - team-20423757 — Datasets & Benchmarks - Dataset Quality & Documentation
@@ -90,6 +91,7 @@ body:
     - team-20423798 — Funding, Grants & Sustainability - Nonprofit & Financial Sustainability
     - team-20423793 — Funding, Grants & Sustainability - Sponsorships & Partnerships
     - team-20422308 — GPU & Compute
+    - team-20982459 — Hardware
     - team-20422305 — Hardware & Infrastructure
     - team-20422309 — Hosting & Storage
     - team-20422310 — Inference Engines
@@ -101,29 +103,66 @@ body:
     - team-20421773 — Lead Maintainers - Catalog Pipeline
     - team-20421514 — Lead Maintainers - Cloud Agents
     - team-20422096 — Lead Maintainers - Contributor Leaderboard
+    - team-20982474 — Lead Maintainers - Data Quality
     - team-20421774 — Lead Maintainers - Datasets & Benchmarks
     - team-20422282 — Lead Maintainers - Education
+    - team-21025695 — Lead Maintainers - Education Repository
     - team-20284775 — Lead Maintainers - Funding, Grants & Sustainability
+    - team-20982461 — Lead Maintainers - Hardware
     - team-20422306 — Lead Maintainers - Hardware & Infrastructure
     - team-20423968 — Lead Maintainers - Main Website
     - team-20398066 — Lead Maintainers - Market & Competitive Intelligence
+    - team-21006925 — Lead Maintainers - Marketing
+    - team-20999779 — Lead Maintainers - Meeting Transcriptions Pipeline
     - team-20191293 — Lead Maintainers - Mobile Apps
     - team-20191279 — Lead Maintainers - Research
+    - team-20982450 — Lead Maintainers - Schema
+    - team-21019812 — Lead Maintainers - Universal Asset Discovery
+    - team-20982419 — Lead Maintainers - Voice Builder
+    - team-21025696 — Lead Maintainers - Volunteers
     - team-20172997 — Lead Maintainers - Websites
     - team-20166984 — Main Website
     - team-20423580 — Main Website - Backend & Integrations
     - team-20423583 — Main Website - Platform & Quality
     - team-20423578 — Main Website - UI/UX
+    - team-21045092 — Maintainers - AI Applications
+    - team-21045093 — Maintainers - AI Builder
+    - team-21045094 — Maintainers - AI Papers & Index
+    - team-21045095 — Maintainers - Android
+    - team-21045096 — Maintainers - Apple/iOS
+    - team-21045097 — Maintainers - Catalog Pipeline
+    - team-21045098 — Maintainers - Cloud Agents
+    - team-21045099 — Maintainers - Contributor Leaderboard
+    - team-21045100 — Maintainers - Data Quality
+    - team-21045101 — Maintainers - Datasets & Benchmarks
+    - team-21045102 — Maintainers - Education
+    - team-21045103 — Maintainers - Funding, Grants & Sustainability
+    - team-21045104 — Maintainers - GPU & Compute
+    - team-21045106 — Maintainers - Hardware
+    - team-21045107 — Maintainers - Hosting & Storage
+    - team-21045108 — Maintainers - Inference Engines
+    - team-21045110 — Maintainers - Main Website
+    - team-21045112 — Maintainers - Market & Competitive Intelligence
+    - team-21045114 — Maintainers - Marketing
+    - team-21045115 — Maintainers - Meeting Transcriptions Pipeline
+    - team-21045117 — Maintainers - Schema
+    - team-21045118 — Maintainers - Universal Asset Discovery
+    - team-21045119 — Maintainers - Voice Builder
     - team-20184157 — Market & Competitive Intelligence
     - team-20423809 — Market & Competitive Intelligence - Competitors & Positioning
     - team-20423812 — Market & Competitive Intelligence - Customers & Demand
     - team-20423813 — Market & Competitive Intelligence - Pricing & Business Models
     - team-20423815 — Market & Competitive Intelligence - Product Strategy & Validation
+    - team-21006908 — Marketing
+    - team-20999780 — Meeting Transcriptions Pipeline
     - team-20182744 — Mobile Apps
     - team-20182720 — Organization Maintainers
     - team-20136531 — Research
     - team-20198473 — Research Maintainers
     - team-20424197 — Review Leads
+    - team-20982449 — Schema
+    - team-21019811 — Universal Asset Discovery
+    - team-20982418 — Voice Builder
     - team-20169020 — Websites
     multiple: true
   validations:
@@ -151,6 +190,14 @@ body:
     - repo-1439194215 — pick-your-ai-education
     - repo-1439241566 — Knowledge-Base
     - repo-1439294441 — pick-your-ai-volunteers
+    - repo-1481584837 — pick-your-ai-voice-builder
+    - repo-1481586300 — pick-your-ai-schema
+    - repo-1481587224 — pick-your-ai-hardware
+    - repo-1481588537 — pick-your-ai-data-quality
+    - repo-1481715418 — ai-usage-ledger-skill
+    - repo-1483008024 — pick-your-ai-marketing
+    - repo-1484294195 — universal-asset-discovery
+    - repo-1489264279 — pick-your-ai-brand-kit
     multiple: true
   validations:
     required: false
