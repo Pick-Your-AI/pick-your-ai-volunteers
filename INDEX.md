@@ -2,7 +2,7 @@
 
 > Inventory of verified files on `main` and the local vocabulary foundation introduced for review (`#20`–`#24`). An index points to where definitions and rules live; it does not define domain terms itself.
 
-## Verified files on `main` (commit `afc6e2a348af1f182a92df6955df77a3574d645f`)
+## Verified files on `main` (commit `2ae0e41`)
 
 | Path | Role & vocabulary scope |
 |---|---|
@@ -16,6 +16,9 @@
 | `scripts/*.py`, `tests/*.py`, `docs/*.md` | Generator, validator, intake, sync, program scripts, unit tests, and operator/volunteer docs (`PR #1`, merged). |
 | `assets/*` (`PROMPTS.md`, `icon.png`, `social-preview.png`), `docs/images/*` (`banner.png`, `card.svg`, `.showcase.json`), [.gitattributes](.gitattributes), [.gitignore](.gitignore) | Showcase imagery, prompts, assets, and repository configuration present on `main`. |
 | [.brand-check.yml](.brand-check.yml), [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml), [.github/CODEOWNERS](.github/CODEOWNERS) | Warn-mode brand-check CI workflow, brand-kit guidance in `AGENTS.md`, and brand-kit exception ownership (`PR #26`, merged). |
+| [.brand-check.yml](.brand-check.yml) | Runs all six brand checks, still in warn mode (`PR #28`, merged). |
+| [data/directory.v1.json](data/directory.v1.json), [public/directory.v1.json](public/directory.v1.json), [docs/directory.md](docs/directory.md) | Directory refreshed from live GitHub reads (`PR #29`, merged); lead names are no longer exported from team descriptions (`PR #31`, merged). |
+| [opportunities/ces-2027-role-brief.md](opportunities/ces-2027-role-brief.md) | CES 2027 opt-in role briefs and private handoffs, linked from `README.md` (`PR #15`, `#12`, merged). |
 
 ## Vocabulary foundation files (this change)
 
@@ -39,7 +42,6 @@
 
 The files and structures below exist only in open pull requests or tracking issues and MUST NOT be treated as merged or active on `main`:
 
-- **CES 2027 opt-in role briefs & private handoffs ([PR #15](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/15), `#12`):** Proposes `opportunities/ces-2027-role-brief.md` and a `README.md` link. Open, unmerged.
 - **README how-to-volunteer section ([PR #18](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/18)):** Open, unmerged.
 - **Unresolved `v2` authority policy activation (`#11`, `docs/unblocking.md`):** Guarded workflows and `data/authority.v2.json` are merged from `PR #1`, while decision automation stays disabled until explicit authority policy approval.
 - **Paused staffing & leadership opportunity records (`#2`–`#8`):** Open issues labeled `status:blocked`; recruiting is paused with unknown openings and unconfirmed receiving capacity.

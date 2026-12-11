@@ -5,7 +5,7 @@
 
 ## Authoritative references
 
-- [Repository Index](INDEX.md): Verified inventory of files on `main` vs. remaining unmerged proposals (`PR #15`, `PR #18`).
+- [Repository Index](INDEX.md): Verified inventory of files on `main` vs. remaining unmerged proposals (`PR #18`).
 - [Draft Glossary](GLOSSARY.md): Provisional domain terms (`draft`) and upper-ontology mappings.
 - [Local Roadmap](ROADMAP.md): Milestones tied to issues and PRs (`#1`, `#2`–`#8`, `#11`, `#12`, `#20`–`#24`).
 - [Agent Instructions](AGENTS.md): Contributor and automation rules for privacy-safe volunteer handling and untrusted text.
@@ -15,7 +15,7 @@
 ## Current boundaries & legal status
 
 - **Unverified legal status (`README.md:15`):** Pick Your AI intends to pursue US 501(c)(3) status; incorporation, tax-exempt recognition, fiscal sponsorship, and tax-deductible eligibility are **not established**. Never state or imply completed nonprofit incorporation, tax-exempt status, or legal authority.
-- **Guarded `main` branch & unmerged PRs:** `main` includes the volunteer directory, public-safe intake, validation workflows, and docs (`PR #1`), MIT `LICENSE` (`PR #14`), `.github/workflows/pullfrog.yml` (`PR #19`), warn-mode `brand-check` workflow and `AGENTS.md` brand guidance (`PR #26`), and the vocabulary foundation files, with `v2` decision automation disabled pending explicit authority approval (`#11`). Open `PR #15` and `PR #18` remain unmerged proposals.
+- **Guarded `main` branch & unmerged PRs:** `main` includes the volunteer directory, public-safe intake, validation workflows, and docs (`PR #1`), MIT `LICENSE` (`PR #14`), `.github/workflows/pullfrog.yml` (`PR #19`), warn-mode `brand-check` workflow and `AGENTS.md` brand guidance (`PR #26`), the CES 2027 opt-in role briefs (`PR #15`), and the vocabulary foundation files, with `v2` decision automation disabled pending explicit authority approval (`#11`). Open `PR #18` remains an unmerged proposal.
 - **Paused recruiting (`#2`–`#8`):** Opportunity issues are paused and blocked on governance and receiving capacity; an expression of interest is never a confirmed placement.
 
 ## Privacy-safe public intake boundary
