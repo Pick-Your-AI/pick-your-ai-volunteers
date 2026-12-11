@@ -1,5 +1,6 @@
 import json
 import re
+import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
 from jsonschema import Draft202012Validator, FormatChecker
@@ -11,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # Team descriptions are copied from GitHub, where some name the people who lead the team.
 # The public directory must not export them (docs/operators.md).
 LEAD_NAME = re.compile(
-    r"\b(?:initial\s+|interim\s+|co-?)?leads?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leads are x"
-    r"|\bled\s+by\b"                                                    # "Led by x"
+    r"\b(?:initial\s+|interim\s+|co-?)?lead(?:er)?s?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leaders are x"
+    r"|\blead(?:er)?s?\s+\w+\s*:"                                         # "Lead maintainer: x"
+    r"|\bmaintainers?(?:\(s\))?\s*:"                                      # "Maintainers: x"
+    r"|\b(?:led|lead|maintained|owned)\s+by\b"                             # "Led by x", "Owned by x"
     r"|\b(?:owners?|contacts?|point\s+of\s+contact|poc)\s*(?:[:\u2013\u2014-]|(?:is|are)\b)"  # "Owner - x"
     r"|(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*",                           # "@login" (not an e-mail or "Folding@home")
     re.I,
@@ -40,6 +43,25 @@ def validate_authority(policy, ids):
         assert all(step['reviewer'] in policy['reviewers'] for step in route)
 
 
+def markdown_pages(root=ROOT):
+    """Every tracked Markdown file, so a page outside docs/ cannot gain a dead local link unnoticed."""
+    try:
+        listed = subprocess.run(['git', 'ls-files', '-z', '--', '*.md'], cwd=root, capture_output=True, check=True).stdout
+        return sorted(root / name for name in listed.decode('utf-8').split('\0') if name)
+    except (OSError, subprocess.CalledProcessError):  # not a git checkout (e.g. a source archive)
+        return sorted(p for p in root.rglob('*.md')
+                      if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
+
+
+def broken_local_links(pages):
+    broken = []
+    for page in pages:
+        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
+            if '://' not in target and not target.startswith('#') and not (page.parent / target.split('#')[0]).exists():
+                broken.append(f'{page.name}: {target}')
+    return broken
+
+
 def validate():
     d = json.loads((ROOT / 'data/directory.v1.json').read_text(encoding='utf-8'))
     schema = json.loads((ROOT / 'schemas/directory.v1.schema.json').read_text(encoding='utf-8'))
@@ -63,10 +85,8 @@ def validate():
     assert 'internal-discussion' not in json.dumps(d)
     # Team descriptions are copied from GitHub; never export the people they name as leads.
     assert not any(names_a_lead(t['description']) for t in d['teams']), 'Team description names a lead: strip it before export'
-    for page in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', * (ROOT / 'docs').glob('*.md')]:
-        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
-            if '://' not in target and not target.startswith('#'):
-                assert (page.parent / target.split('#')[0]).exists(), f'Broken local link in {page.name}: {target}'
+    broken = broken_local_links(markdown_pages())
+    assert not broken, f'Broken local links: {broken}'
     print(f'Validated {len(ids)} canonical records; no private application data loaded.')
 
 
