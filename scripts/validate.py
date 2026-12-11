@@ -46,19 +46,23 @@ def validate_authority(policy, ids):
 def markdown_pages(root=ROOT):
     """Every tracked Markdown file, so a page outside docs/ cannot gain a dead local link unnoticed."""
     try:
-        listed = subprocess.run(['git', 'ls-files', '-z', '--', '*.md'], cwd=root, capture_output=True, check=True).stdout
+        listed = subprocess.run(['git', '-C', str(root), 'ls-files', '-z', '--', '*.md'], capture_output=True, check=True).stdout
         return sorted(root / name for name in listed.decode('utf-8').split('\0') if name)
     except (OSError, subprocess.CalledProcessError):  # not a git checkout (e.g. a source archive)
         return sorted(p for p in root.rglob('*.md')
                       if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
 
 
-def broken_local_links(pages):
+def broken_local_links(pages, root=ROOT):
     broken = []
     for page in pages:
         for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
             if '://' not in target and not target.startswith('#') and not (page.parent / target.split('#')[0]).exists():
-                broken.append(f'{page.name}: {target}')
+                try:
+                    shown = page.relative_to(root).as_posix()
+                except ValueError:  # a page outside root: fall back to its name
+                    shown = page.name
+                broken.append(f'{shown}: {target}')
     return broken
 
 
