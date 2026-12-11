@@ -28,5 +28,6 @@ The application is public. No restricted intake has been installed. Share only y
 - [Prior work and discovery](docs/prior-work.md)
 - [Verification and remaining dependencies](docs/verification.md)
 - [Evidence needed to unblock staffing and integration](docs/unblocking.md)
+- [CES volunteer roles and private handoffs](opportunities/ces-2027-role-brief.md)
 
 Work stays in its owning repository. Volunteer applications and staffing records stay here; this hub does not alter the research submission contracts or replace an existing issue's assignee.
