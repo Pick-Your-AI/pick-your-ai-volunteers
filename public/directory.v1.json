@@ -4002,7 +4002,7 @@
       "kind": "opportunity",
       "id": "op-lead-maintainers-ai-builder",
       "name": "Lead Maintainers - AI Builder — leadership interest",
-      "description": "Specialty team is recorded as empty and awaiting staffing; role mandate and onboarding must be agreed before placement.",
+      "description": "Specialty team has members on GitHub, but no lead mandate, receiving reviewer or onboarding capacity is confirmed; these must be agreed before placement.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/2",
@@ -4094,7 +4094,7 @@
       "kind": "opportunity",
       "id": "op-lead-maintainers-catalog-pipeline",
       "name": "Lead Maintainers - Catalog Pipeline — leadership interest",
-      "description": "Specialty team is recorded as empty and awaiting staffing; role mandate and onboarding must be agreed before placement.",
+      "description": "Specialty team has members on GitHub, but no lead mandate, receiving reviewer or onboarding capacity is confirmed; these must be agreed before placement.",
       "public_benefit": "Supports transparent AI comparison, education and evidence-based community research.",
       "github": {
         "url": "https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/4",

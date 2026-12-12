@@ -23,6 +23,20 @@ def names_a_lead(description):
     return bool(LEAD_NAME.search(description or ''))
 
 
+# An opportunity must not tell applicants a team is empty when the live read found members.
+# Member presence alone does not fill a role (docs/model.md), so only the wording is checked.
+CLAIMS_EMPTY = re.compile(r"\b(?:is|are)\s+(?:recorded\s+as\s+)?empty\b|\bhas\s+no\s+members\b", re.I)
+
+
+def stale_empty_claims(directory):
+    teams = {t['id']: t for t in directory['teams']}
+    return [
+        o['id'] for o in directory['opportunities']
+        if CLAIMS_EMPTY.search(o.get('description') or '')
+        and any(teams[t]['membership_observation'] == 'members_present' for t in o['team_ids'] if t in teams)
+    ]
+
+
 def validate_authority(policy, ids):
     schema = json.loads((ROOT / 'schemas/authority.v2.schema.json').read_text(encoding='utf-8'))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(policy)
@@ -63,6 +77,8 @@ def validate():
     assert 'internal-discussion' not in json.dumps(d)
     # Team descriptions are copied from GitHub; never export the people they name as leads.
     assert not any(names_a_lead(t['description']) for t in d['teams']), 'Team description names a lead: strip it before export'
+    stale = stale_empty_claims(d)
+    assert not stale, f'Opportunity says its team is empty, but the team has members: {stale}'
     for page in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', * (ROOT / 'docs').glob('*.md')]:
         for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
             if '://' not in target and not target.startswith('#'):

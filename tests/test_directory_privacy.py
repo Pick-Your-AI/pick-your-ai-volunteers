@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from validate import names_a_lead  # noqa: E402
+from validate import names_a_lead, stale_empty_claims  # noqa: E402
 
 
 class LeadNameGuardTest(unittest.TestCase):
@@ -38,6 +38,31 @@ class LeadNameGuardTest(unittest.TestCase):
         ]:
             with self.subTest(text=text):
                 self.assertFalse(names_a_lead(text))
+
+
+class StaleEmptyClaimTest(unittest.TestCase):
+    def directory(self, observation, description):
+        return {
+            "teams": [{"id": "team-1", "membership_observation": observation}],
+            "opportunities": [{"id": "op-1", "team_ids": ["team-1"], "description": description}],
+        }
+
+    def test_flags_empty_claim_on_team_with_members(self):
+        for text in [
+            "Specialty team is recorded as empty and awaiting staffing.",
+            "The team is empty.",
+            "Team has no members yet.",
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(stale_empty_claims(self.directory("members_present", text)), ["op-1"])
+
+    def test_allows_empty_claim_on_empty_team(self):
+        text = "Specialty team is recorded as empty and awaiting staffing."
+        self.assertEqual(stale_empty_claims(self.directory("empty", text)), [])
+
+    def test_allows_wording_that_does_not_claim_empty(self):
+        text = "Specialty team has members on GitHub, but no lead mandate is confirmed."
+        self.assertEqual(stale_empty_claims(self.directory("members_present", text)), [])
 
 
 if __name__ == "__main__":
