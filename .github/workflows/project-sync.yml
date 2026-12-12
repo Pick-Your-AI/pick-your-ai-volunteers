@@ -11,11 +11,11 @@ jobs:
     steps:
       - name: Require separately provisioned Project credential
         run: test -n "$GH_TOKEN"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python scripts/project_sync.py
