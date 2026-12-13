@@ -1,5 +1,7 @@
 # Leadership and authority
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/volunteer-operations/leadership)
+
 Team leadership, repository maintenance, Project administration, organization governance, board membership and financial authority are separate. This program appoints none of those roles. The organization’s [decision #18](https://github.com/Pick-Your-AI/.github/issues/18) records specific team-management delegations and interim administrative coverage; it expressly distinguishes those from accepted day-to-day work.
 
 A volunteer reviewer needs a written mandate: exact actions, receiving scope, fallback destinations, escalation approvers, availability verification date and approval reference. They must confirm capacity, explain decisions, record reasons, avoid conflicts, respect applicant consent and maintain a reachable handoff. A lead may coordinate work only within that mandate. Accepting an application does not authorize membership, admin privileges, spending, contracts, legal filings, public representation, outside contact or a board appointment.
