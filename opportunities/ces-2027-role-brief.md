@@ -1,5 +1,7 @@
 # CES 2027: take one task, not an entire shift
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/events/ces-2027-volunteer-role-brief)
+
 Draft for [Volunteers #12](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/12). A useful handoff is a file or a checked public source. It does not require being in Las Vegas. All five roles below are **unconfirmed**. Effort is an estimate per task, not a commitment or a required shift.
 
 | Role | When and where it can be done | Output and handoff | Stop condition |
