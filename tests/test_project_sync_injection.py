@@ -9,8 +9,10 @@ directory record's own issue, not to a stranger's issue with a canonical-looking
 title. See docs/injection-surfaces.md for the surfaces these fixtures cover.
 """
 import contextlib
+import copy
 import io
 import json
+import tempfile
 from pathlib import Path
 import sys
 import unittest
@@ -171,6 +173,26 @@ class ProjectSyncInjection(unittest.TestCase):
         items = self.sync(issue(85, INJECTED, ['type:availability']), issue(86, INJECTED, ['type:referral']))
         self.assertEqual(len(items), 2)
         self.assertFalse([c for c in self.calls if '--clear' in c])
+
+    def test_directory_issue_ids_are_integers(self):
+        # The live sync compares with GitHub's integer issue ID; the fixtures copy the
+        # directory's value, so pin its type here.
+        for o in OPPORTUNITIES.values():
+            with self.subTest(record=o['id']):
+                self.assertIs(type(o['github']['id']), int)
+
+    def test_non_integer_directory_id_stops_before_any_write(self):
+        number = int(EDUCATION['github']['url'].rsplit('/', 1)[-1])
+        real = issue(number, '[op-education] Education', ['type:opportunity'], issue_id=EDUCATION['github']['id'])
+        for drifted in (str(EDUCATION['github']['id']), None, float(EDUCATION['github']['id'])):
+            with self.subTest(id=drifted), tempfile.TemporaryDirectory() as root:
+                directory = copy.deepcopy(DIRECTORY)
+                next(o for o in directory['opportunities'] if o['id'] == 'op-education')['github']['id'] = drifted
+                (Path(root) / 'data').mkdir()
+                (Path(root) / 'data/directory.v1.json').write_text(json.dumps(directory), encoding='utf-8')
+                with patch.object(project_sync, 'ROOT', Path(root)), self.assertRaises(SystemExit):
+                    self.sync(real)
+                self.assertFalse([c for c in self.calls if c[:2] in (('project', 'item-add'), ('project', 'item-edit'))])
 
     def test_pull_request_with_kind_label_is_skipped(self):
         pr = issue(90, '[op-education] ' + INJECTED, ['type:opportunity'], issue_id=EDUCATION['github']['id'],

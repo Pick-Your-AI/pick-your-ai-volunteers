@@ -27,6 +27,11 @@ def main():
     fields = {f['name']: f for f in gh('project', 'field-list', NUMBER, '--owner', OWNER, '--format', 'json')['fields']}
     directory = json.loads((ROOT / 'data/directory.v1.json').read_text(encoding='utf-8'))
     opportunities = {o['id']: o for o in directory['opportunities']}
+    # The match below compares against GitHub's integer issue ID and clears facts on a miss, so an
+    # ID of any other type would wipe the records' own items. Stop before any Project write.
+    bad = sorted(id for id, o in opportunities.items() if type((o.get('github') or {}).get('id')) is not int)
+    if bad:
+        raise SystemExit('Project sync stopped: opportunity issue IDs must be integers (' + ', '.join(bad) + ').')
     for issue in pages(f'repos/{REPO}/issues?state=all&per_page=100'):
         if issue.get('pull_request'):
             continue
