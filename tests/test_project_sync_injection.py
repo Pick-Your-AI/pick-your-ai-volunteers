@@ -211,8 +211,9 @@ class ProjectSyncInjection(unittest.TestCase):
         for drifted in (str(EDUCATION['github']['id']), None, float(EDUCATION['github']['id'])):
             def mutate(records):
                 records['op-education']['github']['id'] = drifted
-            with self.subTest(id=drifted), self.directory(mutate), self.assertRaises(SystemExit):
-                self.sync(real)
+            with self.subTest(id=drifted):
+                with self.directory(mutate), self.assertRaises(SystemExit):
+                    self.sync(real)
                 self.assertFalse([c for c in self.calls if c[:2] in (('project', 'item-add'), ('project', 'item-edit'))])
 
     def test_stale_integer_directory_id_keeps_the_records_own_fields(self):
