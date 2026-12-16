@@ -36,6 +36,7 @@ def main():
         if not kind:
             continue
         values = {'Kind': kind}
+        clears = []
         if kind == 'Application':
             try:
                 ledger = read_ledger(pages(f'repos/{REPO}/issues/{issue["number"]}/comments?per_page=100'), issue['user']['login'], issue['user']['id'])
@@ -58,11 +59,17 @@ def main():
                 o = matches[0]
                 values['Staffing need'] = o['staffing_need'].replace('_', ' ').capitalize()
                 values['Readiness'] = 'Ready' if o['status'] == 'recruiting' and o['onboarding_capacity'] == 'confirmed' else 'Filled' if o['status'] == 'filled' else 'Capacity unknown'
+            else:
+                # The sync owns these two fields. An item that no longer matches a record (or never
+                # did, before the ID check) must not keep directory facts from an earlier run.
+                clears = ['Staffing need', 'Readiness']
         item = gh('project', 'item-add', NUMBER, '--owner', OWNER, '--url', issue['html_url'], '--format', 'json')
         for name, value in values.items():
             f = fields[name]
             option = next(x['id'] for x in f['options'] if x['name'] == value)
             gh('project', 'item-edit', '--id', item['id'], '--project-id', PROJECT, '--field-id', f['id'], '--single-select-option-id', option)
+        for name in clears:
+            gh('project', 'item-edit', '--id', item['id'], '--project-id', PROJECT, '--field-id', fields[name]['id'], '--clear')
     print('Project synchronized from public records; no ownership or access changes.')
 
 
