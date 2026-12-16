@@ -3,6 +3,7 @@
 Reads only this public hub. Never grants access or infers decision authority.
 """
 import json
+import re
 import subprocess
 from pathlib import Path
 from github_intake import read_ledger
@@ -23,6 +24,19 @@ def pages(path):
     return [item for page in gh('api', '--paginate', '--slurp', path) for item in page]
 
 
+def record_resolves(o):
+    """True only when the record's issue link names an issue in this hub whose stable ID is the
+    record's github.id. A stale or wrong link reads as unresolved, never as a look-alike."""
+    m = re.fullmatch(r'https://github\.com/' + re.escape(REPO) + r'/issues/([1-9][0-9]*)', o['github'].get('url') or '')
+    if not m:
+        return False
+    try:
+        target = gh('api', f'repos/{REPO}/issues/{m.group(1)}')
+    except subprocess.CalledProcessError:
+        return False
+    return isinstance(target, dict) and type(target.get('id')) is int and target['id'] == o['github']['id']
+
+
 def main():
     fields = {f['name']: f for f in gh('project', 'field-list', NUMBER, '--owner', OWNER, '--format', 'json')['fields']}
     directory = json.loads((ROOT / 'data/directory.v1.json').read_text(encoding='utf-8'))
@@ -32,6 +46,7 @@ def main():
     bad = sorted(id for id, o in opportunities.items() if type((o.get('github') or {}).get('id')) is not int)
     if bad:
         raise SystemExit('Project sync stopped: opportunity issue IDs must be integers (' + ', '.join(bad) + ').')
+    resolved = {}
     for issue in pages(f'repos/{REPO}/issues?state=all&per_page=100'):
         if issue.get('pull_request'):
             continue
@@ -58,8 +73,8 @@ def main():
             # Only the directory record's own issue maps to directory facts. Anyone can open an
             # opportunity issue and give it a canonical-looking title, so the title prefix alone
             # is not enough: the issue's stable GitHub ID must match the record's.
-            matches = [o for id, o in opportunities.items()
-                       if issue['title'].startswith('[' + id + ']') and o['github']['id'] == issue.get('id')]
+            named = [id for id in opportunities if issue['title'].startswith('[' + id + ']')]
+            matches = [opportunities[id] for id in named if opportunities[id]['github']['id'] == issue.get('id')]
             if len(matches) == 1:
                 o = matches[0]
                 values['Staffing need'] = o['staffing_need'].replace('_', ' ').capitalize()
@@ -67,7 +82,18 @@ def main():
             else:
                 # The sync owns these two fields. An item that no longer matches a record (or never
                 # did, before the ID check) must not keep directory facts from an earlier run.
-                clears = ['Staffing need', 'Readiness']
+                # But if a record this title names no longer resolves to its own issue, the
+                # directory may be stale and this may be the record's real issue: leave the
+                # fields for operator reconciliation instead of clearing them.
+                for id in named:
+                    if id not in resolved:
+                        resolved[id] = record_resolves(opportunities[id])
+                unresolved = [id for id in named if not resolved[id]]
+                if unresolved:
+                    print('Opportunity record ' + ', '.join(unresolved) + ' does not resolve to its directory issue; '
+                          'Staffing need and Readiness left unchanged for operator reconciliation.')
+                else:
+                    clears = ['Staffing need', 'Readiness']
         item = gh('project', 'item-add', NUMBER, '--owner', OWNER, '--url', issue['html_url'], '--format', 'json')
         for name, value in values.items():
             f = fields[name]
