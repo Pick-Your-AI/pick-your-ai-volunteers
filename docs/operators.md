@@ -1,5 +1,7 @@
 # Operator guide
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/volunteer-operations/operators)
+
 Read the organization contribution rules and prior-work register. Maintain this hub through reviewed PRs; do not alter research owners or contracts. Issue forms label application, opportunity, referral and availability records separately. The public Project uses Kind, Volunteer state, Staffing need and Readiness fields, with built-in Assignees as canonical responsibility.
 
 On intake, review public-safe content and scope. If someone posts sensitive details, use existing organization moderation procedures; do not copy details into logs, exports or Project fields. The bot creates an append-only state comment but does not promise a response. Find applications through the saved Project views or issue labels. The Project synchronization command is `python scripts/project_sync.py`; it uses the authenticated GitHub CLI. It adds only this hub's public issues and writes categorical fields, never copies issue bodies into Project text fields. Run after decisions until a narrowly scoped Project credential is explicitly installed. The ordinary GITHUB_TOKEN does not provide organization Project access.

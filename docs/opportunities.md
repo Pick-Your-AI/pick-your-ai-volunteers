@@ -1,5 +1,7 @@
 # Opportunities and staffing needs
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/volunteer-operations/opportunities)
+
 No confirmed recruiting capacity is recorded yet. You can submit an expression of interest; acceptance waits for a designated reviewer. Null openings means unknown, never zero. These are work areas, not promises of placement.
 
 | Opportunity | Need | Priority | Recruiting | Onboarding | Evidence |

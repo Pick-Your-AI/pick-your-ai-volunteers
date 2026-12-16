@@ -1,5 +1,7 @@
 # Review, referral and escalation
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/volunteer-operations/review)
+
 The intended order matches [organization routing work #17](https://github.com/Pick-Your-AI/.github/issues/17): authorized team reviewer → repository maintainer → repository lead maintainer → applicable parent-team reviewer → designated organization fallback. The volunteer policy must explicitly authorize each step. A GitHub team maintainer manages membership/settings; that alone gives no selection authority. Four specialty teams are empty, but their interim Project administration is not an accepted volunteer-review mandate.
 
 `data/authority.v2.json` is fail-closed. A reviewer record needs a unique stable numeric `github_user_id`, availability (`available`, `absent`, `conflict`, `unknown`), verification within 30 days, mandate source, allowed actions, approved destinations and escalation approvers. A global activation decision is required; the empty-route fallback also needs explicit approval before use. Unknown, missing, future-dated or stale availability prevents decisions. There is no active deadline or reminder schedule until a response period is approved.

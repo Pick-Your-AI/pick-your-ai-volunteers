@@ -1,5 +1,7 @@
 # Volunteer guide
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/getting-started/volunteer-guide)
+
 Use the [public application form](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/new?template=application.yml). Select any combination of Team, Repository, Project and Opportunity, list alternatives, or choose “Help me find where I am most useful.” These are distinct entities: joining a team is not required to express interest in a repository. You can browse all opportunities without recommendations.
 
 Describe your desired role, relevant skills, optional public work, approximate availability and mentoring needs. Do not include legal names, contact details, health information, sensitive background, passwords or customer material. A GitHub account is needed to submit. Applications and their status comments are visible to everyone, including search engines. No confidential intake or private status tracking is available. Private repositories do not provide per-applicant isolation and are not used for intake.
