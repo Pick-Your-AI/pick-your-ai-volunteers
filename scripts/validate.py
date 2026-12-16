@@ -27,15 +27,21 @@ def names_a_lead(description):
 
 
 # The CES 2027 brief publishes coverage by role and broad window only (volunteers #12):
-# no roster, exact travel or sleep windows, handles or contact details.
+# no roster, exact travel or sleep windows, handles or contact details. The pattern below is a
+# tripwire for common formats, not a guarantee: names and dates still need a human read.
 COVERAGE_BRIEF = 'opportunities/ces-2027-role-brief.md'
 COVERAGE_HEADING = '## What coverage can be shared'
 COVERAGE_STATES = {'unconfirmed', 'covered', 'needs handoff'}
 COVERAGE_PRIVATE = re.compile(
-    r"(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*"   # "@login"
-    r"|[\w.+-]+@[\w-]+\.[\w.-]+"            # e-mail address
-    r"|\b\d{1,2}:\d{2}\b"                   # exact clock time
-    r"|\+\d[\d ().-]{7,}\d|\(\d{3}\)\s*\d{3}-\d{4}",  # phone number
+    r"(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*"                  # "@login"
+    r"|[\w.+-]+@[\w-]+\.[\w.-]+"                           # e-mail address
+    r"|\+\d[\d ().-]{7,}\d"                                # international phone
+    r"|(?<![\w-])(?:\(\d{3}\)\s*|\d{3}[-. ])\d{3}[-. ]\d{4}\b"  # 202-555-0123, (202) 555-0123, 555.010.0000
+    r"|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\b\.?"                 # 11pm, 7 a.m., 9:30 AM
+    r"|\b\d{1,2}:\d{2}\b"                                  # 16:00
+    r"|\b(?:[01]\d|2[0-3])[0-5]\d\s*(?:h|hrs?|hours|utc|gmt|z)\b"  # 1600h, 0900 UTC
+    r"|\b(?:[01]\d|2[0-3])[0-5]\d\s*[\u2013\u2014-]\s*(?:[01]\d|2[0-3])[0-5]\d\b",  # 2300-0700
+    re.I,
 )
 
 

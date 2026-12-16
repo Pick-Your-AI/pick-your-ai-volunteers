@@ -83,12 +83,26 @@ class CoverageBriefTest(unittest.TestCase):
             "email": ("Volunteer accepts privately.", "Write to someone@example.invalid"),
             "clock time": ("Pre-show / async", "Thu 16:00 Las Vegas"),
             "phone": ("Volunteer accepts privately.", "Call +1 555 010 0000"),
+            "domestic phone": ("Volunteer accepts privately.", "Call 202-555-0123"),
+            "dotted phone": ("Volunteer accepts privately.", "Text 555.010.0000"),
+            "bracketed phone": ("Volunteer accepts privately.", "Call (202) 555-0123"),
+            "12-hour time": ("Pre-show / async", "Sleep 11pm\u20137am"),
+            "dotted am": ("Pre-show / async", "Lands 7 a.m. Thursday"),
+            "24-hour time": ("Pre-show / async", "Arrives 1600h"),
+            "24-hour range": ("Pre-show / async", "Asleep 2300-0700"),
+            "UTC time": ("Pre-show / async", "On site 0900 UTC"),
         }
         for kind, (old, new) in leaks.items():
             with self.subTest(kind=kind):
                 problems = coverage_problems(brief(GOOD_ROWS.replace(old, new)))
                 self.assertEqual(len(problems), 1, problems)
                 self.assertIn("keep handles, contacts and exact times private", problems[0])
+
+    def test_broad_windows_and_states_are_not_mistaken_for_private_details(self):
+        for window in ["Pre-show / async", "After a session / async", "Pre-print / remote",
+                       "Show week, 2027", "January 2027 / remote", "Day 1 / morning", "Q1 / async"]:
+            with self.subTest(window=window):
+                self.assertEqual(coverage_problems(brief(GOOD_ROWS.replace("Pre-show / async", window))), [])
 
     def test_missing_section_or_table_is_reported(self):
         self.assertEqual(coverage_problems(ROLES.split("## What coverage")[0]),
