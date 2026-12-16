@@ -4041,7 +4041,7 @@
       "status": "paused",
       "staffing_need": "leader_needed",
       "priority": "high",
-      "priority_rationale": "Organization decision #18 records this specialty lead team as empty and awaiting staffing; interim administration is distinct.",
+      "priority_rationale": "Historical October 2026 organization decision #18 recorded this specialty lead team as empty and awaiting staffing; GitHub now shows members present, while confirmed lead mandate and interim administration remain distinct.",
       "routing_policy_id": "route-v1"
     },
     {
@@ -4133,7 +4133,7 @@
       "status": "paused",
       "staffing_need": "leader_needed",
       "priority": "high",
-      "priority_rationale": "Organization decision #18 records this specialty lead team as empty and awaiting staffing; interim administration is distinct.",
+      "priority_rationale": "Historical October 2026 organization decision #18 recorded this specialty lead team as empty and awaiting staffing; GitHub now shows members present, while confirmed lead mandate and interim administration remain distinct.",
       "routing_policy_id": "route-v1"
     },
     {

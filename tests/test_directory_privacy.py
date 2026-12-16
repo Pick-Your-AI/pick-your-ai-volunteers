@@ -74,6 +74,42 @@ class StaleEmptyClaimTest(unittest.TestCase):
         text = "Specialty team has members on GitHub, but no lead mandate is confirmed."
         self.assertEqual(stale_empty_claims(self.directory("members_present", text)), [])
 
+    def test_allows_empty_non_team_subject_such_as_onboarding_queue(self):
+        text = "The onboarding queue is empty; the team has members on GitHub."
+        self.assertEqual(stale_empty_claims(self.directory("members_present", text)), [])
+
+    def test_allows_empty_team_sentence_linking_populated_sibling(self):
+        directory = {
+            "teams": [
+                {"id": "team-empty", "name": "Lead Maintainers - Docs", "membership_observation": "empty"},
+                {"id": "team-pop", "name": "Maintainers - Docs", "membership_observation": "members_present"},
+            ],
+            "opportunities": [
+                {
+                    "id": "op-1",
+                    "team_ids": ["team-empty", "team-pop"],
+                    "description": "Lead Maintainers - Docs is recorded as empty and links Maintainers - Docs for review.",
+                }
+            ],
+        }
+        self.assertEqual(stale_empty_claims(directory), [])
+
+    def test_flags_named_populated_sibling_called_empty(self):
+        directory = {
+            "teams": [
+                {"id": "team-empty", "name": "Lead Maintainers - Docs", "membership_observation": "empty"},
+                {"id": "team-pop", "name": "Maintainers - Docs", "membership_observation": "members_present"},
+            ],
+            "opportunities": [
+                {
+                    "id": "op-1",
+                    "team_ids": ["team-empty", "team-pop"],
+                    "description": "Maintainers - Docs is recorded as empty.",
+                }
+            ],
+        }
+        self.assertEqual(stale_empty_claims(directory), ["op-1"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -28,16 +28,53 @@ def names_a_lead(description):
 
 # An opportunity must not tell applicants a team is empty when the live read found members.
 # Member presence alone does not fill a role (docs/model.md), so only the wording is checked.
-CLAIMS_EMPTY = re.compile(r"\b(?:is|are)\s+(?:recorded\s+as\s+)?empty\b|\bhas\s+no\s+members\b", re.I)
+EMPTY_PREDICATE = re.compile(r"\b(?:is|are)\s+(?:recorded\s+as\s+)?empty\b|\bhas\s+no\s+members\b", re.I)
+GENERIC_TEAM_EMPTY = re.compile(
+    r"\b(?:(?:this|the)\s+)?(?:specialty\s+|lead\s+)?team\s+(?:(?:is|are)\s+(?:recorded\s+as\s+)?empty|has\s+no\s+members)\b",
+    re.I,
+)
+
+
+def _named_subject_team(prefix: str, linked: list[dict]) -> dict | None:
+    """Return the linked team whose full name ends ``prefix`` (longest match wins)."""
+    best: dict | None = None
+    best_len = 0
+    for team in linked:
+        name = (team.get('name') or '').strip()
+        if not name or len(name) <= best_len:
+            continue
+        if re.search(rf"(?<!\w){re.escape(name)}$", prefix, re.I):
+            best = team
+            best_len = len(name)
+    return best
+
+
+def _text_calls_populated_team_empty(text: str, linked: list[dict], empty_teams: list[dict]) -> bool:
+    for clause in re.split(r'[.;!?\n]+', text or ''):
+        for match in EMPTY_PREDICATE.finditer(clause):
+            prefix = clause[:match.start()].rstrip()
+            subject_team = _named_subject_team(prefix, linked)
+            if subject_team is not None:
+                if subject_team['membership_observation'] == 'members_present':
+                    return True
+                continue
+            if GENERIC_TEAM_EMPTY.search(clause) and not empty_teams:
+                return True
+    return False
 
 
 def stale_empty_claims(directory):
     teams = {t['id']: t for t in directory['teams']}
-    return [
-        o['id'] for o in directory['opportunities']
-        if CLAIMS_EMPTY.search(o.get('description') or '')
-        and any(teams[t]['membership_observation'] == 'members_present' for t in o['team_ids'] if t in teams)
-    ]
+    stale = []
+    for o in directory['opportunities']:
+        linked = [teams[t] for t in o.get('team_ids', []) if t in teams]
+        populated = [t for t in linked if t['membership_observation'] == 'members_present']
+        if not populated:
+            continue
+        empty_teams = [t for t in linked if t['membership_observation'] != 'members_present']
+        if _text_calls_populated_team_empty(o.get('description') or '', linked, empty_teams) or _text_calls_populated_team_empty(o.get('priority_rationale') or '', linked, empty_teams):
+            stale.append(o['id'])
+    return stale
 
 
 # The CES 2027 brief publishes coverage by role and broad window only (volunteers #12):
