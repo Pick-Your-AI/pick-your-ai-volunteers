@@ -26,6 +26,67 @@ def names_a_lead(description):
     return bool(LEAD_NAME.search(description or ''))
 
 
+# The CES 2027 brief publishes coverage by role and broad window only (volunteers #12):
+# no roster, exact travel or sleep windows, handles or contact details.
+COVERAGE_BRIEF = 'opportunities/ces-2027-role-brief.md'
+COVERAGE_HEADING = '## What coverage can be shared'
+COVERAGE_STATES = {'unconfirmed', 'covered', 'needs handoff'}
+COVERAGE_PRIVATE = re.compile(
+    r"(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*"   # "@login"
+    r"|[\w.+-]+@[\w-]+\.[\w.-]+"            # e-mail address
+    r"|\b\d{1,2}:\d{2}\b"                   # exact clock time
+    r"|\+\d[\d ().-]{7,}\d|\(\d{3}\)\s*\d{3}-\d{4}",  # phone number
+)
+
+
+def _table_after(lines, start):
+    """Rows (as cell lists) of the first Markdown table at or after line ``start``, header and divider skipped."""
+    i = start
+    while i < len(lines) and not lines[i].lstrip().startswith('|'):
+        if i > start and lines[i].startswith('## '):
+            return []
+        i += 1
+    rows = []
+    while i < len(lines) and lines[i].lstrip().startswith('|'):
+        rows.append([cell.strip() for cell in lines[i].strip().strip('|').split('|')])
+        i += 1
+    return rows[2:]
+
+
+def coverage_problems(text):
+    """Problems with the brief's public coverage table: every role once, a broad window, a public state, nothing private."""
+    lines = text.splitlines()
+    roles = [row[0] for row in _table_after(lines, 0)]
+    try:
+        start = next(n for n, line in enumerate(lines) if line.strip() == COVERAGE_HEADING)
+    except StopIteration:
+        return [f'missing section "{COVERAGE_HEADING}"']
+    rows = _table_after(lines, start)
+    if not rows:
+        return ['coverage section has no table']
+    problems = []
+    listed = [row[0] for row in rows]
+    for role in roles:
+        if listed.count(role) != 1:
+            problems.append(f'role "{role}" must appear exactly once in the coverage table')
+    for role in listed:
+        if role not in roles:
+            problems.append(f'coverage row "{role}" is not a role in the brief')
+    for row in rows:
+        if len(row) < 3:
+            problems.append(f'coverage row "{row[0]}" needs role, window and state')
+            continue
+        if not row[1]:
+            problems.append(f'coverage row "{row[0]}" has no window')
+        if row[2].strip('`*_ ').lower() not in COVERAGE_STATES:
+            problems.append(f'coverage row "{row[0]}" has state "{row[2]}"; use unconfirmed, covered or needs handoff')
+        for cell in row:
+            hit = COVERAGE_PRIVATE.search(cell)
+            if hit:
+                problems.append(f'coverage row "{row[0]}" publishes "{hit.group(0)}"; keep handles, contacts and exact times private')
+    return problems
+
+
 def validate_authority(policy, ids):
     schema = json.loads((ROOT / 'schemas/authority.v2.schema.json').read_text(encoding='utf-8'))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(policy)
@@ -89,6 +150,8 @@ def validate():
     assert 'internal-discussion' not in json.dumps(d)
     # Team descriptions are copied from GitHub; never export the people they name as leads.
     assert not any(names_a_lead(t['description']) for t in d['teams']), 'Team description names a lead: strip it before export'
+    problems = coverage_problems((ROOT / COVERAGE_BRIEF).read_text(encoding='utf-8'))
+    assert not problems, f'{COVERAGE_BRIEF} coverage table: {problems}'
     broken = broken_local_links(markdown_pages())
     assert not broken, f'Broken local links: {broken}'
     print(f'Validated {len(ids)} canonical records; no private application data loaded.')
