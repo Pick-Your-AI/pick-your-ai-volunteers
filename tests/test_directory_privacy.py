@@ -23,6 +23,14 @@ class LeadNameGuardTest(unittest.TestCase):
             "Lead is someone.",
             "Leads are alice and bob.",
             "Owner - someone",
+            "Lead maintainer: someone",
+            "Lead developer: someone",
+            "Leader: someone",
+            "Maintainers: alice and bob",
+            "Maintainer(s): someone",
+            "Maintained by someone.",
+            "Owned by someone.",
+            "Lead by someone.",
         ]:
             with self.subTest(text=text):
                 self.assertTrue(names_a_lead(text))
@@ -34,6 +42,8 @@ class LeadNameGuardTest(unittest.TestCase):
             "Leadership interest and onboarding for the research area.",
             "Cross-platform asset discovery using BOINC, Folding@home and osquery.",
             "Contact the operators through the issue forms.",
+            "Maintainers for the research repositories.",
+            "Leaders and maintainers coordinate reviews through issue forms.",
             "",
         ]:
             with self.subTest(text=text):
