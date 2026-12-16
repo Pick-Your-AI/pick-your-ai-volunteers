@@ -49,8 +49,11 @@ def main():
             if not ledger['reviewer'] and state == 'new':
                 values['Volunteer state'] = 'Awaiting reviewer'
         elif kind == 'Opportunity':
-            # Only canonical stable IDs in the controlled title map to directory facts.
-            matches = [o for id, o in opportunities.items() if issue['title'].startswith('[' + id + ']')]
+            # Only the directory record's own issue maps to directory facts. Anyone can open an
+            # opportunity issue and give it a canonical-looking title, so the title prefix alone
+            # is not enough: the issue's stable GitHub ID must match the record's.
+            matches = [o for id, o in opportunities.items()
+                       if issue['title'].startswith('[' + id + ']') and o['github']['id'] == issue.get('id')]
             if len(matches) == 1:
                 o = matches[0]
                 values['Staffing need'] = o['staffing_need'].replace('_', ' ').capitalize()
