@@ -1,0 +1,150 @@
+"""The CES 2027 brief lists effort, place, handoff and stop for every role, plus checked windows (volunteers #12)."""
+import sys
+import unittest
+from pathlib import Path
+from zoneinfo import available_timezones
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from validate import COVERAGE_BRIEF, role_brief_problems  # noqa: E402
+
+HAS_TZ_DATABASE = bool(available_timezones())
+
+# Synthetic brief: two roles and a window section with two proposed windows and an async option.
+ROLES = """# Brief
+
+| Role | When and where it can be done | Output and handoff | Stop condition |
+|---|---|---|---|
+| Example researcher | 30\u201345 min; remote or asynchronous | Give the receiver a checked source. | No booking. |
+| Example proofreader | 30 min; remote, before printing | Give the receiver a marked proof. | No order. |
+"""
+
+WINDOWS = """
+## Pick a window privately
+
+Two **proposed remote handoff windows**, not staffed slots, for Thursday 7 January 2027:
+
+- `16:00\u201316:30 UTC` = `08:00\u201308:30 America/Los_Angeles`: hand off a route sheet.
+- `21:00\u201321:30 UTC` = `13:00\u201313:30 America/Los_Angeles`: hand off a demo result.
+- **Asynchronous:** pick one row and return its artifact, or mark it not checked.
+
+## What coverage can be shared
+"""
+
+
+def brief(roles=ROLES, windows=WINDOWS):
+    return roles + windows
+
+
+class RoleBriefTest(unittest.TestCase):
+    def test_published_brief_passes(self):
+        text = (ROOT / COVERAGE_BRIEF).read_text(encoding="utf-8")
+        self.assertEqual(role_brief_problems(text), [])
+
+    def test_synthetic_brief_passes(self):
+        self.assertEqual(role_brief_problems(brief()), [])
+
+    def test_missing_effort_is_reported(self):
+        roles = ROLES.replace("30 min; remote, before printing", "remote, before printing")
+        self.assertEqual(role_brief_problems(brief(roles)),
+                         ['role "Example proofreader" needs an effort estimate in minutes, such as 30-45 min'])
+
+    def test_a_shift_sized_role_is_reported(self):
+        for effort, longest in [("150 min", 150), ("60\u2013180 min", 180), ("90-240 min", 240)]:
+            with self.subTest(effort=effort):
+                roles = ROLES.replace("30\u201345 min", effort)
+                self.assertEqual(role_brief_problems(brief(roles)),
+                                 [f'role "Example researcher" estimates {longest} min; split it so one task fits in 120 min'])
+
+    def test_two_hours_is_still_one_task(self):
+        self.assertEqual(role_brief_problems(brief(ROLES.replace("30\u201345 min", "90\u2013120 min"))), [])
+
+    def test_missing_place_is_reported(self):
+        roles = ROLES.replace("30 min; remote, before printing", "30 min; before printing")
+        self.assertEqual(role_brief_problems(brief(roles)),
+                         ['role "Example proofreader" must say where it can be done: remote, asynchronous, on-site or offline'])
+
+    def test_each_place_word_counts(self):
+        for place in ["remote", "asynchronous", "async", "one on-site session", "offline"]:
+            with self.subTest(place=place):
+                roles = ROLES.replace("30 min; remote, before printing", f"30 min; {place}")
+                self.assertEqual(role_brief_problems(brief(roles)), [])
+
+    def test_empty_output_or_stop_is_reported(self):
+        roles = ROLES.replace("Give the receiver a marked proof.", "").replace("No booking.", "")
+        self.assertEqual(role_brief_problems(brief(roles)), [
+            'role "Example researcher" needs a stop condition',
+            'role "Example proofreader" needs an output and handoff',
+        ])
+
+    def test_missing_cell_is_reported(self):
+        roles = ROLES.replace(" Give the receiver a marked proof. | No order. |", " Give the receiver a marked proof. |")
+        self.assertEqual(role_brief_problems(brief(roles)), [
+            'role "Example proofreader" needs a cell for each of: Role, When and where it can be done, '
+            'Output and handoff, Stop condition',
+        ])
+
+    def test_changed_columns_are_reported(self):
+        roles = ROLES.replace("| Stop condition |", "| Notes |")
+        self.assertEqual(role_brief_problems(brief(roles)),
+                         ['role table columns must be Role | When and where it can be done | Output and handoff | Stop condition'])
+
+    def test_missing_table_or_section_is_reported(self):
+        self.assertEqual(role_brief_problems("# Brief\n\nNo roles yet.\n"), ["brief has no role table"])
+        self.assertEqual(role_brief_problems(ROLES), ['missing section "## Pick a window privately"'])
+
+    def test_windows_must_be_proposed(self):
+        windows = WINDOWS.replace("**proposed remote handoff windows**, not staffed slots", "staffed remote slots")
+        self.assertEqual(role_brief_problems(brief(windows=windows)),
+                         ["window section must say the windows are proposed, not staffed"])
+
+    def test_async_option_is_required(self):
+        windows = WINDOWS.replace("- **Asynchronous:** pick one row and return its artifact, or mark it not checked.\n", "")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), ["window section needs an asynchronous option"])
+
+    def test_a_utc_window_needs_its_local_time(self):
+        windows = WINDOWS.replace(" = `13:00\u201313:30 America/Los_Angeles`", "")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [
+            "every UTC window needs its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`",
+        ])
+        no_windows = "\n## Pick a window privately\n\nProposed windows to follow.\n\n- **Asynchronous:** any time.\n"
+        self.assertEqual(role_brief_problems(brief(windows=no_windows)), [
+            "window section needs at least one UTC window with its local time, "
+            "as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`",
+        ])
+
+    def test_window_date_is_required_and_real(self):
+        windows = WINDOWS.replace(", for Thursday 7 January 2027", "")
+        self.assertEqual(role_brief_problems(brief(windows=windows)),
+                         ["window section needs the date the windows are on, such as Thursday 7 January 2027"])
+        windows = WINDOWS.replace("Thursday 7 January 2027", "Friday 7 January 2027")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), ["2027-01-07 is a Thursday, not a Friday"])
+        windows = WINDOWS.replace("Thursday 7 January 2027", "31 February 2027")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), ['window date "31 February 2027" is not a real date'])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_wrong_local_time_is_reported(self):
+        # Los Angeles is UTC-8 in January; UTC-7 would be the summer offset.
+        windows = WINDOWS.replace("`08:00\u201308:30 America/Los_Angeles`", "`09:00\u201309:30 America/Los_Angeles`")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [
+            "window 16:00-16:30 UTC says 09:00 America/Los_Angeles for 16:00 UTC; on 2027-01-07 it is 08:00",
+            "window 16:00-16:30 UTC says 09:30 America/Los_Angeles for 16:30 UTC; on 2027-01-07 it is 08:30",
+        ])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_the_date_sets_the_offset(self):
+        # The same UTC window is an hour later in Los Angeles in July (daylight time).
+        windows = WINDOWS.replace("Thursday 7 January 2027", "Wednesday 7 July 2027")
+        windows = windows.replace("`08:00\u201308:30", "`09:00\u201309:30").replace("`13:00\u201313:30", "`14:00\u201314:30")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_unknown_zone_is_reported(self):
+        windows = WINDOWS.replace("`13:00\u201313:30 America/Los_Angeles`", "`13:00\u201313:30 America/Los_Angels`")
+        self.assertEqual(role_brief_problems(brief(windows=windows)),
+                         ['window 21:00-21:30 UTC names unknown time zone "America/Los_Angels"'])
+
+
+if __name__ == "__main__":
+    unittest.main()

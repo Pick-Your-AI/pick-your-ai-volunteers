@@ -144,6 +144,112 @@ def coverage_problems(text):
     return problems
 
 
+
+# Volunteers #12 also asks that each role lists its effort, where it can be done, its output and
+# handoff, and a stop condition, and that the brief offers time-zoned remote windows and one
+# asynchronous option. The brief promises "one task, not an entire shift", so no role may
+# estimate more than two hours. Windows stay proposed until a volunteer accepts privately.
+ROLE_BRIEF_HEADER = ['Role', 'When and where it can be done', 'Output and handoff', 'Stop condition']
+ROLE_BRIEF_WINDOWS = '## Pick a window privately'
+ROLE_BRIEF_MAX_MINUTES = 120
+ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\b', re.I)
+ROLE_BRIEF_EFFORT = re.compile(r'\b(\d{1,3})(?:\s*[\u2013\u2014-]\s*(\d{1,3}))?\s*min\b', re.I)
+ROLE_BRIEF_WINDOW = re.compile(
+    r'`(\d{2}):(\d{2})[\u2013-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013-](\d{2}):(\d{2}) ([A-Za-z]+/[A-Za-z_]+)`')
+ROLE_BRIEF_DATE = re.compile(
+    r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?,?\s*(\d{1,2}) '
+    r'(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
+
+
+def _window_problems(section):
+    """Proposed UTC windows, each with a local time that matches the brief's date, and one async option."""
+    problems = []
+    if not re.search(r'\bproposed\b', section, re.I):
+        problems.append('window section must say the windows are proposed, not staffed')
+    if not re.search(r'^\s*[-*]\s*\**asynchronous', section, re.I | re.M):
+        problems.append('window section needs an asynchronous option')
+    windows = ROLE_BRIEF_WINDOW.findall(section)
+    utc_only = len(re.findall(r'`\d{2}:\d{2}[\u2013-]\d{2}:\d{2} UTC`', section)) - len(windows)
+    if windows and utc_only:
+        problems.append('every UTC window needs its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`')
+    if not windows:
+        problems.append('window section needs at least one UTC window with its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`')
+        return problems
+    date = ROLE_BRIEF_DATE.search(section)
+    if not date:
+        problems.append('window section needs the date the windows are on, such as Thursday 7 January 2027')
+        return problems
+    weekday, day, month, year = date.groups()
+    try:
+        on = datetime.strptime(f'{day} {month} {year}', '%d %B %Y').date()
+    except ValueError:
+        return problems + [f'window date "{date.group(0).strip()}" is not a real date']
+    if weekday and on.strftime('%A') != weekday:
+        problems.append(f'{on.isoformat()} is a {on.strftime("%A")}, not a {weekday}')
+    try:
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
+    except ImportError:  # pragma: no cover - Python 3.9+ always has zoneinfo
+        return problems
+    if not available_timezones():  # no time zone database here (e.g. Windows without tzdata)
+        return problems
+    for window in windows:
+        uh, um, uh2, um2, lh, lm, lh2, lm2, zone = window
+        shown = f'{uh}:{um}-{uh2}:{um2} UTC'
+        try:
+            tz = ZoneInfo(zone)
+        except (ZoneInfoNotFoundError, ValueError):
+            problems.append(f'window {shown} names unknown time zone "{zone}"')
+            continue
+        for (h, m), (expected_h, expected_m) in [((uh, um), (lh, lm)), ((uh2, um2), (lh2, lm2))]:
+            utc = datetime(on.year, on.month, on.day, int(h), int(m), tzinfo=timezone.utc)
+            local = utc.astimezone(tz)
+            if (local.hour, local.minute) != (int(expected_h), int(expected_m)):
+                problems.append(f'window {shown} says {expected_h}:{expected_m} {zone} for {h}:{m} UTC; '
+                                f'on {on.isoformat()} it is {local.hour:02d}:{local.minute:02d}')
+    return problems
+
+
+def role_brief_problems(text):
+    """Problems with the brief's role table and window section (volunteers #12)."""
+    lines = text.splitlines()
+    header = next((line for line in lines if line.lstrip().startswith('|')), None)
+    if header is None:
+        return ['brief has no role table']
+    cells = [cell.strip() for cell in header.strip().strip('|').split('|')]
+    if cells != ROLE_BRIEF_HEADER:
+        return [f'role table columns must be {" | ".join(ROLE_BRIEF_HEADER)}']
+    rows = _table_after(lines, 0)
+    if not rows:
+        return ['role table has no roles']
+    problems = []
+    for row in rows:
+        role = row[0] or '(unnamed)'
+        if not row[0]:
+            problems.append('role table has a row with no role name')
+        if len(row) != len(ROLE_BRIEF_HEADER):
+            problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
+            continue
+        when, output, stop = row[1], row[2], row[3]
+        effort = ROLE_BRIEF_EFFORT.search(when)
+        if not effort:
+            problems.append(f'role "{role}" needs an effort estimate in minutes, such as 30-45 min')
+        else:
+            longest = max(int(n) for n in effort.groups() if n)
+            if longest > ROLE_BRIEF_MAX_MINUTES:
+                problems.append(f'role "{role}" estimates {longest} min; split it so one task fits in {ROLE_BRIEF_MAX_MINUTES} min')
+        if not ROLE_BRIEF_MODES.search(when):
+            problems.append(f'role "{role}" must say where it can be done: remote, asynchronous, on-site or offline')
+        if not output:
+            problems.append(f'role "{role}" needs an output and handoff')
+        if not stop:
+            problems.append(f'role "{role}" needs a stop condition')
+    try:
+        start = next(n for n, line in enumerate(lines) if line.strip() == ROLE_BRIEF_WINDOWS)
+    except StopIteration:
+        return problems + [f'missing section "{ROLE_BRIEF_WINDOWS}"']
+    end = next((n for n in range(start + 1, len(lines)) if lines[n].startswith('## ')), len(lines))
+    return problems + _window_problems('\n'.join(lines[start + 1:end]))
+
 def validate_authority(policy, ids):
     schema = json.loads((ROOT / 'schemas/authority.v2.schema.json').read_text(encoding='utf-8'))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(policy)
@@ -211,6 +317,8 @@ def validate():
     assert not stale, f'Opportunity says its team is empty, but the team has members: {stale}'
     problems = coverage_problems((ROOT / COVERAGE_BRIEF).read_text(encoding='utf-8'))
     assert not problems, f'{COVERAGE_BRIEF} coverage table: {problems}'
+    problems = role_brief_problems((ROOT / COVERAGE_BRIEF).read_text(encoding='utf-8'))
+    assert not problems, f'{COVERAGE_BRIEF} roles and windows: {problems}'
     broken = broken_local_links(markdown_pages())
     assert not broken, f'Broken local links: {broken}'
     print(f'Validated {len(ids)} canonical records; no private application data loaded.')
