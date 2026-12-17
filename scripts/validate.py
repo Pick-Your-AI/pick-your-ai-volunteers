@@ -157,6 +157,9 @@ ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\
 ROLE_BRIEF_EFFORT = re.compile(
     r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:\s*[\u2013\u2014-]\s*(\d[\d,]*(?:\.\d+)?))?\s*'
     r'(min(?:ute)?s?|h(?:(?:ou)?rs?)?)\b', re.I)
+# "2 hours 30 minutes", "2 h, 30 min" or "1h30" is one estimate, so it is summed before the cap applies.
+ROLE_BRIEF_COMPOUND = re.compile(
+    r'(?<![\d.,])(\d+(?:\.\d+)?)\s*h(?:(?:ou)?rs?)?\s*,?\s*(?:and\s+)?(\d{1,2})\s*(?:min(?:ute)?s?)?\b(?!\s*[\u2013\u2014-])', re.I)
 ROLE_BRIEF_WINDOW = re.compile(
     r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+(?:/[A-Za-z0-9_+-]+)+)`'
     r'(?:\s*\(([^()]*)\))?')
@@ -240,16 +243,17 @@ def _window_problems(section):
             finish += timedelta(days=1)
         # A reader in that zone goes by the stated date, so a local start on another day must say so.
         local_day = begin.astimezone(tz).date()
-        if local_day != on:
-            named = ROLE_BRIEF_DATE.search(local_note or '')
-            named_day = _brief_date(named, problems) if named else None
-            if named is None:
-                problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, not {on.isoformat()}; '
-                                f'write the local date after it, such as ({local_day.strftime("%A")} '
-                                f'{local_day.day} {local_day.strftime("%B %Y")})')
-            elif named_day is not None and named_day != local_day:
+        named = ROLE_BRIEF_DATE.search(local_note or '')
+        named_day = _brief_date(named, problems) if named else None
+        if named is not None:
+            # A local date written after a window must be the window's local date, rollover or not.
+            if named_day is not None and named_day != local_day:
                 problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, '
                                 f'not {named_day.isoformat()} as written')
+        elif local_day != on:
+            problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, not {on.isoformat()}; '
+                            f'write the local date after it, such as ({local_day.strftime("%A")} '
+                            f'{local_day.day} {local_day.strftime("%B %Y")})')
         for utc, (expected_h, expected_m) in [(begin, (lh, lm)), (finish, (lh2, lm2))]:
             local = utc.astimezone(tz)
             if (local.hour, local.minute) != (expected_h, expected_m):
@@ -280,7 +284,8 @@ def role_brief_problems(text):
             problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
             continue
         when, output, stop = row[1], row[2], row[3]
-        efforts = [_minutes(n, effort.group(3)) for effort in ROLE_BRIEF_EFFORT.finditer(when)
+        summed = ROLE_BRIEF_COMPOUND.sub(lambda m: f'{_minutes(m.group(1), "h") + int(m.group(2))} min', when)
+        efforts = [_minutes(n, effort.group(3)) for effort in ROLE_BRIEF_EFFORT.finditer(summed)
                    for n in effort.groups()[:2] if n]
         if not efforts:
             problems.append(f'role "{role}" needs an effort estimate in minutes, such as 30-45 min')

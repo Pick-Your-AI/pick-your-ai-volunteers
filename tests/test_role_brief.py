@@ -203,6 +203,17 @@ class RoleBriefTest(unittest.TestCase):
             with self.subTest(effort=effort):
                 self.assertEqual(role_brief_problems(brief(ROLES.replace("30\u201345 min", effort))), [])
 
+    def test_a_compound_estimate_is_summed(self):
+        for effort, total in [("2 hours 30 minutes", 150), ("2 h, 30 min", 150), ("1h45", 105),
+                              ("1 hour and 15 min", 75), ("1\u20132 hours 30 min", 150)]:
+            with self.subTest(effort=effort):
+                problems = role_brief_problems(brief(ROLES.replace("30\u201345 min", effort)))
+                expected = ([] if total <= 120 else
+                            [f'role "Example researcher" estimates {total} min; split it so one task fits in 120 min'])
+                self.assertEqual(problems, expected)
+        # Two separate estimates stay separate.
+        self.assertEqual(role_brief_problems(brief(ROLES.replace("30\u201345 min", "1 hour; 30 min"))), [])
+
     def test_a_utc_window_without_a_colon_is_reported(self):
         for spelling in ["2100\u20132130 UTC", "9pm UTC", "9:30 p.m. UTC", "21h UTC", "2100Z", "16:00 GMT", "16:00 utc", "2100z"]:
             with self.subTest(spelling=spelling):
@@ -250,6 +261,18 @@ class RoleBriefTest(unittest.TestCase):
         self.assertEqual(role_brief_problems(brief(windows=windows)), [])
         self.assertEqual(role_brief_problems(brief(windows=windows.replace("(Saturday 13", "(Friday 13"))),
                          ["2027-03-13 is a Saturday, not a Friday"])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_a_local_date_is_checked_without_a_rollover_too(self):
+        window = "`16:00\u201316:30 UTC` = `08:00\u201308:30 America/Los_Angeles`"
+        right = WINDOWS.replace(window, window + " (Thursday 7 January 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=right)), [])
+        wrong = WINDOWS.replace(window, window + " (Friday 8 January 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=wrong)), [
+            "window 16:00\u201316:30 UTC starts on 2027-01-07 in America/Los_Angeles, not 2027-01-08 as written",
+        ])
+        unreal = WINDOWS.replace(window, window + " (31 February 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=unreal)), ['window date "31 February 2027" is not a real date'])
 
     @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
     def test_the_midnight_rollover_uses_the_next_days_offset(self):
