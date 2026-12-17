@@ -192,5 +192,64 @@ class RoleBriefTest(unittest.TestCase):
         windows = WINDOWS.replace("\n## What coverage", second + "\n## What coverage")
         self.assertEqual(role_brief_problems(brief(windows=windows)), ["2027-01-09 is a Saturday, not a Tuesday"])
 
+    def test_an_effort_in_hours_counts_against_the_cap(self):
+        for effort, longest in [("45 min, then 3 hours of follow-up", 180), ("2.5 h", 150),
+                                ("1\u20133 hrs", 180), ("30 min, then 1,000 min", 1000)]:
+            with self.subTest(effort=effort):
+                roles = ROLES.replace("30\u201345 min", effort)
+                self.assertEqual(role_brief_problems(brief(roles)),
+                                 [f'role "Example researcher" estimates {longest} min; split it so one task fits in 120 min'])
+        for effort in ["90 minutes", "1\u20132 hours", "45 mins"]:
+            with self.subTest(effort=effort):
+                self.assertEqual(role_brief_problems(brief(ROLES.replace("30\u201345 min", effort))), [])
+
+    def test_a_utc_window_without_a_colon_is_reported(self):
+        for spelling in ["2100\u20132130 UTC", "9pm UTC", "9:30 p.m. UTC", "21h UTC", "2100Z", "16:00 GMT"]:
+            with self.subTest(spelling=spelling):
+                windows = WINDOWS.replace("- **Asynchronous:**", f"- {spelling}: an extra window.\n- **Asynchronous:**")
+                problems = role_brief_problems(brief(windows=windows))
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn("needs its local time", problems[0])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_zones_with_more_parts_are_checked(self):
+        for local in ["`18:00\u201318:30 America/Argentina/Buenos_Aires`", "`16:00\u201316:30 America/Indiana/Indianapolis`",
+                      "`16:00\u201316:30 America/Port-au-Prince`", "`13:00\u201313:30 Etc/GMT+8`"]:
+            with self.subTest(local=local):
+                windows = WINDOWS.replace("`13:00\u201313:30 America/Los_Angeles`", local)
+                self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+        windows = WINDOWS.replace("`13:00\u201313:30 America/Los_Angeles`", "`19:00\u201319:30 America/Argentina/Buenos_Aires`")
+        self.assertEqual(len(role_brief_problems(brief(windows=windows))), 2)
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_a_local_start_on_another_day_must_name_that_day(self):
+        # 06:00 UTC on Thursday 7 January is 22:00 on Wednesday 6 January in Los Angeles.
+        late = "`06:00\u201306:30 UTC` = `22:00\u201322:30 America/Los_Angeles`"
+        windows = WINDOWS.replace("`21:00\u201321:30 UTC` = `13:00\u201313:30 America/Los_Angeles`", late)
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [
+            "window 06:00\u201306:30 UTC starts on 2027-01-06 in America/Los_Angeles, not 2027-01-07; "
+            "write the local date after it, such as (Wednesday 6 January 2027)",
+        ])
+        named = WINDOWS.replace("`21:00\u201321:30 UTC` = `13:00\u201313:30 America/Los_Angeles`",
+                                late + " (Wednesday 6 January 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=named)), [])
+        wrong = WINDOWS.replace("`21:00\u201321:30 UTC` = `13:00\u201313:30 America/Los_Angeles`",
+                                late + " (Thursday 7 January 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=wrong)), [
+            "window 06:00\u201306:30 UTC starts on 2027-01-06 in America/Los_Angeles, not 2027-01-07 as written",
+        ])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_the_midnight_rollover_uses_the_next_days_offset(self):
+        # Berlin moves to summer time at 01:00 UTC on Sunday 28 March 2027, inside this window.
+        windows = WINDOWS.replace("Thursday 7 January 2027", "Saturday 27 March 2027")
+        windows = windows.replace("`16:00\u201316:30 UTC` = `08:00\u201308:30 America/Los_Angeles`",
+                                  "`16:00\u201316:30 UTC` = `17:00\u201317:30 Europe/Berlin`")
+        windows = windows.replace("`21:00\u201321:30 UTC` = `13:00\u201313:30 America/Los_Angeles`",
+                                  "`23:30\u201301:30 UTC` = `00:30\u201303:30 Europe/Berlin` (Sunday 28 March 2027)")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+        # Without the rollover the end would read 02:30, the winter offset.
+        self.assertEqual(len(role_brief_problems(brief(windows=windows.replace("03:30 Europe", "02:30 Europe")))), 1)
+
 if __name__ == "__main__":
     unittest.main()

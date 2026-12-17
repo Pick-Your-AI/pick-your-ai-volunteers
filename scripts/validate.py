@@ -153,15 +153,28 @@ ROLE_BRIEF_HEADER = ['Role', 'When and where it can be done', 'Output and handof
 ROLE_BRIEF_WINDOWS = '## Pick a window privately'
 ROLE_BRIEF_MAX_MINUTES = 120
 ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\b', re.I)
-ROLE_BRIEF_EFFORT = re.compile(r'\b(\d{1,3})(?:\s*[\u2013\u2014-]\s*(\d{1,3}))?\s*min\b', re.I)
+# Minutes or hours, so a shift written in hours ("3 hours") counts against the cap too.
+ROLE_BRIEF_EFFORT = re.compile(
+    r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:\s*[\u2013\u2014-]\s*(\d[\d,]*(?:\.\d+)?))?\s*'
+    r'(min(?:ute)?s?|h(?:(?:ou)?rs?)?)\b', re.I)
 ROLE_BRIEF_WINDOW = re.compile(
-    r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+/[A-Za-z_]+)`')
+    r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+(?:/[A-Za-z0-9_+-]+)+)`'
+    r'(?:\s*\(([^()]*)\))?')
 # Any UTC time or range, in any spelling, so a window the strict form above misses is reported, not skipped.
-ROLE_BRIEF_ANY_UTC = re.compile(r'\b\d{1,2}:\d{2}(?:\s*[\u2013\u2014-]\s*\d{1,2}:\d{2})?\s*UTC\b')
+# 16:00, 1600, 4pm and 16h spellings, with UTC, GMT or a Z suffix.
+_ANY_TIME = r'\d{1,2}(?::\d{2}|[0-5]\d)?(?:\s*[ap]\.?m\.?|\s*h)?'
+ROLE_BRIEF_ANY_UTC = re.compile(
+    rf'\b{_ANY_TIME}(?:\s*[\u2013\u2014-]\s*{_ANY_TIME})?(?:\s*(?:UTC|GMT)\b|Z\b)', re.I)
 ROLE_BRIEF_DATE = re.compile(
     r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?,?\s*(\d{1,2}) '
     r'(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
 ROLE_BRIEF_WINDOW_FORM = 'as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`'
+
+
+def _minutes(number, unit):
+    """An effort figure in whole minutes, from minutes or hours."""
+    value = float(number.replace(',', ''))
+    return round(value * 60) if unit.lower().startswith('h') else round(value)
 
 
 def _brief_date(match, problems):
@@ -204,7 +217,8 @@ def _window_problems(section):
     if not available_timezones():  # no time zone database here (e.g. Windows without tzdata)
         return problems
     for window in windows:
-        uh, um, uh2, um2, lh, lm, lh2, lm2, zone = (int(g) if g.isdigit() else g for g in window.groups())
+        uh, um, uh2, um2, lh, lm, lh2, lm2 = (int(g) for g in window.groups()[:8])
+        zone, local_note = window.group(9), window.group(10)
         shown = window.group(0).split('`')[1]
         if max(uh, uh2, lh, lh2) > 23 or max(um, um2, lm, lm2) > 59:
             problems.append(f'window "{window.group(0)}" has a time that does not exist')
@@ -223,6 +237,18 @@ def _window_problems(section):
         finish = datetime(on.year, on.month, on.day, uh2, um2, tzinfo=timezone.utc)
         if finish <= begin:  # the window crosses midnight UTC
             finish += timedelta(days=1)
+        # A reader in that zone goes by the stated date, so a local start on another day must say so.
+        local_day = begin.astimezone(tz).date()
+        if local_day != on:
+            named = ROLE_BRIEF_DATE.search(local_note or '')
+            named_day = _brief_date(named, problems) if named else None
+            if named is None:
+                problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, not {on.isoformat()}; '
+                                f'write the local date after it, such as ({local_day.strftime("%A")} '
+                                f'{local_day.day} {local_day.strftime("%B %Y")})')
+            elif named_day is not None and named_day != local_day:
+                problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, '
+                                f'not {named_day.isoformat()} as written')
         for utc, (expected_h, expected_m) in [(begin, (lh, lm)), (finish, (lh2, lm2))]:
             local = utc.astimezone(tz)
             if (local.hour, local.minute) != (expected_h, expected_m):
@@ -253,7 +279,8 @@ def role_brief_problems(text):
             problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
             continue
         when, output, stop = row[1], row[2], row[3]
-        efforts = [int(n) for effort in ROLE_BRIEF_EFFORT.finditer(when) for n in effort.groups() if n]
+        efforts = [_minutes(n, effort.group(3)) for effort in ROLE_BRIEF_EFFORT.finditer(when)
+                   for n in effort.groups()[:2] if n]
         if not efforts:
             problems.append(f'role "{role}" needs an effort estimate in minutes, such as 30-45 min')
         else:
