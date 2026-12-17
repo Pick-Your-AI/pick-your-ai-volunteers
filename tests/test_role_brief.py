@@ -205,7 +205,8 @@ class RoleBriefTest(unittest.TestCase):
 
     def test_a_compound_estimate_is_summed(self):
         for effort, total in [("2 hours 30 minutes", 150), ("2 h, 30 min", 150), ("1h45", 105),
-                              ("1 hour and 15 min", 75), ("1\u20132 hours 30 min", 150)]:
+                              ("1 hour and 15 min", 75), ("1\u20132 hours 30 min", 150),
+                              ("2 hours 30\u201345 min", 165), ("1 h 30-45 minutes", 105), ("1 hour, 15\u201330 min", 90)]:
             with self.subTest(effort=effort):
                 problems = role_brief_problems(brief(ROLES.replace("30\u201345 min", effort)))
                 expected = ([] if total <= 120 else

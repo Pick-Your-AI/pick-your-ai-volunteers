@@ -157,9 +157,10 @@ ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\
 ROLE_BRIEF_EFFORT = re.compile(
     r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:\s*[\u2013\u2014-]\s*(\d[\d,]*(?:\.\d+)?))?\s*'
     r'(min(?:ute)?s?|h(?:(?:ou)?rs?)?)\b', re.I)
-# "2 hours 30 minutes", "2 h, 30 min" or "1h30" is one estimate, so it is summed before the cap applies.
+# "2 hours 30 minutes", "2 h, 30 min", "1h30" or "2 hours 30-45 min" is one estimate, summed before the cap applies.
 ROLE_BRIEF_COMPOUND = re.compile(
-    r'(?<![\d.,])(\d+(?:\.\d+)?)\s*h(?:(?:ou)?rs?)?\s*,?\s*(?:and\s+)?(\d{1,2})\s*(?:min(?:ute)?s?)?\b(?!\s*[\u2013\u2014-])', re.I)
+    r'(?<![\d.,])(\d+(?:\.\d+)?)\s*h(?:(?:ou)?rs?)?\s*,?\s*(?:and\s+)?(\d{1,2})'
+    r'(?:\s*[\u2013\u2014-]\s*(\d{1,2}))?\s*(?:min(?:ute)?s?)?\b(?!\s*[\u2013\u2014-])', re.I)
 ROLE_BRIEF_WINDOW = re.compile(
     r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+(?:/[A-Za-z0-9_+-]+)+)`'
     r'(?:\s*\(([^()]*)\))?')
@@ -178,6 +179,13 @@ def _minutes(number, unit):
     """An effort figure in whole minutes, from minutes or hours."""
     value = float(number.replace(',', ''))
     return round(value * 60) if unit.lower().startswith('h') else round(value)
+
+
+def _compound_minutes(match):
+    """A compound hours-and-minutes estimate, or range, rewritten as plain minutes."""
+    hours = _minutes(match.group(1), 'h')
+    low, high = int(match.group(2)), match.group(3)
+    return f'{hours + low}\u2013{hours + int(high)} min' if high else f'{hours + low} min'
 
 
 def _brief_date(match, problems):
@@ -284,7 +292,7 @@ def role_brief_problems(text):
             problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
             continue
         when, output, stop = row[1], row[2], row[3]
-        summed = ROLE_BRIEF_COMPOUND.sub(lambda m: f'{_minutes(m.group(1), "h") + int(m.group(2))} min', when)
+        summed = ROLE_BRIEF_COMPOUND.sub(_compound_minutes, when)
         efforts = [_minutes(n, effort.group(3)) for effort in ROLE_BRIEF_EFFORT.finditer(summed)
                    for n in effort.groups()[:2] if n]
         if not efforts:
