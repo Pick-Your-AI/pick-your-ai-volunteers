@@ -2,7 +2,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from jsonschema import Draft202012Validator, FormatChecker
 from program import fresh
 
@@ -155,37 +155,48 @@ ROLE_BRIEF_MAX_MINUTES = 120
 ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\b', re.I)
 ROLE_BRIEF_EFFORT = re.compile(r'\b(\d{1,3})(?:\s*[\u2013\u2014-]\s*(\d{1,3}))?\s*min\b', re.I)
 ROLE_BRIEF_WINDOW = re.compile(
-    r'`(\d{2}):(\d{2})[\u2013-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013-](\d{2}):(\d{2}) ([A-Za-z]+/[A-Za-z_]+)`')
+    r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+/[A-Za-z_]+)`')
+# Any UTC time or range, in any spelling, so a window the strict form above misses is reported, not skipped.
+ROLE_BRIEF_ANY_UTC = re.compile(r'\b\d{1,2}:\d{2}(?:\s*[\u2013\u2014-]\s*\d{1,2}:\d{2})?\s*UTC\b')
 ROLE_BRIEF_DATE = re.compile(
     r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?,?\s*(\d{1,2}) '
     r'(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
+ROLE_BRIEF_WINDOW_FORM = 'as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`'
+
+
+def _brief_date(match, problems):
+    """The date a ROLE_BRIEF_DATE match names, after checking it is real and its weekday fits."""
+    weekday, day, month, year = match.groups()
+    try:
+        on = datetime.strptime(f'{day} {month} {year}', '%d %B %Y').date()
+    except ValueError:
+        problems.append(f'window date "{match.group(0).strip()}" is not a real date')
+        return None
+    if weekday and on.strftime('%A') != weekday:
+        problems.append(f'{on.isoformat()} is a {on.strftime("%A")}, not a {weekday}')
+    return on
 
 
 def _window_problems(section):
-    """Proposed UTC windows, each with a local time that matches the brief's date, and one async option."""
+    """Proposed UTC windows, each with a local time that matches its date, and one async option."""
     problems = []
     if not re.search(r'\bproposed\b', section, re.I):
         problems.append('window section must say the windows are proposed, not staffed')
     if not re.search(r'^\s*[-*]\s*\**asynchronous', section, re.I | re.M):
         problems.append('window section needs an asynchronous option')
-    windows = ROLE_BRIEF_WINDOW.findall(section)
-    utc_only = len(re.findall(r'`\d{2}:\d{2}[\u2013-]\d{2}:\d{2} UTC`', section)) - len(windows)
-    if windows and utc_only:
-        problems.append('every UTC window needs its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`')
+    windows = list(ROLE_BRIEF_WINDOW.finditer(section))
     if not windows:
-        problems.append('window section needs at least one UTC window with its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`')
+        problems.append(f'window section needs at least one UTC window with its local time, {ROLE_BRIEF_WINDOW_FORM}')
         return problems
-    date = ROLE_BRIEF_DATE.search(section)
-    if not date:
+    covered = [(w.start(), w.end()) for w in windows]
+    for hit in ROLE_BRIEF_ANY_UTC.finditer(section):
+        if not any(a <= hit.start() < b for a, b in covered):
+            problems.append(f'UTC window "{hit.group(0)}" needs its local time, {ROLE_BRIEF_WINDOW_FORM}')
+    dates = list(ROLE_BRIEF_DATE.finditer(section))
+    if not dates:
         problems.append('window section needs the date the windows are on, such as Thursday 7 January 2027')
         return problems
-    weekday, day, month, year = date.groups()
-    try:
-        on = datetime.strptime(f'{day} {month} {year}', '%d %B %Y').date()
-    except ValueError:
-        return problems + [f'window date "{date.group(0).strip()}" is not a real date']
-    if weekday and on.strftime('%A') != weekday:
-        problems.append(f'{on.isoformat()} is a {on.strftime("%A")}, not a {weekday}')
+    days = {d.start(): _brief_date(d, problems) for d in dates}
     try:
         from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
     except ImportError:  # pragma: no cover - Python 3.9+ always has zoneinfo
@@ -193,19 +204,31 @@ def _window_problems(section):
     if not available_timezones():  # no time zone database here (e.g. Windows without tzdata)
         return problems
     for window in windows:
-        uh, um, uh2, um2, lh, lm, lh2, lm2, zone = window
-        shown = f'{uh}:{um}-{uh2}:{um2} UTC'
+        uh, um, uh2, um2, lh, lm, lh2, lm2, zone = (int(g) if g.isdigit() else g for g in window.groups())
+        shown = window.group(0).split('`')[1]
+        if max(uh, uh2, lh, lh2) > 23 or max(um, um2, lm, lm2) > 59:
+            problems.append(f'window "{window.group(0)}" has a time that does not exist')
+            continue
+        # The date in force is the last one written before the window, or else the section's first.
+        before = [n for n in days if n < window.start()]
+        on = days[max(before)] if before else days[min(days)]
+        if on is None:
+            continue
         try:
             tz = ZoneInfo(zone)
         except (ZoneInfoNotFoundError, ValueError):
             problems.append(f'window {shown} names unknown time zone "{zone}"')
             continue
-        for (h, m), (expected_h, expected_m) in [((uh, um), (lh, lm)), ((uh2, um2), (lh2, lm2))]:
-            utc = datetime(on.year, on.month, on.day, int(h), int(m), tzinfo=timezone.utc)
+        begin = datetime(on.year, on.month, on.day, uh, um, tzinfo=timezone.utc)
+        finish = datetime(on.year, on.month, on.day, uh2, um2, tzinfo=timezone.utc)
+        if finish <= begin:  # the window crosses midnight UTC
+            finish += timedelta(days=1)
+        for utc, (expected_h, expected_m) in [(begin, (lh, lm)), (finish, (lh2, lm2))]:
             local = utc.astimezone(tz)
-            if (local.hour, local.minute) != (int(expected_h), int(expected_m)):
-                problems.append(f'window {shown} says {expected_h}:{expected_m} {zone} for {h}:{m} UTC; '
-                                f'on {on.isoformat()} it is {local.hour:02d}:{local.minute:02d}')
+            if (local.hour, local.minute) != (expected_h, expected_m):
+                problems.append(f'window {shown} says {expected_h:02d}:{expected_m:02d} {zone} for '
+                                f'{utc.hour:02d}:{utc.minute:02d} UTC; on {on.isoformat()} it is '
+                                f'{local.hour:02d}:{local.minute:02d}')
     return problems
 
 
@@ -230,11 +253,11 @@ def role_brief_problems(text):
             problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
             continue
         when, output, stop = row[1], row[2], row[3]
-        effort = ROLE_BRIEF_EFFORT.search(when)
-        if not effort:
+        efforts = [int(n) for effort in ROLE_BRIEF_EFFORT.finditer(when) for n in effort.groups() if n]
+        if not efforts:
             problems.append(f'role "{role}" needs an effort estimate in minutes, such as 30-45 min')
         else:
-            longest = max(int(n) for n in effort.groups() if n)
+            longest = max(efforts)
             if longest > ROLE_BRIEF_MAX_MINUTES:
                 problems.append(f'role "{role}" estimates {longest} min; split it so one task fits in {ROLE_BRIEF_MAX_MINUTES} min')
         if not ROLE_BRIEF_MODES.search(when):

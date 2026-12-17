@@ -106,7 +106,7 @@ class RoleBriefTest(unittest.TestCase):
     def test_a_utc_window_needs_its_local_time(self):
         windows = WINDOWS.replace(" = `13:00\u201313:30 America/Los_Angeles`", "")
         self.assertEqual(role_brief_problems(brief(windows=windows)), [
-            "every UTC window needs its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`",
+            'UTC window "21:00\u201321:30 UTC" needs its local time, as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`',
         ])
         no_windows = "\n## Pick a window privately\n\nProposed windows to follow.\n\n- **Asynchronous:** any time.\n"
         self.assertEqual(role_brief_problems(brief(windows=no_windows)), [
@@ -128,8 +128,8 @@ class RoleBriefTest(unittest.TestCase):
         # Los Angeles is UTC-8 in January; UTC-7 would be the summer offset.
         windows = WINDOWS.replace("`08:00\u201308:30 America/Los_Angeles`", "`09:00\u201309:30 America/Los_Angeles`")
         self.assertEqual(role_brief_problems(brief(windows=windows)), [
-            "window 16:00-16:30 UTC says 09:00 America/Los_Angeles for 16:00 UTC; on 2027-01-07 it is 08:00",
-            "window 16:00-16:30 UTC says 09:30 America/Los_Angeles for 16:30 UTC; on 2027-01-07 it is 08:30",
+            "window 16:00\u201316:30 UTC says 09:00 America/Los_Angeles for 16:00 UTC; on 2027-01-07 it is 08:00",
+            "window 16:00\u201316:30 UTC says 09:30 America/Los_Angeles for 16:30 UTC; on 2027-01-07 it is 08:30",
         ])
 
     @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
@@ -143,8 +143,54 @@ class RoleBriefTest(unittest.TestCase):
     def test_unknown_zone_is_reported(self):
         windows = WINDOWS.replace("`13:00\u201313:30 America/Los_Angeles`", "`13:00\u201313:30 America/Los_Angels`")
         self.assertEqual(role_brief_problems(brief(windows=windows)),
-                         ['window 21:00-21:30 UTC names unknown time zone "America/Los_Angels"'])
+                         ['window 21:00\u201321:30 UTC names unknown time zone "America/Los_Angels"'])
 
+
+    def test_every_effort_in_a_cell_is_checked(self):
+        roles = ROLES.replace("30\u201345 min; remote", "15 min briefing, up to 180 min in total; remote")
+        self.assertEqual(role_brief_problems(brief(roles)),
+                         ['role "Example researcher" estimates 180 min; split it so one task fits in 120 min'])
+
+    def test_a_window_in_another_spelling_is_reported_not_skipped(self):
+        for spelling in ["8:00\u20138:30 UTC", "`8:00-8:30 UTC`", "16:00\u201416:30 UTC", "16:00 UTC"]:
+            with self.subTest(spelling=spelling):
+                windows = WINDOWS.replace("- **Asynchronous:**", f"- {spelling}: an extra window.\n- **Asynchronous:**")
+                problems = role_brief_problems(brief(windows=windows))
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn("needs its local time", problems[0])
+
+    def test_an_em_dash_window_in_the_strict_form_is_checked(self):
+        windows = WINDOWS.replace("`16:00\u201316:30 UTC` = `08:00\u201308:30", "`16:00\u201416:30 UTC` = `08:00\u201408:30")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+
+    def test_impossible_times_are_reported_not_raised(self):
+        for bad in ["`25:00\u201325:30 UTC`", "`16:60\u201316:30 UTC`"]:
+            with self.subTest(bad=bad):
+                windows = WINDOWS.replace("`16:00\u201316:30 UTC`", bad)
+                problems = role_brief_problems(brief(windows=windows))
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn("has a time that does not exist", problems[0])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_a_window_across_midnight_utc_is_checked_on_the_next_day(self):
+        windows = WINDOWS.replace("`21:00\u201321:30 UTC` = `13:00\u201313:30",
+                                  "`23:30\u201300:30 UTC` = `15:30\u201316:30")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_each_window_uses_the_date_written_before_it(self):
+        second = ("\nAnd for Wednesday 7 July 2027:\n\n"
+                  "- `16:00\u201316:30 UTC` = `09:00\u201309:30 America/Los_Angeles`: summer handoff.\n")
+        windows = WINDOWS.replace("\n## What coverage", second + "\n## What coverage")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+        wrong = second.replace("`09:00\u201309:30", "`08:00\u201308:30")
+        windows = WINDOWS.replace("\n## What coverage", wrong + "\n## What coverage")
+        self.assertEqual(len(role_brief_problems(brief(windows=windows))), 2)
+
+    def test_every_date_has_its_weekday_checked(self):
+        second = "\nAnd for Tuesday 9 January 2027:\n"
+        windows = WINDOWS.replace("\n## What coverage", second + "\n## What coverage")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), ["2027-01-09 is a Saturday, not a Tuesday"])
 
 if __name__ == "__main__":
     unittest.main()
