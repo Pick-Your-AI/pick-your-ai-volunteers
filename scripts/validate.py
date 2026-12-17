@@ -160,7 +160,7 @@ ROLE_BRIEF_EFFORT = re.compile(
 # "2 hours 30 minutes", "2 h, 30 min", "1h30" or "2 hours 30-45 min" is one estimate, summed before the cap applies.
 ROLE_BRIEF_COMPOUND = re.compile(
     r'(?<![\d.,])(\d+(?:\.\d+)?)\s*h(?:(?:ou)?rs?)?\s*,?\s*(?:and\s+)?(\d{1,2})'
-    r'(?:\s*[\u2013\u2014-]\s*(\d{1,2}))?\s*(?:min(?:ute)?s?)?\b(?!\s*[\u2013\u2014-])', re.I)
+    r'(?:\s*[\u2013\u2014-]\s*(\d{1,2}))?(?:\s*min(?:ute)?s?)?\b', re.I)
 ROLE_BRIEF_WINDOW = re.compile(
     r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+(?:/[A-Za-z0-9_+-]+)+)`'
     r'(?:\s*\(([^()]*)\))?')
