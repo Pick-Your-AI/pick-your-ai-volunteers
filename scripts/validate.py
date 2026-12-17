@@ -205,7 +205,8 @@ def _window_problems(section):
     for hit in ROLE_BRIEF_ANY_UTC.finditer(section):
         if not any(a <= hit.start() < b for a, b in covered):
             problems.append(f'UTC window "{hit.group(0)}" needs its local time, {ROLE_BRIEF_WINDOW_FORM}')
-    dates = list(ROLE_BRIEF_DATE.finditer(section))
+    # A local date written after a window describes that window only; it never sets the UTC date of the next.
+    dates = [d for d in ROLE_BRIEF_DATE.finditer(section) if not any(a <= d.start() < b for a, b in covered)]
     if not dates:
         problems.append('window section needs the date the windows are on, such as Thursday 7 January 2027')
         return problems

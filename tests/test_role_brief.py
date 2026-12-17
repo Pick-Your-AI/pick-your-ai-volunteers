@@ -204,7 +204,7 @@ class RoleBriefTest(unittest.TestCase):
                 self.assertEqual(role_brief_problems(brief(ROLES.replace("30\u201345 min", effort))), [])
 
     def test_a_utc_window_without_a_colon_is_reported(self):
-        for spelling in ["2100\u20132130 UTC", "9pm UTC", "9:30 p.m. UTC", "21h UTC", "2100Z", "16:00 GMT"]:
+        for spelling in ["2100\u20132130 UTC", "9pm UTC", "9:30 p.m. UTC", "21h UTC", "2100Z", "16:00 GMT", "16:00 utc", "2100z"]:
             with self.subTest(spelling=spelling):
                 windows = WINDOWS.replace("- **Asynchronous:**", f"- {spelling}: an extra window.\n- **Asynchronous:**")
                 problems = role_brief_problems(brief(windows=windows))
@@ -238,6 +238,18 @@ class RoleBriefTest(unittest.TestCase):
         self.assertEqual(role_brief_problems(brief(windows=wrong)), [
             "window 06:00\u201306:30 UTC starts on 2027-01-06 in America/Los_Angeles, not 2027-01-07 as written",
         ])
+
+    @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
+    def test_a_local_date_does_not_set_the_next_windows_date(self):
+        # Los Angeles moves to daylight time on Sunday 14 March 2027; the Saturday note must not pull
+        # the next window back onto the winter offset, nor be weekday-checked twice.
+        windows = WINDOWS.replace("Thursday 7 January 2027", "Sunday 14 March 2027")
+        windows = windows.replace("`16:00\u201316:30 UTC` = `08:00\u201308:30 America/Los_Angeles`",
+                                  "`06:00\u201306:30 UTC` = `22:00\u201322:30 America/Los_Angeles` (Saturday 13 March 2027)")
+        windows = windows.replace("`13:00\u201313:30", "`14:00\u201314:30")
+        self.assertEqual(role_brief_problems(brief(windows=windows)), [])
+        self.assertEqual(role_brief_problems(brief(windows=windows.replace("(Saturday 13", "(Friday 13"))),
+                         ["2027-03-13 is a Saturday, not a Friday"])
 
     @unittest.skipUnless(HAS_TZ_DATABASE, "no time zone database on this machine")
     def test_the_midnight_rollover_uses_the_next_days_offset(self):
