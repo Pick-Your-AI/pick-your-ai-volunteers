@@ -1,13 +1,9 @@
 {
- "compatibility_update": {
-  "date": "2026-11-19",
-  "scope": "Re-encoded only the embedded card icon from WebP to PNG; identical decoded RGBA pixels. Existing artwork retained."
- },
  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
  "evidence": {
   "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
   "inputs": {
-   "description": "Volunteer directory, public-safe intake, placement review and onboarding for Pick Your AI. Planned nonprofit; legal status unverified.",
+   "description": "Volunteer directory, public-safe intake, placement and onboarding for Pick Your AI (being set up as a non-profit).",
    "icon_sha256": "bd8d294fb42f30a6ff6b4194aa1e7f42946f669bb410345cc26170912781c131",
    "language": "Python",
    "license": "MIT",
@@ -16,23 +12,17 @@
    "repo": "pick-your-ai-volunteers",
    "topics": [
     "community",
+    "directory",
     "nonprofit",
     "onboarding",
     "pick-your-ai",
+    "python",
     "volunteers"
    ],
    "type": "dataset",
    "visibility": "public"
   },
-  "missing": [
-   "file:docs/images/social-preview.png",
-   "generation:docs/images/banner.png",
-   "generation:docs/images/card.svg",
-   "generation:docs/images/social-preview.png",
-   "output:docs/images/social-preview.png",
-   "staged:docs/images/banner.png",
-   "staged:docs/images/card.svg"
-  ],
+  "missing": [],
   "outputs": {
    "README.md": {
     "sha256": "4120133319ef02d923dbb3596662671c80a3d06d765ea06cb3532ab72ba1b3b4"
@@ -48,9 +38,9 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "ea60daeacfdb39605a217bf2db5c4b2df5b4efdc76448314ef6a900710387e44",
+ "fingerprint": "a9cc8d225bad5eb8724d9abd96fa43ea71e0615c12bdbaeefdc3bc46978ff415",
  "inputs": {
-  "description": "Volunteer directory, public-safe intake, placement review and onboarding for Pick Your AI. Planned nonprofit; legal status unverified.",
+  "description": "Volunteer directory, public-safe intake, placement and onboarding for Pick Your AI (being set up as a non-profit).",
   "icon_sha256": "bd8d294fb42f30a6ff6b4194aa1e7f42946f669bb410345cc26170912781c131",
   "language": "Python",
   "license": "MIT",
@@ -59,9 +49,11 @@
   "repo": "pick-your-ai-volunteers",
   "topics": [
    "community",
+   "directory",
    "nonprofit",
    "onboarding",
    "pick-your-ai",
+   "python",
    "volunteers"
   ],
   "type": "dataset",
@@ -105,7 +97,7 @@
      "text": "MIT"
     }
    ],
-   "fingerprint": "70f7c67cbb51c4599f16db859627b687ec8a3ab486e4346a6a5d197836d289ef",
+   "fingerprint": "a9cc8d225bad5eb8724d9abd96fa43ea71e0615c12bdbaeefdc3bc46978ff415",
    "icon_source": "override",
    "px": [
     2560,
@@ -113,41 +105,22 @@
    ],
    "repository_id": 1439294441,
    "scale": 2,
-   "sha256": "e8bbd39c93bf187582c6c5c82acf9776ffc2ad1a400eb0d47af5a956b34e1dad",
-   "staged_description": {
-    "live_description_sha256": "bff2bd379300a1dd0e499ebda777c8229f64bcc48eeceebb54d6db94e70e3a57",
-    "sha256": "6236310c062a7c91d7d1fba0f48bc323eb172085dad903a7e9fbb9367b60dfba",
-    "text": "Volunteer directory, public-safe intake, placement and onboarding for Pick Your AI (being set up as a non-profit)."
-   }
+   "sha256": "e8bbd39c93bf187582c6c5c82acf9776ffc2ad1a400eb0d47af5a956b34e1dad"
   },
   "card.svg": {
    "bytes": 26514,
-   "fingerprint": "70f7c67cbb51c4599f16db859627b687ec8a3ab486e4346a6a5d197836d289ef",
+   "fingerprint": "a9cc8d225bad5eb8724d9abd96fa43ea71e0615c12bdbaeefdc3bc46978ff415",
    "repository_id": 1439294441,
-   "sha256": "e42ea8f42c0066b138642fbfa8af97bd2717f3896bc495cb79445d031db6b757",
-   "staged_description": {
-    "live_description_sha256": "bff2bd379300a1dd0e499ebda777c8229f64bcc48eeceebb54d6db94e70e3a57",
-    "sha256": "6236310c062a7c91d7d1fba0f48bc323eb172085dad903a7e9fbb9367b60dfba",
-    "text": "Volunteer directory, public-safe intake, placement and onboarding for Pick Your AI (being set up as a non-profit)."
-   }
-  },
-  "social-preview.png": {
-   "bytes": 63014,
-   "fingerprint": "9d23de5d347edcbf8d049ff12aad0a47f7b9ccc44afd9b55024836ecf90c0c01",
-   "px": [
-    1280,
-    640
-   ],
-   "sha256": "1faaa5518c481a653428a27aa0410287f103bd4a6f01825da0ceef48b6654fe3"
+   "sha256": "e42ea8f42c0066b138642fbfa8af97bd2717f3896bc495cb79445d031db6b757"
   }
  },
  "provenance": {
-  "fingerprint": "ea60daeacfdb39605a217bf2db5c4b2df5b4efdc76448314ef6a900710387e44",
-  "first_run_at": "2026-12-18T02:07:08Z",
-  "last_changed_at": "2026-12-18T02:09:07Z",
-  "last_run_at": "2026-12-18T02:09:07Z",
+  "fingerprint": "a9cc8d225bad5eb8724d9abd96fa43ea71e0615c12bdbaeefdc3bc46978ff415",
+  "first_run_at": "2026-12-18T20:21:46Z",
+  "last_changed_at": "2026-12-18T20:21:46Z",
+  "last_run_at": "2026-12-18T20:21:46Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 2,
+  "run_count": 1,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",
