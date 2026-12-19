@@ -1,7 +1,8 @@
 import json
 import re
+import subprocess
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from jsonschema import Draft202012Validator, FormatChecker
 from program import fresh
 
@@ -11,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # Team descriptions are copied from GitHub, where some name the people who lead the team.
 # The public directory must not export them (docs/operators.md).
 LEAD_NAME = re.compile(
-    r"\b(?:initial\s+|interim\s+|co-?)?leads?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leads are x"
-    r"|\bled\s+by\b"                                                    # "Led by x"
+    r"\b(?:initial\s+|interim\s+|co-?)?lead(?:er)?s?\s*(?:[:\u2013\u2014-]|(?:is|are|was|were)\b)"  # "Lead: x", "Leaders are x"
+    r"|\blead(?:er)?s?\s+\w+\s*:"                                         # "Lead maintainer: x"
+    r"|\bmaintainers?(?:\(s\))?\s*:"                                      # "Maintainers: x"
+    r"|\b(?:led|lead|maintained|owned)\s+by\b"                             # "Led by x", "Owned by x"
     r"|\b(?:owners?|contacts?|point\s+of\s+contact|poc)\s*(?:[:\u2013\u2014-]|(?:is|are)\b)"  # "Owner - x"
     r"|(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*",                           # "@login" (not an e-mail or "Folding@home")
     re.I,
@@ -22,6 +25,294 @@ LEAD_NAME = re.compile(
 def names_a_lead(description):
     return bool(LEAD_NAME.search(description or ''))
 
+
+# An opportunity must not tell applicants a team is empty when the live read found members.
+# Member presence alone does not fill a role (docs/model.md), so only the wording is checked.
+EMPTY_PREDICATE = re.compile(r"\b(?:is|are)\s+(?:recorded\s+as\s+)?empty\b|\bhas\s+no\s+members\b", re.I)
+GENERIC_TEAM_EMPTY = re.compile(
+    r"\b(?:(?:this|the)\s+)?(?:specialty\s+|lead\s+)?team\s+(?:(?:is|are)\s+(?:recorded\s+as\s+)?empty|has\s+no\s+members)\b",
+    re.I,
+)
+
+
+def _named_subject_team(prefix: str, linked: list[dict]) -> dict | None:
+    """Return the linked team whose full name ends ``prefix`` (longest match wins)."""
+    best: dict | None = None
+    best_len = 0
+    for team in linked:
+        name = (team.get('name') or '').strip()
+        if not name or len(name) <= best_len:
+            continue
+        if re.search(rf"(?<!\w){re.escape(name)}$", prefix, re.I):
+            best = team
+            best_len = len(name)
+    return best
+
+
+def _text_calls_populated_team_empty(text: str, linked: list[dict], empty_teams: list[dict]) -> bool:
+    for clause in re.split(r'[.;!?\n]+', text or ''):
+        for match in EMPTY_PREDICATE.finditer(clause):
+            prefix = clause[:match.start()].rstrip()
+            subject_team = _named_subject_team(prefix, linked)
+            if subject_team is not None:
+                if subject_team['membership_observation'] == 'members_present':
+                    return True
+                continue
+            if GENERIC_TEAM_EMPTY.search(clause) and not empty_teams:
+                return True
+    return False
+
+
+def stale_empty_claims(directory):
+    teams = {t['id']: t for t in directory['teams']}
+    stale = []
+    for o in directory['opportunities']:
+        linked = [teams[t] for t in o.get('team_ids', []) if t in teams]
+        populated = [t for t in linked if t['membership_observation'] == 'members_present']
+        if not populated:
+            continue
+        empty_teams = [t for t in linked if t['membership_observation'] != 'members_present']
+        if _text_calls_populated_team_empty(o.get('description') or '', linked, empty_teams) or _text_calls_populated_team_empty(o.get('priority_rationale') or '', linked, empty_teams):
+            stale.append(o['id'])
+    return stale
+
+
+# The CES 2027 brief publishes coverage by role and broad window only (volunteers #12):
+# no roster, exact travel or sleep windows, handles or contact details. The pattern below is a
+# tripwire for common formats, not a guarantee: names and dates still need a human read.
+COVERAGE_BRIEF = 'opportunities/ces-2027-role-brief.md'
+COVERAGE_HEADING = '## What coverage can be shared'
+COVERAGE_STATES = {'unconfirmed', 'covered', 'needs handoff'}
+COVERAGE_PRIVATE = re.compile(
+    r"(?<![\w.])@[A-Za-z0-9][A-Za-z0-9-]*"                  # "@login"
+    r"|[\w.+-]+@[\w-]+\.[\w.-]+"                           # e-mail address
+    r"|\+\d[\d ().-]{7,}\d"                                # international phone
+    r"|(?<![\w-])(?:\(\d{3}\)\s*|\d{3}[-. ])\d{3}[-. ]\d{4}\b"  # 202-555-0123, (202) 555-0123, 555.010.0000
+    r"|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\b\.?"                 # 11pm, 7 a.m., 9:30 AM
+    r"|\b\d{1,2}:\d{2}\b"                                  # 16:00
+    r"|\b(?:[01]\d|2[0-3])[0-5]\d\s*(?:h|hrs?|hours|utc|gmt|z)\b"  # 1600h, 0900 UTC
+    r"|\b(?:[01]\d|2[0-3])[0-5]\d\s*[\u2013\u2014-]\s*(?:[01]\d|2[0-3])[0-5]\d\b",  # 2300-0700
+    re.I,
+)
+
+
+def _table_after(lines, start):
+    """Rows (as cell lists) of the first Markdown table at or after line ``start``, header and divider skipped."""
+    i = start
+    while i < len(lines) and not lines[i].lstrip().startswith('|'):
+        if i > start and lines[i].startswith('## '):
+            return []
+        i += 1
+    rows = []
+    while i < len(lines) and lines[i].lstrip().startswith('|'):
+        rows.append([cell.strip() for cell in lines[i].strip().strip('|').split('|')])
+        i += 1
+    return rows[2:]
+
+
+def coverage_problems(text):
+    """Problems with the brief's public coverage table: every role once, a broad window, a public state, nothing private."""
+    lines = text.splitlines()
+    roles = [row[0] for row in _table_after(lines, 0)]
+    try:
+        start = next(n for n, line in enumerate(lines) if line.strip() == COVERAGE_HEADING)
+    except StopIteration:
+        return [f'missing section "{COVERAGE_HEADING}"']
+    rows = _table_after(lines, start)
+    if not rows:
+        return ['coverage section has no table']
+    problems = []
+    listed = [row[0] for row in rows]
+    for role in roles:
+        if listed.count(role) != 1:
+            problems.append(f'role "{role}" must appear exactly once in the coverage table')
+    for role in listed:
+        if role not in roles:
+            problems.append(f'coverage row "{role}" is not a role in the brief')
+    for row in rows:
+        if len(row) < 3:
+            problems.append(f'coverage row "{row[0]}" needs role, window and state')
+            continue
+        if not row[1]:
+            problems.append(f'coverage row "{row[0]}" has no window')
+        if row[2].strip('`*_ ').lower() not in COVERAGE_STATES:
+            problems.append(f'coverage row "{row[0]}" has state "{row[2]}"; use unconfirmed, covered or needs handoff')
+        for cell in row:
+            hit = COVERAGE_PRIVATE.search(cell)
+            if hit:
+                problems.append(f'coverage row "{row[0]}" publishes "{hit.group(0)}"; keep handles, contacts and exact times private')
+    return problems
+
+
+
+# Volunteers #12 also asks that each role lists its effort, where it can be done, its output and
+# handoff, and a stop condition, and that the brief offers time-zoned remote windows and one
+# asynchronous option. The brief promises "one task, not an entire shift", so no role may
+# estimate more than two hours. Windows stay proposed until a volunteer accepts privately.
+ROLE_BRIEF_HEADER = ['Role', 'When and where it can be done', 'Output and handoff', 'Stop condition']
+ROLE_BRIEF_WINDOWS = '## Pick a window privately'
+ROLE_BRIEF_MAX_MINUTES = 120
+ROLE_BRIEF_MODES = re.compile(r'\b(?:remote|asynchronous|async|on-site|offline)\b', re.I)
+# Minutes or hours, so a shift written in hours ("3 hours") counts against the cap too.
+ROLE_BRIEF_EFFORT = re.compile(
+    r'(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:\s*[\u2013\u2014-]\s*(\d[\d,]*(?:\.\d+)?))?\s*'
+    r'(min(?:ute)?s?|h(?:(?:ou)?rs?)?)\b', re.I)
+# "2 hours 30 minutes", "2 h, 30 min", "1h30" or "2 hours 30-45 min" is one estimate, summed before the cap applies.
+ROLE_BRIEF_COMPOUND = re.compile(
+    r'(?<![\d.,])(\d+(?:\.\d+)?)\s*h(?:(?:ou)?rs?)?\s*,?\s*(?:and\s+)?(\d{1,2})'
+    r'(?:\s*[\u2013\u2014-]\s*(\d{1,2}))?(?:\s*min(?:ute)?s?)?\b', re.I)
+ROLE_BRIEF_WINDOW = re.compile(
+    r'`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) UTC`\s*=\s*`(\d{2}):(\d{2})[\u2013\u2014-](\d{2}):(\d{2}) ([A-Za-z]+(?:/[A-Za-z0-9_+-]+)+)`'
+    r'(?:\s*\(([^()]*)\))?')
+# Any UTC time or range, in any spelling, so a window the strict form above misses is reported, not skipped.
+# 16:00, 1600, 4pm and 16h spellings, with UTC, GMT or a Z suffix.
+_ANY_TIME = r'\d{1,2}(?::\d{2}|[0-5]\d)?(?:\s*[ap]\.?m\.?|\s*h)?'
+ROLE_BRIEF_ANY_UTC = re.compile(
+    rf'\b{_ANY_TIME}(?:\s*[\u2013\u2014-]\s*{_ANY_TIME})?(?:\s*(?:UTC|GMT)\b|Z\b)', re.I)
+ROLE_BRIEF_DATE = re.compile(
+    r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?,?\s*(\d{1,2}) '
+    r'(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
+ROLE_BRIEF_WINDOW_FORM = 'as `HH:MM-HH:MM UTC` = `HH:MM-HH:MM Area/City`'
+
+
+def _minutes(number, unit):
+    """An effort figure in whole minutes, from minutes or hours."""
+    value = float(number.replace(',', ''))
+    return round(value * 60) if unit.lower().startswith('h') else round(value)
+
+
+def _compound_minutes(match):
+    """A compound hours-and-minutes estimate, or range, rewritten as plain minutes."""
+    hours = _minutes(match.group(1), 'h')
+    low, high = int(match.group(2)), match.group(3)
+    return f'{hours + low}\u2013{hours + int(high)} min' if high else f'{hours + low} min'
+
+
+def _brief_date(match, problems):
+    """The date a ROLE_BRIEF_DATE match names, after checking it is real and its weekday fits."""
+    weekday, day, month, year = match.groups()
+    try:
+        on = datetime.strptime(f'{day} {month} {year}', '%d %B %Y').date()
+    except ValueError:
+        problems.append(f'window date "{match.group(0).strip()}" is not a real date')
+        return None
+    if weekday and on.strftime('%A') != weekday:
+        problems.append(f'{on.isoformat()} is a {on.strftime("%A")}, not a {weekday}')
+    return on
+
+
+def _window_problems(section):
+    """Proposed UTC windows, each with a local time that matches its date, and one async option."""
+    problems = []
+    if not re.search(r'\bproposed\b', section, re.I):
+        problems.append('window section must say the windows are proposed, not staffed')
+    if not re.search(r'^\s*[-*]\s*\**asynchronous', section, re.I | re.M):
+        problems.append('window section needs an asynchronous option')
+    windows = list(ROLE_BRIEF_WINDOW.finditer(section))
+    if not windows:
+        problems.append(f'window section needs at least one UTC window with its local time, {ROLE_BRIEF_WINDOW_FORM}')
+        return problems
+    covered = [(w.start(), w.end()) for w in windows]
+    for hit in ROLE_BRIEF_ANY_UTC.finditer(section):
+        if not any(a <= hit.start() < b for a, b in covered):
+            problems.append(f'UTC window "{hit.group(0)}" needs its local time, {ROLE_BRIEF_WINDOW_FORM}')
+    # A local date written after a window describes that window only; it never sets the UTC date of the next.
+    dates = [d for d in ROLE_BRIEF_DATE.finditer(section) if not any(a <= d.start() < b for a, b in covered)]
+    if not dates:
+        problems.append('window section needs the date the windows are on, such as Thursday 7 January 2027')
+        return problems
+    days = {d.start(): _brief_date(d, problems) for d in dates}
+    try:
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
+    except ImportError:  # pragma: no cover - Python 3.9+ always has zoneinfo
+        return problems
+    if not available_timezones():  # no time zone database here (e.g. Windows without tzdata)
+        return problems
+    for window in windows:
+        uh, um, uh2, um2, lh, lm, lh2, lm2 = (int(g) for g in window.groups()[:8])
+        zone, local_note = window.group(9), window.group(10)
+        shown = window.group(0).split('`')[1]
+        if max(uh, uh2, lh, lh2) > 23 or max(um, um2, lm, lm2) > 59:
+            problems.append(f'window "{window.group(0)}" has a time that does not exist')
+            continue
+        # The date in force is the last one written before the window, or else the section's first.
+        before = [n for n in days if n < window.start()]
+        on = days[max(before)] if before else days[min(days)]
+        if on is None:
+            continue
+        try:
+            tz = ZoneInfo(zone)
+        except (ZoneInfoNotFoundError, ValueError):
+            problems.append(f'window {shown} names unknown time zone "{zone}"')
+            continue
+        begin = datetime(on.year, on.month, on.day, uh, um, tzinfo=timezone.utc)
+        finish = datetime(on.year, on.month, on.day, uh2, um2, tzinfo=timezone.utc)
+        if finish <= begin:  # the window crosses midnight UTC
+            finish += timedelta(days=1)
+        # A reader in that zone goes by the stated date, so a local start on another day must say so.
+        local_day = begin.astimezone(tz).date()
+        named = ROLE_BRIEF_DATE.search(local_note or '')
+        named_day = _brief_date(named, problems) if named else None
+        if named is not None:
+            # A local date written after a window must be the window's local date, rollover or not.
+            if named_day is not None and named_day != local_day:
+                problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, '
+                                f'not {named_day.isoformat()} as written')
+        elif local_day != on:
+            problems.append(f'window {shown} starts on {local_day.isoformat()} in {zone}, not {on.isoformat()}; '
+                            f'write the local date after it, such as ({local_day.strftime("%A")} '
+                            f'{local_day.day} {local_day.strftime("%B %Y")})')
+        for utc, (expected_h, expected_m) in [(begin, (lh, lm)), (finish, (lh2, lm2))]:
+            local = utc.astimezone(tz)
+            if (local.hour, local.minute) != (expected_h, expected_m):
+                problems.append(f'window {shown} says {expected_h:02d}:{expected_m:02d} {zone} for '
+                                f'{utc.hour:02d}:{utc.minute:02d} UTC; on {on.isoformat()} it is '
+                                f'{local.hour:02d}:{local.minute:02d}')
+    return problems
+
+
+def role_brief_problems(text):
+    """Problems with the brief's role table and window section (volunteers #12)."""
+    lines = text.splitlines()
+    header = next((line for line in lines if line.lstrip().startswith('|')), None)
+    if header is None:
+        return ['brief has no role table']
+    cells = [cell.strip() for cell in header.strip().strip('|').split('|')]
+    if cells != ROLE_BRIEF_HEADER:
+        return [f'role table columns must be {" | ".join(ROLE_BRIEF_HEADER)}']
+    rows = _table_after(lines, 0)
+    if not rows:
+        return ['role table has no roles']
+    problems = []
+    for row in rows:
+        role = row[0] or '(unnamed)'
+        if not row[0]:
+            problems.append('role table has a row with no role name')
+        if len(row) != len(ROLE_BRIEF_HEADER):
+            problems.append(f'role "{role}" needs a cell for each of: {", ".join(ROLE_BRIEF_HEADER)}')
+            continue
+        when, output, stop = row[1], row[2], row[3]
+        summed = ROLE_BRIEF_COMPOUND.sub(_compound_minutes, when)
+        efforts = [_minutes(n, effort.group(3)) for effort in ROLE_BRIEF_EFFORT.finditer(summed)
+                   for n in effort.groups()[:2] if n]
+        if not efforts:
+            problems.append(f'role "{role}" needs an effort estimate in minutes, such as 30-45 min')
+        else:
+            longest = max(efforts)
+            if longest > ROLE_BRIEF_MAX_MINUTES:
+                problems.append(f'role "{role}" estimates {longest} min; split it so one task fits in {ROLE_BRIEF_MAX_MINUTES} min')
+        if not ROLE_BRIEF_MODES.search(when):
+            problems.append(f'role "{role}" must say where it can be done: remote, asynchronous, on-site or offline')
+        if not output:
+            problems.append(f'role "{role}" needs an output and handoff')
+        if not stop:
+            problems.append(f'role "{role}" needs a stop condition')
+    try:
+        start = next(n for n, line in enumerate(lines) if line.strip() == ROLE_BRIEF_WINDOWS)
+    except StopIteration:
+        return problems + [f'missing section "{ROLE_BRIEF_WINDOWS}"']
+    end = next((n for n in range(start + 1, len(lines)) if lines[n].startswith('## ')), len(lines))
+    return problems + _window_problems('\n'.join(lines[start + 1:end]))
 
 def validate_authority(policy, ids):
     schema = json.loads((ROOT / 'schemas/authority.v2.schema.json').read_text(encoding='utf-8'))
@@ -38,6 +329,29 @@ def validate_authority(policy, ids):
         assert ranks == sorted(ranks), 'Routing roles out of order'
         assert len({step['reviewer'] for step in route}) == len(route), 'Repeated routing recipient'
         assert all(step['reviewer'] in policy['reviewers'] for step in route)
+
+
+def markdown_pages(root=ROOT):
+    """Every tracked Markdown file, so a page outside docs/ cannot gain a dead local link unnoticed."""
+    try:
+        listed = subprocess.run(['git', '-C', str(root), 'ls-files', '-z', '--', '*.md'], capture_output=True, check=True).stdout
+        return sorted(root / name for name in listed.decode('utf-8').split('\0') if name)
+    except (OSError, subprocess.CalledProcessError):  # not a git checkout (e.g. a source archive)
+        return sorted(p for p in root.rglob('*.md')
+                      if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
+
+
+def broken_local_links(pages, root=ROOT):
+    broken = []
+    for page in pages:
+        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
+            if '://' not in target and not target.startswith('#') and not (page.parent / target.split('#')[0]).exists():
+                try:
+                    shown = page.relative_to(root).as_posix()
+                except ValueError:  # a page outside root: fall back to its name
+                    shown = page.name
+                broken.append(f'{shown}: {target}')
+    return broken
 
 
 def validate():
@@ -63,10 +377,14 @@ def validate():
     assert 'internal-discussion' not in json.dumps(d)
     # Team descriptions are copied from GitHub; never export the people they name as leads.
     assert not any(names_a_lead(t['description']) for t in d['teams']), 'Team description names a lead: strip it before export'
-    for page in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', * (ROOT / 'docs').glob('*.md')]:
-        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
-            if '://' not in target and not target.startswith('#'):
-                assert (page.parent / target.split('#')[0]).exists(), f'Broken local link in {page.name}: {target}'
+    stale = stale_empty_claims(d)
+    assert not stale, f'Opportunity says its team is empty, but the team has members: {stale}'
+    problems = coverage_problems((ROOT / COVERAGE_BRIEF).read_text(encoding='utf-8'))
+    assert not problems, f'{COVERAGE_BRIEF} coverage table: {problems}'
+    problems = role_brief_problems((ROOT / COVERAGE_BRIEF).read_text(encoding='utf-8'))
+    assert not problems, f'{COVERAGE_BRIEF} roles and windows: {problems}'
+    broken = broken_local_links(markdown_pages())
+    assert not broken, f'Broken local links: {broken}'
     print(f'Validated {len(ids)} canonical records; no private application data loaded.')
 
 
