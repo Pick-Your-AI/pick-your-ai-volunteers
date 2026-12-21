@@ -121,26 +121,30 @@ def coverage_problems(text):
     rows = _table_after(lines, start)
     if not rows:
         return ['coverage section has no table']
+
+    # CI prints these diagnostics. A rejected value can also appear in a role or state error.
+    def label(value, fallback='[redacted]'):
+        return fallback if COVERAGE_PRIVATE.search(value) else f'"{value}"'
+
     problems = []
     listed = [row[0] for row in rows]
-    for role in roles:
+    for number, role in enumerate(roles, 1):
         if listed.count(role) != 1:
-            problems.append(f'role "{role}" must appear exactly once in the coverage table')
-    for role in listed:
-        if role not in roles:
-            problems.append(f'coverage row "{role}" is not a role in the brief')
-    for row in rows:
+            problems.append(f'role {label(role, str(number))} must appear exactly once in the coverage table')
+    for number, row in enumerate(rows, 1):
+        where = f'coverage row {label(row[0], str(number))}'
+        if row[0] not in roles:
+            problems.append(f'{where} is not a role in the brief')
+        for column, cell in enumerate(row, 1):
+            if COVERAGE_PRIVATE.search(cell):
+                problems.append(f'Please keep handles, contacts and exact times private. Check coverage row {number}, column {column}.')
         if len(row) < 3:
-            problems.append(f'coverage row "{row[0]}" needs role, window and state')
+            problems.append(f'{where} needs role, window and state')
             continue
         if not row[1]:
-            problems.append(f'coverage row "{row[0]}" has no window')
+            problems.append(f'{where} has no window')
         if row[2].strip('`*_ ').lower() not in COVERAGE_STATES:
-            problems.append(f'coverage row "{row[0]}" has state "{row[2]}"; use unconfirmed, covered or needs handoff')
-        for cell in row:
-            hit = COVERAGE_PRIVATE.search(cell)
-            if hit:
-                problems.append(f'coverage row "{row[0]}" publishes "{hit.group(0)}"; keep handles, contacts and exact times private')
+            problems.append(f'{where} has state {label(row[2])}. Please use unconfirmed, covered or needs handoff')
     return problems
 
 
