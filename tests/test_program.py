@@ -170,6 +170,14 @@ class Directory(unittest.TestCase):
         self.d['applications'] = [{'private': 'must not export'}]
         self.assertNotIn('applications', public_export(self.d))
 
+    def test_opportunity_rows_link_their_own_issue_and_evidence(self):
+        page = artifacts(self.d)['docs/opportunities.md']
+        for opportunity in self.d['opportunities']:
+            with self.subTest(opportunity=opportunity['id']):
+                row, = [line for line in page.splitlines() if f"`{opportunity['id']}`" in line]
+                self.assertIn(f"[{opportunity['name']}]({opportunity['github']['url']})", row)
+                self.assertIn(f"[source]({opportunity['evidence'][-1]})", row)
+
     def test_form_options_match_records(self):
         forms = artifacts(self.d)
         self.assertIn(self.o['id'], forms['.github/ISSUE_TEMPLATE/application.yml'])

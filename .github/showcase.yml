@@ -1,5 +1,6 @@
+# Showcase content overrides (content only; colours and fonts come from the skill's brand data).
 for: Pick-Your-AI/pick-your-ai-volunteers
 icon: assets/icon.png
 chips:
-  key: ["Planned nonprofit"]
-  attrs: ["Public-safe intake", "Placement review"]
+  key: ["Volunteer hub"]
+  attrs: ["Python", "MIT"]

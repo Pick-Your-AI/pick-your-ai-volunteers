@@ -98,6 +98,25 @@ class CoverageBriefTest(unittest.TestCase):
                 self.assertEqual(len(problems), 1, problems)
                 self.assertIn("keep handles, contacts and exact times private", problems[0])
 
+    def test_private_details_stay_out_of_coverage_diagnostics(self):
+        cells = ["@synthetic-volunteer", "16:00", "someone@example.invalid", "202-555-0123"]
+        rows = GOOD_ROWS + "| " + " | ".join(cells) + " |\n"
+        report = "\n".join(coverage_problems(brief(rows)))
+        self.assertIn("not a role in the brief", report)
+        self.assertIn("use unconfirmed, covered or needs handoff", report)
+        for column, value in enumerate(cells, 1):
+            with self.subTest(column=column):
+                self.assertNotIn(value, report)
+                self.assertIn(f"coverage row 3, column {column}", report)
+
+    def test_missing_roles_and_short_rows_do_not_repeat_private_details(self):
+        text = brief(GOOD_ROWS + "| @synthetic-volunteer | Async |\n")
+        report = "\n".join(coverage_problems(text.replace("Example researcher", "someone@example.invalid", 1)))
+        self.assertIn("must appear exactly once", report)
+        self.assertIn("needs role, window and state", report)
+        self.assertNotIn("someone@example.invalid", report)
+        self.assertNotIn("@synthetic-volunteer", report)
+
     def test_broad_windows_and_states_are_not_mistaken_for_private_details(self):
         for window in ["Pre-show / async", "After a session / async", "Pre-print / remote",
                        "Show week, 2027", "January 2027 / remote", "Day 1 / morning", "Q1 / async"]:
