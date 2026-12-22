@@ -1,6 +1,6 @@
 # Contributing
 
-Follow the [organization rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md). Changes use branches and PRs. An independent approval of the latest push is required before merge. Never bypass reviews or protections to finish a task.
+Follow the [organization rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md). Changes use branches and PRs. Every pull request into `main` needs approvals from two different reviewers other than the author. An independent approval of the latest push is required before merge. Never bypass reviews or protections to finish a task.
 
 Search this hub, the organization and [prior work](docs/prior-work.md) before proposing changes. Record what you extend and preserve related owners. Schema and governance changes require explicit review; updating a JSON file is not authority to appoint people.
 
