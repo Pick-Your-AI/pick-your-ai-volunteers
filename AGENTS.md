@@ -19,7 +19,7 @@ Pick Your AI's look is defined once, in the [brand kit](https://github.com/Pick-
 
 ## Local vocabulary & navigation
 
-- [INDEX.md](INDEX.md) — Verified inventory of files on `main` and explicit list of remaining unmerged proposals.
+- [INDEX.md](INDEX.md) — Verified inventory of files on `main` and open tracking items.
 - [GLOSSARY.md](GLOSSARY.md) — Draft volunteer domain glossary and shared `Knowledge-Base` meta terms.
 - [ROADMAP.md](ROADMAP.md) — Local milestones grounded in issues and pull requests (`#1`, `#2`–`#8`, `#11`, `#12`, `#20`–`#24`).
 - [llms.txt](llms.txt) — Static AI-reader entry point, boundaries, and inoculation summary.
@@ -28,8 +28,8 @@ Pick Your AI's look is defined once, in the [brand kit](https://github.com/Pick-
 
 ## Repository facts & boundaries
 
-- **Planned nonprofit; legal status unverified (`README.md:15,19`):** Pick Your AI intends to pursue US 501(c)(3) status; incorporation, tax-exempt recognition, fiscal sponsorship, and tax-deductible eligibility are not established. Never claim verified nonprofit registration, legal authority, confirmed staffing capacity, or active placements unless explicitly verified in an accepted canonical source.
-- **Distinguish `main` from open PRs:** `main` includes the volunteer directory, public-safe intake, guarded review workflow (`PR #1`), MIT `LICENSE` (`PR #14`), `opportunities/ces-2027-role-brief.md` (`PR #15`), `.github/workflows/pullfrog.yml` (`PR #19`), `.brand-check.yml`, `.github/workflows/brand-check.yml`, `.github/CODEOWNERS`, the `Brand and styling` section (`PR #26`), and these vocabulary foundation docs. Open `PR #18` remains an unmerged proposal; do not treat unmerged proposals or unresolved `authority.v2.json` policy as active on `main`.
+- **Planned nonprofit; legal status unverified (`README.md:34,94`):** Pick Your AI intends to pursue US 501(c)(3) status; incorporation, tax-exempt recognition, fiscal sponsorship, and tax-deductible eligibility are not established. Never claim verified nonprofit registration, legal authority, confirmed staffing capacity, or active placements unless explicitly verified in an accepted canonical source.
+- **Distinguish `main` from unmerged work:** `main` includes the volunteer directory, public-safe intake, guarded review workflow (`PR #1`), MIT `LICENSE` (`PR #14`), `opportunities/ces-2027-role-brief.md` (`PR #15`), `.github/workflows/pullfrog.yml` (`PR #19`, `PR #38`), `.brand-check.yml`, `.github/workflows/brand-check.yml`, `.github/CODEOWNERS`, the `Brand and styling` section (`PR #26`), the escalation route (`PR #37`), and these vocabulary foundation docs. No open proposals remain for these files (`PR #18` was closed without merging); do not treat unresolved `authority.v2.json` policy as active on `main`.
 - **Conflict hygiene:** Avoid modifying files touched by active overlapping PRs (`README.md`, `.github/ISSUE_TEMPLATE/*`) unless explicitly tasked.
 
 ## Privacy-safe volunteer intake rules

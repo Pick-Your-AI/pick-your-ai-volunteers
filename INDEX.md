@@ -2,21 +2,20 @@
 
 > Inventory of verified files on `main` and the local vocabulary foundation introduced for review (`#20`–`#24`). An index points to where definitions and rules live; it does not define domain terms itself.
 
-## Verified files on `main` (commit `2ae0e41`)
+## Verified files on `main` (commit `19cff98`)
 
 | Path | Role & vocabulary scope |
 |---|---|
-| [README.md](README.md) | Repository overview, program scope (`README.md:11-19`), unverified US 501(c)(3) / legal status notice, public-safe application boundary, unconfirmed recruiting capacity, and disabled decision automation. |
+| [README.md](README.md) | Repository overview, program scope (`README.md:22,40-42,54-56`), unverified nonprofit/legal status notice (`README.md:34`), public-safe intake boundary, unconfirmed recruiting capacity, and disabled decision automation (`PR #44`). |
 | [LICENSE](LICENSE) | MIT license (`PR #14`, merged). |
-| [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [paseo.json](paseo.json), [requirements.txt](requirements.txt) | Contributor rules, agent instructions, worktree lifecycle config, and Python dependencies (`PR #1`, merged). |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [paseo.json](paseo.json), [requirements.txt](requirements.txt) | Contributor rules, agent instructions (including the published escalation route, `PR #37`), worktree lifecycle config, and Python dependencies (`PR #1`, merged). |
 | `schemas/*.schema.json`, `data/*.json`, [public/directory.v1.json](public/directory.v1.json) | Versioned directory, application, decision, authority (`v2`, unresolved policy inactive), project, and verification artifacts (`PR #1`, merged; generated outputs via `scripts/generate.py`). |
 | `.github/ISSUE_TEMPLATE/*.yml`, `.github/pull_request_template.md`, `.github/showcase.yml` | Public-safe application, availability, opportunity, and referral issue forms and repository templates (`PR #1`, merged). |
-| [.github/workflows/intake.yml](.github/workflows/intake.yml), [.github/workflows/validate.yml](.github/workflows/validate.yml), [.github/workflows/project-sync.yml](.github/workflows/project-sync.yml) | Intake, validation, and operator project sync workflows (`PR #1`, merged; decision automation remains disabled pending explicit authority approval). |
-| [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`pullfrog/pullfrog@v0`) with `contents: read` and `id-token: write` (`PR #19`, merged). Consumes an explicit caller `prompt` input; does not define domain schemas. |
-| `scripts/*.py`, `tests/*.py`, `docs/*.md` | Generator, validator, intake, sync, program scripts, unit tests, and operator/volunteer docs (`PR #1`, merged). |
+| [.github/workflows/intake.yml](.github/workflows/intake.yml), [.github/workflows/validate.yml](.github/workflows/validate.yml), [.github/workflows/project-sync.yml](.github/workflows/project-sync.yml) | Intake, validation, and operator project sync workflows (`PR #1`, `PR #35`, `PR #45`, merged; decision automation remains disabled pending explicit authority approval). |
+| [.github/workflows/pullfrog.yml](.github/workflows/pullfrog.yml), [.github/workflows/pullfrog-routine.yml](.github/workflows/pullfrog-routine.yml), [.github/workflows/pullfrog-final.yml](.github/workflows/pullfrog-final.yml) | Manual `workflow_dispatch` Pullfrog agent runner (`actions/checkout@d23441a…` v6, `pullfrog/pullfrog@bc44c37…` v0.1.187; `PR #19`, `PR #38`, merged) and routine/final review workflows (`PR #49`, merged). Consumes an explicit caller `prompt` input; does not define domain schemas. |
+| `scripts/*.py`, `tests/*.py`, `docs/*.md` | Generator, validator, intake, sync, program scripts, unit tests (including adversarial prompt-injection fixtures, `PR #39`), and operator/volunteer docs including branded standard-doc copies (`PR #1`, `PR #33`, `PR #36`, `PR #47`, `PR #48`, merged). |
 | `assets/*` (`PROMPTS.md`, `icon.png`, `social-preview.png`), `docs/images/*` (`banner.png`, `card.svg`, `.showcase.json`), [.gitattributes](.gitattributes), [.gitignore](.gitignore) | Showcase imagery, prompts, assets, and repository configuration present on `main`. |
-| [.brand-check.yml](.brand-check.yml), [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml), [.github/CODEOWNERS](.github/CODEOWNERS) | Warn-mode brand-check CI workflow, brand-kit guidance in `AGENTS.md`, and brand-kit exception ownership (`PR #26`, merged). |
-| [.brand-check.yml](.brand-check.yml) | Runs all six brand checks, still in warn mode (`PR #28`, merged). |
+| [.brand-check.yml](.brand-check.yml), [.github/workflows/brand-check.yml](.github/workflows/brand-check.yml), [.github/CODEOWNERS](.github/CODEOWNERS) | Warn-mode brand-check CI workflow running all six brand checks, brand-kit guidance in `AGENTS.md`, and brand-kit exception ownership (`PR #26`, `PR #28`, `PR #43`, merged). |
 | [data/directory.v1.json](data/directory.v1.json), [public/directory.v1.json](public/directory.v1.json), [docs/directory.md](docs/directory.md) | Directory refreshed from live GitHub reads (`PR #29`, merged); lead names are no longer exported from team descriptions (`PR #31`, merged). |
 | [opportunities/ces-2027-role-brief.md](opportunities/ces-2027-role-brief.md) | CES 2027 opt-in role briefs and private handoffs, linked from `README.md` (`PR #15`, `#12`, merged). |
 
@@ -40,9 +39,8 @@
 
 ## Proposed / unmerged work (not yet on `main`)
 
-The files and structures below exist only in open pull requests or tracking issues and MUST NOT be treated as merged or active on `main`:
+The files and structures below exist only in tracking issues or inactive configs and MUST NOT be treated as merged or active on `main`:
 
-- **README how-to-volunteer section ([PR #18](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/18)):** Open, unmerged.
 - **Unresolved `v2` authority policy activation (`#11`, `docs/unblocking.md`):** Guarded workflows and `data/authority.v2.json` are merged from `PR #1`, while decision automation stays disabled until explicit authority policy approval.
 - **Paused staffing & leadership opportunity records (`#2`–`#8`):** Open issues labeled `status:blocked`; recruiting is paused with unknown openings and unconfirmed receiving capacity.
 - **Vocabulary foundation & Knowledge-Base handback (`#20`–`#24`):** Open tracking issues for index, glossary, CODEOWNERS, dictionary freeze selection, and `llms.txt` / inoculation.
