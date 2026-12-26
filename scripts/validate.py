@@ -345,15 +345,251 @@ def markdown_pages(root=ROOT):
                       if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
 
 
+_BLOCKQUOTE_PREFIX = re.compile(r' {0,3}> ?')
+_OPENING_FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
+_PARAGRAPH_BREAK = re.compile(r'(\n(?:[ \t]*>)*[ \t]*\n)')
+# RFC 3986 URI schemes are 2+ characters in practice; requiring at least two characters
+# prevents Windows drive paths such as "C:/secret.txt" from being skipped as schemes.
+_URI_SCHEME = re.compile(r'^([A-Za-z][A-Za-z0-9+.-]+):')
+
+
+def _strip_fenced_code_blocks(text: str) -> str:
+    """Replace CommonMark fenced code blocks with blank lines."""
+    out: list[str] = []
+    fence_char = ''
+    fence_len = 0
+    fence_bq = 0
+    for line in text.replace('\r\n', '\n').replace('\r', '\n').split('\n'):
+        if fence_char:
+            rest = line
+            depth = 0
+            while depth < fence_bq and (m := _BLOCKQUOTE_PREFIX.match(rest)):
+                depth += 1
+                rest = rest[m.end():]
+            if depth < fence_bq:
+                fence_char = ''
+                fence_len = 0
+                fence_bq = 0
+            else:
+                if re.match(rf' {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$', rest):
+                    fence_char = ''
+                    fence_len = 0
+                    fence_bq = 0
+                out.append('')
+                continue
+        bq = 0
+        rest = line
+        while m := _BLOCKQUOTE_PREFIX.match(rest):
+            bq += 1
+            rest = rest[m.end():]
+        opening = _OPENING_FENCE.match(rest)
+        if opening:
+            marker, info = opening.groups()
+            if marker[0] != '`' or '`' not in info:
+                fence_char = marker[0]
+                fence_len = len(marker)
+                fence_bq = bq
+                out.append('')
+                continue
+        out.append(line)
+    return '\n'.join(out)
+
+
+def _strip_inline_code_in_paragraph(text: str) -> str:
+    """Replace CommonMark inline code spans in a single paragraph with spaces."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == '\\' and i + 1 < n and text[i + 1] in ('`', '\\'):
+            out.append(text[i:i + 2])
+            i += 2
+            continue
+        if ch != '`':
+            out.append(ch)
+            i += 1
+            continue
+        end = i
+        while end < n and text[end] == '`':
+            end += 1
+        ticks = end - i
+        j = end
+        close_end = -1
+        while j < n:
+            if text[j] == '`':
+                k = j
+                while k < n and text[k] == '`':
+                    k += 1
+                if k - j == ticks:
+                    close_end = k
+                    break
+                j = k
+            else:
+                j += 1
+        if close_end != -1:
+            out.append(' ')
+            i = close_end
+        else:
+            out.append(text[i:end])
+            i = end
+    return ''.join(out)
+
+
+def _strip_markdown_code(text: str) -> str:
+    """Strip CommonMark fenced code blocks and inline code spans before link extraction."""
+    unfenced = _strip_fenced_code_blocks(text)
+    parts = _PARAGRAPH_BREAK.split(unfenced)
+    return ''.join(
+        part if index % 2 == 1 else _strip_inline_code_in_paragraph(part)
+        for index, part in enumerate(parts)
+    )
+
+
+def _skip_link_ws(text: str, idx: int) -> int:
+    """Skip horizontal whitespace and at most one non-blank line break inside a link."""
+    n = len(text)
+    while idx < n and text[idx] in (' ', '\t'):
+        idx += 1
+    if idx < n and text[idx] == '\n':
+        next_idx = idx + 1
+        while next_idx < n and text[next_idx] in (' ', '\t'):
+            next_idx += 1
+        if next_idx < n and text[next_idx] != '\n':
+            return next_idx
+    return idx
+
+
+def _consume_link_closing(text: str, idx: int, allow_title: bool) -> int:
+    """Return the index after the closing ')' of a Markdown inline link, or -1."""
+    n = len(text)
+    m = _skip_link_ws(text, idx)
+    if m < n and text[m] == ')':
+        return m + 1
+    if allow_title and m > idx and m < n and text[m] in ('"', "'", '('):
+        close_q = ')' if text[m] == '(' else text[m]
+        m += 1
+        while m < n and text[m] != close_q and text[m] != '\n':
+            if text[m] == '\\' and m + 1 < n and text[m + 1] != '\n':
+                m += 2
+            else:
+                m += 1
+        if m < n and text[m] == close_q:
+            m = _skip_link_ws(text, m + 1)
+            if m < n and text[m] == ')':
+                return m + 1
+    return -1
+
+
+def _iter_link_targets(text: str):
+    """Yield destinations from Markdown inline links after code stripping."""
+    i = 0
+    n = len(text)
+    while i < n:
+        pos = text.find('](', i)
+        if pos == -1:
+            break
+        backslashes = 0
+        b = pos - 1
+        while b >= 0 and text[b] == '\\':
+            backslashes += 1
+            b -= 1
+        if backslashes % 2 == 1:
+            i = pos + 2
+            continue
+        j = _skip_link_ws(text, pos + 2)
+        if j >= n or text[j] == ')':
+            i = j + 1
+            continue
+        if text[j] == '<':
+            k = j + 1
+            while k < n and text[k] not in ('>', '\n'):
+                if text[k] == '\\' and k + 1 < n and text[k + 1] != '\n':
+                    k += 2
+                else:
+                    k += 1
+            if k < n and text[k] == '>':
+                target = text[j + 1:k].strip()
+                after = _consume_link_closing(text, k + 1, allow_title=True)
+                if after != -1:
+                    if target:
+                        yield target
+                    i = after
+                    continue
+            i = pos + 2
+            continue
+        k = j
+        depth = 0
+        while k < n and text[k] not in (' ', '\t', '\n', '\r'):
+            if text[k] == '\\' and k + 1 < n and text[k + 1] not in (' ', '\t', '\n', '\r'):
+                k += 2
+                continue
+            if text[k] == '(':
+                depth += 1
+            elif text[k] == ')':
+                if depth == 0:
+                    break
+                depth -= 1
+            k += 1
+        target = text[j:k]
+        after = _consume_link_closing(text, k, allow_title=True)
+        if after != -1:
+            if target:
+                yield target
+            i = after
+            continue
+        i = pos + 2
+
+
+def _is_nonlocal_uri(target: str) -> bool:
+    """Return True for external URI schemes (excluding local file: URIs)."""
+    match = _URI_SCHEME.match(target)
+    return bool(match and match.group(1).lower() != 'file')
+
+
+def _local_target_valid(page: Path, path_part: str, root_resolved: Path) -> bool:
+    """Return True only when ``path_part`` stays inside ``root_resolved`` and exists."""
+    if not path_part or path_part.startswith(('/', '\\')) or Path(path_part).is_absolute():
+        return False
+    try:
+        page_dir = page.parent.resolve()
+    except (OSError, RuntimeError, ValueError):
+        return False
+    if page_dir.is_relative_to(root_resolved):
+        rel_parts = list(page_dir.relative_to(root_resolved).parts)
+        for part in Path(path_part).parts:
+            if part == '.':
+                continue
+            if part == '..':
+                if not rel_parts:
+                    return False
+                rel_parts.pop()
+            else:
+                rel_parts.append(part)
+    try:
+        resolved = (page.parent / path_part).resolve()
+        return resolved.is_relative_to(root_resolved) and resolved.exists()
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
 def broken_local_links(pages, root=ROOT):
+    root_resolved = Path(root).resolve()
     broken = []
     for page in pages:
-        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
-            if '://' not in target and not target.startswith('#') and not (page.parent / target.split('#')[0]).exists():
+        text = _strip_markdown_code(page.read_text(encoding='utf-8'))
+        for target in _iter_link_targets(text):
+            if target.startswith('#') or _is_nonlocal_uri(target):
+                continue
+            path_part = target.split('#', 1)[0].split('?', 1)[0]
+            if not _local_target_valid(page, path_part, root_resolved):
                 try:
                     shown = page.relative_to(root).as_posix()
-                except ValueError:  # a page outside root: fall back to its name
-                    shown = page.name
+                except ValueError:  # a page outside root: fall back to resolved path or name
+                    try:
+                        shown = page.resolve().relative_to(root_resolved).as_posix()
+                    except ValueError:
+                        shown = page.name
                 broken.append(f'{shown}: {target}')
     return broken
 
