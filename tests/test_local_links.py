@@ -53,6 +53,7 @@ class LocalLinkCheckTest(unittest.TestCase):
             "code spans": ("`[sample](gone.md)`, ``[sample](gone.md) ` `` and `[sample](\ngone.md)`", []),
             "fenced code": ("````md\n```\n[sample](gone.md)\n```\n````", []),
             "fenced code in a quote": ("> ~~~\n> [sample](gone.md)\n\n[gone](gone.md)", ["gone.md"]),
+            "indented code": ("Text\n\n    [sample](gone.md)\n\n1. Step\n\n      [gone](gone.md)", ["gone.md"]),
             "comment": ("<!-- [sample](gone.md) -->", []),
             "line after a tag that stands alone": ('<img src="x.png">\n[sample](gone.md)', []),
             "backtick in a link title": ('[ok](README.md "see `") and [gone](gone.md) and `code`.', ["gone.md"]),
