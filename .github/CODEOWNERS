@@ -2,3 +2,12 @@
 # and the brand kit owners (pick-your-ai-brand-kit decision 0005). A kit owner without write
 # access here is added once they have it (brand-kit #18); until then GitHub would not assign them.
 /.brand-check.yml    @Pick-Your-AI/lead-maintainers-volunteers
+
+# Scoped review ownership for vocabulary foundation and agent-reading files.
+# GitHub branch/ruleset CODEOWNERS enforcement is configured separately.
+/INDEX.md             @Pick-Your-AI/lead-maintainers-volunteers
+/GLOSSARY.md          @Pick-Your-AI/lead-maintainers-volunteers
+/ROADMAP.md           @Pick-Your-AI/lead-maintainers-volunteers
+/llms.txt             @Pick-Your-AI/lead-maintainers-volunteers
+/AGENTS.md            @Pick-Your-AI/lead-maintainers-volunteers
+/.github/CODEOWNERS   @Pick-Your-AI/lead-maintainers-volunteers
