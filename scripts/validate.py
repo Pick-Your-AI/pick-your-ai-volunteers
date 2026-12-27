@@ -1,9 +1,12 @@
 import json
+import posixpath
 import re
 import subprocess
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
+from urllib.parse import unquote
 from jsonschema import Draft202012Validator, FormatChecker
+from markdown_it import MarkdownIt
 from program import fresh
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -345,11 +348,44 @@ def markdown_pages(root=ROOT):
                       if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
 
 
+# A CommonMark parser with GitHub's tables decides what is a link, so code samples, comments and raw HTML are left alone.
+MARKDOWN = MarkdownIt('commonmark').enable('table')
+MARKDOWN.validateLink = lambda url: True  # the default drops "file:" links, which have to be reported
+MARKDOWN.normalizeLink = lambda url: url  # the default rewrites a target, which should be reported as written
+URI_SCHEME = re.compile(r'([a-z][a-z0-9+.-]*):', re.I)
+
+
+def link_targets(text):
+    """The target of every link and image on the rendered page."""
+    # GitHub reads "[^1]: text" as a footnote, which works like a list item. CommonMark alone takes the text for an address.
+    text = re.sub(r'^([ >]*)\[\^[^\]\s]+\]:', r'\1- ', text, flags=re.M)
+    for block in MARKDOWN.parse(text):
+        for token in block.children or []:
+            if token.type in ('link_open', 'image'):
+                yield token.attrGet('href' if token.type == 'link_open' else 'src')
+
+
+def leads_somewhere(target, page, root):
+    """False for a local link that does not reach a file or folder inside root. Web links are not checked."""
+    scheme = URI_SCHEME.match(target)
+    if scheme:  # "file:" and a drive such as "C:" are on the reader's own disk, every other scheme is not local
+        return len(scheme[1]) > 1 and scheme[1].lower() != 'file'
+    if target.startswith('//'):  # "//example.org/guide" is a web link too, it only leaves out "https:"
+        return True
+    path = unquote(re.split('[?#]', target)[0])  # empty for a link within the page, which leads to the page's own folder
+    try:
+        # A browser resolves ".." before it asks for the file, so climbing out of the repository and back in does not work.
+        inside = posixpath.normpath((page.parent.relative_to(root) / path).as_posix())
+        return not inside.startswith(('/', '../')) and (root / inside).resolve(strict=True).is_relative_to(root.resolve())
+    except (OSError, RuntimeError, ValueError):  # missing, a symlink loop, or a name no file can have
+        return False
+
+
 def broken_local_links(pages, root=ROOT):
     broken = []
     for page in pages:
-        for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):
-            if '://' not in target and not target.startswith('#') and not (page.parent / target.split('#')[0]).exists():
+        for target in link_targets(page.read_text(encoding='utf-8')):
+            if not leads_somewhere(target, page, root):
                 try:
                     shown = page.relative_to(root).as_posix()
                 except ValueError:  # a page outside root: fall back to its name
