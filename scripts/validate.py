@@ -351,6 +351,8 @@ _PARAGRAPH_BREAK = re.compile(r'(\n(?:[ \t]*>)*[ \t]*\n)')
 # RFC 3986 URI schemes are 2+ characters in practice; requiring at least two characters
 # prevents Windows drive paths such as "C:/secret.txt" from being skipped as schemes.
 _URI_SCHEME = re.compile(r'^([A-Za-z][A-Za-z0-9+.-]+):')
+_WINDOWS_DRIVE_PATH = re.compile(r'^[A-Za-z]:')
+_FILE_URI = re.compile(r'^file:', re.I)
 
 
 def _strip_fenced_code_blocks(text: str) -> str:
@@ -549,7 +551,13 @@ def _is_nonlocal_uri(target: str) -> bool:
 
 def _local_target_valid(page: Path, path_part: str, root_resolved: Path) -> bool:
     """Return True only when ``path_part`` stays inside ``root_resolved`` and exists."""
-    if not path_part or path_part.startswith(('/', '\\')) or Path(path_part).is_absolute():
+    if (
+        not path_part
+        or path_part.startswith(('/', '//', '\\'))
+        or _WINDOWS_DRIVE_PATH.match(path_part)
+        or _FILE_URI.match(path_part)
+        or Path(path_part).is_absolute()
+    ):
         return False
     try:
         page_dir = page.parent.resolve()

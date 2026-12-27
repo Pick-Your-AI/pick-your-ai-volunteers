@@ -152,6 +152,46 @@ class LocalLinkCheckTest(unittest.TestCase):
                 ],
             )
 
+    def test_rejects_drive_file_uri_and_unc_targets_even_when_target_file_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "file-guide.md").write_text("# File Guide\n", encoding="utf-8")
+            readme = root / "README.md"
+            readme.write_text(
+                "[ok](README.md)\n"
+                "[ok-file-prefix](file-guide.md)\n"
+                "[drive-dotdot](C:/../README.md)\n"
+                "[file-dotdot](file:///../README.md)\n"
+                "[file-upper-dotdot](FILE:///../README.md)\n"
+                "[drive-backslash](c:\\..\\README.md)\n"
+                "[protocol-relative](//evil.example/README.md)\n"
+                "[unc-backslash](\\\\evil.example\\share\\README.md)\n",
+                encoding="utf-8",
+            )
+            nested = root / "docs" / "guide.md"
+            nested.write_text(
+                "[ok](../README.md)\n"
+                "[nested-drive](C:/../../README.md)\n"
+                "[nested-file](file:///../../README.md)\n"
+                "[nested-file-host](file://localhost/../../../README.md)\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                broken_local_links([readme, nested], root),
+                [
+                    "README.md: C:/../README.md",
+                    "README.md: file:///../README.md",
+                    "README.md: FILE:///../README.md",
+                    "README.md: c:\\..\\README.md",
+                    "README.md: //evil.example/README.md",
+                    "README.md: \\\\evil.example\\share\\README.md",
+                    "docs/guide.md: C:/../../README.md",
+                    "docs/guide.md: file:///../../README.md",
+                    "docs/guide.md: file://localhost/../../../README.md",
+                ],
+            )
+
     def test_ignores_inline_code_spans_while_checking_real_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
