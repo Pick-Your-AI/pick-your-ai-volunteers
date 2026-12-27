@@ -277,6 +277,122 @@ class LocalLinkCheckTest(unittest.TestCase):
                 ],
             )
 
+    def test_multiline_link_titles_follow_commonmark_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ok.md").write_text("# OK\n", encoding="utf-8")
+            page = root / "README.md"
+            page.write_text(
+                '[ok-double](ok.md "line one\nline two")\n\n'
+                "[ok-single](ok.md 'line one\nline two')\n\n"
+                "[ok-paren](ok.md (line one\nline two))\n\n"
+                '[ok-newline-before](ok.md\n  "line one\n  line two"\n)\n\n'
+                '[broken-double](missing1.md "line one\nline two")\n\n'
+                "[broken-single](missing2.md 'line one\nline two')\n\n"
+                "[broken-paren](missing3.md (line one\nline two))\n\n"
+                '[broken-newline-before](missing4.md\n  "line one\n  line two"\n)\n\n'
+                '[broken-angled](<missing5.md> "line one\nline two")\n\n'
+                '[broken-escaped-double](missing6.md "escaped \\"quote\\"\nline two")\n\n'
+                "[broken-escaped-paren](missing7.md (escaped \\(paren\\)\nline two))\n\n"
+                '> [broken-quoted](missing8.md\n> "line one\n> line two")\n\n'
+                '[broken-code-line](missing9.md "line one\n`code`\nline two")\n\n'
+                '[blank-line-breaks-double](ok.md "broken [caught](after-blank.md)\n\nclosing")\n\n'
+                "[ws-blank-breaks-single](ok.md 'broken [caught2](after-ws-blank.md)\n  \t \nclosing')\n\n"
+                "[unescaped-paren-breaks](ok.md (bad (paren) [caught3](after-unescaped-paren.md)\nline two))\n\n"
+                '[blank-before-title](ok.md\n\n"not a title") and [caught4](after-pre-blank.md)\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                broken_local_links([page], root),
+                [
+                    "README.md: missing1.md",
+                    "README.md: missing2.md",
+                    "README.md: missing3.md",
+                    "README.md: missing4.md",
+                    "README.md: missing5.md",
+                    "README.md: missing6.md",
+                    "README.md: missing7.md",
+                    "README.md: missing8.md",
+                    "README.md: missing9.md",
+                    "README.md: after-blank.md",
+                    "README.md: after-ws-blank.md",
+                    "README.md: after-unescaped-paren.md",
+                    "README.md: after-pre-blank.md",
+                ],
+            )
+
+    def test_resets_inline_code_scanning_at_commonmark_block_boundaries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ok.md").write_text("# OK\n", encoding="utf-8")
+            page = root / "README.md"
+            page.write_text(
+                "# heading `\n"
+                "[broken](from-heading.md)\n"
+                "`\n\n"
+                "- item `\n"
+                "- [broken](from-bullet-list.md) `\n\n"
+                "1. first `\n"
+                "2. [broken](from-ordered-list.md) `\n\n"
+                "- outer `\n"
+                "  - [broken](from-nested-list.md) `\n\n"
+                "Intro `\n"
+                "> [broken](from-enter-quote.md) `\n\n"
+                "> Outer `\n"
+                "> > [broken](from-nested-quote.md) `\n\n"
+                "> # Quoted heading `\n"
+                "[broken](from-after-quoted-heading.md) `\n\n"
+                "Before rule `\n"
+                "***\n"
+                "[broken](from-thematic-break.md) `\n\n"
+                "Setext heading `\n"
+                "===\n"
+                "[broken](from-setext.md) `\n\n"
+                "Before fence `\n"
+                "```\n"
+                "code\n"
+                "```\n"
+                "[broken](from-fence.md) `\n\n"
+                "Before comment `\n"
+                "<!-- comment ` -->\n"
+                "[broken](from-html-comment.md) `\n\n"
+                "| Header ` | Other |\n"
+                "| --- | --- |\n"
+                "| stray ` | [broken](from-table-cell.md) ` |\n"
+                "| [broken](from-table-row.md) ` | `[code](ignored-table-code.md)` |\n\n"
+                "Single paragraph `[code](\n"
+                "ignored-para.md)` and [ok](ok.md) and [real](after-para-code.md).\n\n"
+                "Non-interrupting number `[code](\n"
+                "2. ignored-num.md)` in same paragraph.\n\n"
+                "Non-interrupting empty marker `[code](\n"
+                "*\n"
+                "ignored-empty-bullet.md)` in same paragraph.\n\n"
+                "> Quoted paragraph `[code](\n"
+                "> ignored-quote-code.md)`.\n\n"
+                "- List paragraph `[code](\n"
+                "  ignored-list-code.md)`.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                broken_local_links([page], root),
+                [
+                    "README.md: from-heading.md",
+                    "README.md: from-bullet-list.md",
+                    "README.md: from-ordered-list.md",
+                    "README.md: from-nested-list.md",
+                    "README.md: from-enter-quote.md",
+                    "README.md: from-nested-quote.md",
+                    "README.md: from-after-quoted-heading.md",
+                    "README.md: from-thematic-break.md",
+                    "README.md: from-setext.md",
+                    "README.md: from-fence.md",
+                    "README.md: from-html-comment.md",
+                    "README.md: from-table-cell.md",
+                    "README.md: from-table-row.md",
+                    "README.md: after-para-code.md",
+                ],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

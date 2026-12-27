@@ -345,60 +345,371 @@ def markdown_pages(root=ROOT):
                       if not any(part.startswith('.') and part != '.github' for part in p.relative_to(root).parts))
 
 
-_BLOCKQUOTE_PREFIX = re.compile(r' {0,3}> ?')
-_OPENING_FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
-_PARAGRAPH_BREAK = re.compile(r'(\n(?:[ \t]*>)*[ \t]*\n)')
 # RFC 3986 URI schemes are 2+ characters in practice; requiring at least two characters
 # prevents Windows drive paths such as "C:/secret.txt" from being skipped as schemes.
 _URI_SCHEME = re.compile(r'^([A-Za-z][A-Za-z0-9+.-]+):')
 _WINDOWS_DRIVE_PATH = re.compile(r'^[A-Za-z]:')
 _FILE_URI = re.compile(r'^file:', re.I)
 
+_ATX_HEADING = re.compile(r'#{1,6}(?:[ \t]|$)')
+_THEMATIC_BREAK = re.compile(r'(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$')
+_SETEXT_UNDERLINE = re.compile(r'(?:=+|-+)[ \t]*$')
+_OPENING_FENCE = re.compile(r'(`{3,}|~{3,})(.*)$')
+_BULLET_MARKER = re.compile(r'([-+*])(?:([ \t]+)|$)')
+_ORDERED_MARKER = re.compile(r'(\d{1,9})([.)])(?:([ \t]+)|$)')
+_TABLE_DELIMITER_ROW = re.compile(
+    r'\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$'
+)
+_HTML_BLOCK_OPENERS = (
+    (1, re.compile(r'<(?:pre|script|style|textarea)(?:[ \t>]|$)', re.I),
+        re.compile(r'</(?:pre|script|style|textarea)>', re.I)),
+    (2, re.compile(r'<!--'), re.compile(r'-->')),
+    (3, re.compile(r'<\?'), re.compile(r'\?>')),
+    (4, re.compile(r'<![A-Za-z]'), re.compile(r'>')),
+    (5, re.compile(r'<!\[CDATA\['), re.compile(r'\]\]>')),
+    (6, re.compile(
+        r'</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|'
+        r'col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|'
+        r'footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|'
+        r'legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|'
+        r'search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)'
+        r'(?:[ \t]|/?>|$)',
+        re.I,
+    ), None),
+)
 
-def _strip_fenced_code_blocks(text: str) -> str:
-    """Replace CommonMark fenced code blocks with blank lines."""
-    out: list[str] = []
-    fence_char = ''
-    fence_len = 0
-    fence_bq = 0
-    for line in text.replace('\r\n', '\n').replace('\r', '\n').split('\n'):
-        if fence_char:
-            rest = line
-            depth = 0
-            while depth < fence_bq and (m := _BLOCKQUOTE_PREFIX.match(rest)):
-                depth += 1
-                rest = rest[m.end():]
-            if depth < fence_bq:
-                fence_char = ''
-                fence_len = 0
-                fence_bq = 0
+
+def _measure_indent(text: str, col: int) -> tuple[int, int]:
+    """Return (indent_columns, index_of_first_non_ws) starting at column ``col``."""
+    indent = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == ' ':
+            indent += 1
+            col += 1
+            i += 1
+        elif ch == '\t':
+            step = 4 - (col % 4)
+            indent += step
+            col += step
+            i += 1
+        else:
+            break
+    return indent, i
+
+
+def _consume_columns(text: str, col: int, count: int) -> tuple[str, int]:
+    """Consume ``count`` leading whitespace columns from ``text`` starting at ``col``."""
+    i = 0
+    n = len(text)
+    remaining = count
+    while i < n and remaining > 0:
+        ch = text[i]
+        if ch == ' ':
+            remaining -= 1
+            col += 1
+            i += 1
+        elif ch == '\t':
+            step = 4 - (col % 4)
+            if step <= remaining:
+                remaining -= step
+                col += step
+                i += 1
             else:
-                if re.match(rf' {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$', rest):
-                    fence_char = ''
-                    fence_len = 0
-                    fence_bq = 0
-                out.append('')
+                leftover = step - remaining
+                col += remaining
+                return (' ' * leftover) + text[i + 1:], col
+        else:
+            break
+    return text[i:], col
+
+
+def _is_escaped_at(text: str, idx: int) -> bool:
+    """Return True if ``text[idx]`` is preceded by an odd number of backslashes."""
+    backslashes = 0
+    b = idx - 1
+    while b >= 0 and text[b] == '\\':
+        backslashes += 1
+        b -= 1
+    return backslashes % 2 == 1
+
+
+def _split_table_cells(line: str) -> list[str]:
+    """Split a GFM table row into cells on unescaped pipe characters."""
+    s = line.strip(' \t')
+    if s.startswith('|'):
+        s = s[1:]
+    if s.endswith('|') and not _is_escaped_at(s, len(s) - 1):
+        s = s[:-1]
+    cells: list[str] = []
+    start = 0
+    for i, ch in enumerate(s):
+        if ch == '|' and not _is_escaped_at(s, i):
+            cells.append(s[start:i])
+            start = i + 1
+    cells.append(s[start:])
+    return cells
+
+
+def _iter_inline_blocks(text: str):
+    """Yield CommonMark inline-content blocks with code and HTML blocks stripped."""
+    containers: list[list] = []
+    leaf: list | None = None
+
+    def flush_leaf():
+        nonlocal leaf
+        if leaf is not None and leaf[0] == 'paragraph':
+            yield '\n'.join(leaf[1])
+        leaf = None
+
+    for raw_line in text.replace('\r\n', '\n').replace('\r', '\n').split('\n'):
+        rest = raw_line
+        col = 0
+        matched = 0
+
+        # Match open container blocks (blockquotes and list items).
+        for frame in containers:
+            indent, non_ws = _measure_indent(rest, col)
+            is_blank = non_ws == len(rest)
+            if frame[0] == 'bq':
+                if indent <= 3 and not is_blank and rest[non_ws] == '>':
+                    rest = rest[non_ws + 1:]
+                    col += indent + 1
+                    if rest and rest[0] in (' ', '\t'):
+                        rest, col = _consume_columns(rest, col, 1)
+                    matched += 1
+                else:
+                    break
+            else:
+                req_indent = frame[2]
+                if is_blank:
+                    if not frame[3]:
+                        break
+                    rest, col = _consume_columns(rest, col, min(indent, req_indent))
+                    matched += 1
+                elif indent >= req_indent:
+                    rest, col = _consume_columns(rest, col, req_indent)
+                    matched += 1
+                else:
+                    break
+
+        indent, non_ws = _measure_indent(rest, col)
+        is_blank = non_ws == len(rest)
+
+        # Continue or close active non-paragraph leaf blocks.
+        if leaf is not None and leaf[0] == 'fence':
+            if matched == len(containers):
+                fence_char, fence_len = leaf[1], leaf[2]
+                if (
+                    indent <= 3
+                    and not is_blank
+                    and re.match(rf'{re.escape(fence_char)}{{{fence_len},}}[ \t]*$', rest[non_ws:])
+                ):
+                    leaf = None
                 continue
-        bq = 0
-        rest = line
-        while m := _BLOCKQUOTE_PREFIX.match(rest):
-            bq += 1
-            rest = rest[m.end():]
-        opening = _OPENING_FENCE.match(rest)
-        if opening:
-            marker, info = opening.groups()
-            if marker[0] != '`' or '`' not in info:
-                fence_char = marker[0]
-                fence_len = len(marker)
-                fence_bq = bq
-                out.append('')
+            leaf = None
+            containers = containers[:matched]
+        elif leaf is not None and leaf[0] == 'html':
+            if matched == len(containers):
+                html_type, end_re = leaf[1], leaf[2]
+                if html_type == 6:
+                    if is_blank:
+                        leaf = None
+                    continue
+                if end_re is not None and end_re.search(rest):
+                    leaf = None
                 continue
-        out.append(line)
-    return '\n'.join(out)
+            leaf = None
+            containers = containers[:matched]
+        elif leaf is not None and leaf[0] == 'indented_code':
+            if matched == len(containers) and (is_blank or indent >= 4):
+                continue
+            leaf = None
+            containers = containers[:matched]
+
+        if is_blank:
+            yield from flush_leaf()
+            containers = containers[:matched]
+            continue
+
+        if leaf is not None and leaf[0] == 'table' and matched < len(containers):
+            leaf = None
+            containers = containers[:matched]
+
+        # Setext heading underline or GFM table delimiter row (exact container match only).
+        if leaf is not None and leaf[0] == 'paragraph' and matched == len(containers) and indent <= 3:
+            content = rest[non_ws:]
+            if _SETEXT_UNDERLINE.match(content):
+                yield from flush_leaf()
+                continue
+            if '|' in content and _TABLE_DELIMITER_ROW.match(content):
+                header_line = leaf[1][-1]
+                delim_cols = len(_split_table_cells(content))
+                header_cells = _split_table_cells(header_line)
+                if len(header_cells) == delim_cols and (len(leaf[1]) == 1 or '|' in header_line):
+                    if len(leaf[1]) > 1:
+                        yield '\n'.join(leaf[1][:-1])
+                    for cell in header_cells:
+                        yield cell
+                    leaf = ['table']
+                    continue
+
+        # Open new containers or interrupting leaf blocks.
+        consumed_line = False
+        had_nonempty_block = False
+        while True:
+            indent, non_ws = _measure_indent(rest, col)
+            if non_ws == len(rest):
+                consumed_line = True
+                break
+            content = rest[non_ws:]
+            in_paragraph = leaf is not None and leaf[0] == 'paragraph'
+
+            if indent <= 3 and content[0] == '>':
+                yield from flush_leaf()
+                containers = containers[:matched]
+                rest = content[1:]
+                col += indent + 1
+                if rest and rest[0] in (' ', '\t'):
+                    rest, col = _consume_columns(rest, col, 1)
+                containers.append(['bq'])
+                matched = len(containers)
+                continue
+
+            if indent <= 3 and _THEMATIC_BREAK.match(content):
+                yield from flush_leaf()
+                containers = containers[:matched]
+                consumed_line = True
+                had_nonempty_block = True
+                break
+
+            if indent <= 3:
+                marker_match = _BULLET_MARKER.match(content)
+                is_ordered = False
+                if marker_match:
+                    marker_kind = marker_match.group(1)
+                    marker_len = 1
+                    start_num = None
+                    after_ws_idx = marker_match.end()
+                else:
+                    marker_match = _ORDERED_MARKER.match(content)
+                    if marker_match:
+                        is_ordered = True
+                        start_num = int(marker_match.group(1))
+                        marker_kind = marker_match.group(2)
+                        marker_len = len(marker_match.group(1)) + 1
+                        after_ws_idx = marker_match.end()
+
+                if marker_match:
+                    after_marker = content[marker_len:]
+                    is_empty_item = (after_ws_idx == len(content)) or (content[after_ws_idx:].strip(' \t') == '')
+                    is_sibling_list = (
+                        matched < len(containers)
+                        and containers[matched][0] == 'list'
+                        and containers[matched][1] == marker_kind
+                    )
+                    can_open_list = (
+                        not in_paragraph
+                        or is_sibling_list
+                        or (not is_empty_item and (not is_ordered or start_num == 1))
+                    )
+                    if can_open_list:
+                        yield from flush_leaf()
+                        containers = containers[:matched]
+                        after_col = col + indent + marker_len
+                        if is_empty_item:
+                            content_indent = indent + marker_len + 1
+                            rest = ''
+                            col = after_col + 1
+                        else:
+                            ws_cols, _ = _measure_indent(after_marker, after_col)
+                            if ws_cols >= 5:
+                                content_indent = indent + marker_len + 1
+                                rest, col = _consume_columns(after_marker, after_col, 1)
+                            else:
+                                content_indent = indent + marker_len + ws_cols
+                                rest = content[after_ws_idx:]
+                                col = after_col + ws_cols
+                        containers.append(['list', marker_kind, content_indent, not is_empty_item])
+                        matched = len(containers)
+                        if is_empty_item:
+                            consumed_line = True
+                            break
+                        continue
+
+            if indent <= 3 and _ATX_HEADING.match(content):
+                yield from flush_leaf()
+                containers = containers[:matched]
+                yield content
+                consumed_line = True
+                had_nonempty_block = True
+                break
+
+            if indent <= 3:
+                fence_match = _OPENING_FENCE.match(content)
+                if fence_match:
+                    marker, info = fence_match.groups()
+                    if marker[0] != '`' or '`' not in info:
+                        yield from flush_leaf()
+                        containers = containers[:matched]
+                        leaf = ['fence', marker[0], len(marker)]
+                        consumed_line = True
+                        had_nonempty_block = True
+                        break
+
+            if indent <= 3:
+                html_matched = False
+                for html_type, start_re, end_re in _HTML_BLOCK_OPENERS:
+                    if start_re.match(content):
+                        yield from flush_leaf()
+                        containers = containers[:matched]
+                        if end_re is None or not end_re.search(content):
+                            leaf = ['html', html_type, end_re]
+                        html_matched = True
+                        break
+                if html_matched:
+                    consumed_line = True
+                    had_nonempty_block = True
+                    break
+
+            if leaf is None and indent >= 4:
+                containers = containers[:matched]
+                leaf = ['indented_code']
+                consumed_line = True
+                had_nonempty_block = True
+                break
+
+            break
+
+        if consumed_line:
+            if had_nonempty_block:
+                for frame in containers:
+                    if frame[0] == 'list':
+                        frame[3] = True
+            continue
+
+        if leaf is not None and leaf[0] == 'table':
+            for cell in _split_table_cells(rest):
+                yield cell
+            continue
+
+        if leaf is not None and leaf[0] == 'paragraph':
+            leaf[1].append(rest)
+        else:
+            containers = containers[:matched]
+            leaf = ['paragraph', [rest]]
+
+        for frame in containers:
+            if frame[0] == 'list':
+                frame[3] = True
+
+    yield from flush_leaf()
 
 
 def _strip_inline_code_in_paragraph(text: str) -> str:
-    """Replace CommonMark inline code spans in a single paragraph with spaces."""
+    """Replace CommonMark inline code spans in a single block with a non-whitespace token."""
     out: list[str] = []
     i = 0
     n = len(text)
@@ -430,7 +741,7 @@ def _strip_inline_code_in_paragraph(text: str) -> str:
             else:
                 j += 1
         if close_end != -1:
-            out.append(' ')
+            out.append('x')
             i = close_end
         else:
             out.append(text[i:end])
@@ -439,12 +750,10 @@ def _strip_inline_code_in_paragraph(text: str) -> str:
 
 
 def _strip_markdown_code(text: str) -> str:
-    """Strip CommonMark fenced code blocks and inline code spans before link extraction."""
-    unfenced = _strip_fenced_code_blocks(text)
-    parts = _PARAGRAPH_BREAK.split(unfenced)
-    return ''.join(
-        part if index % 2 == 1 else _strip_inline_code_in_paragraph(part)
-        for index, part in enumerate(parts)
+    """Strip CommonMark code blocks, HTML blocks, and inline code spans per block."""
+    return '\n\n'.join(
+        _strip_inline_code_in_paragraph(block)
+        for block in _iter_inline_blocks(text)
     )
 
 
@@ -469,11 +778,21 @@ def _consume_link_closing(text: str, idx: int, allow_title: bool) -> int:
     if m < n and text[m] == ')':
         return m + 1
     if allow_title and m > idx and m < n and text[m] in ('"', "'", '('):
-        close_q = ')' if text[m] == '(' else text[m]
+        open_q = text[m]
+        close_q = ')' if open_q == '(' else open_q
         m += 1
-        while m < n and text[m] != close_q and text[m] != '\n':
+        while m < n and text[m] != close_q:
             if text[m] == '\\' and m + 1 < n and text[m + 1] != '\n':
                 m += 2
+            elif open_q == '(' and text[m] == '(':
+                return -1
+            elif text[m] == '\n':
+                next_idx = m + 1
+                while next_idx < n and text[next_idx] in (' ', '\t'):
+                    next_idx += 1
+                if next_idx >= n or text[next_idx] == '\n':
+                    return -1
+                m = next_idx
             else:
                 m += 1
         if m < n and text[m] == close_q:
@@ -491,12 +810,7 @@ def _iter_link_targets(text: str):
         pos = text.find('](', i)
         if pos == -1:
             break
-        backslashes = 0
-        b = pos - 1
-        while b >= 0 and text[b] == '\\':
-            backslashes += 1
-            b -= 1
-        if backslashes % 2 == 1:
+        if _is_escaped_at(text, pos):
             i = pos + 2
             continue
         j = _skip_link_ws(text, pos + 2)
@@ -505,7 +819,7 @@ def _iter_link_targets(text: str):
             continue
         if text[j] == '<':
             k = j + 1
-            while k < n and text[k] not in ('>', '\n'):
+            while k < n and text[k] not in ('<', '>', '\n'):
                 if text[k] == '\\' and k + 1 < n and text[k + 1] != '\n':
                     k += 2
                 else:
@@ -534,7 +848,7 @@ def _iter_link_targets(text: str):
                 depth -= 1
             k += 1
         target = text[j:k]
-        after = _consume_link_closing(text, k, allow_title=True)
+        after = _consume_link_closing(text, k, allow_title=True) if depth == 0 else -1
         if after != -1:
             if target:
                 yield target
