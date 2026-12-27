@@ -370,6 +370,8 @@ def leads_somewhere(target, page, root):
     scheme = URI_SCHEME.match(target)
     if scheme:  # "file:" and a drive such as "C:" are on the reader's own disk, every other scheme is not local
         return len(scheme[1]) > 1 and scheme[1].lower() != 'file'
+    if target.startswith('//'):  # "//example.org/guide" is a web link too, it only leaves out "https:"
+        return True
     path = unquote(re.split('[?#]', target)[0])  # empty for a link within the page, which leads to the page's own folder
     try:
         # A browser resolves ".." before it asks for the file, so climbing out of the repository and back in does not work.

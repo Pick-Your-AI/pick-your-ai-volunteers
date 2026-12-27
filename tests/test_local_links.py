@@ -79,7 +79,8 @@ class LocalLinkCheckTest(unittest.TestCase):
             (Path(tmp) / "docs" / "note (1).md").write_text("# Note\n", encoding="utf-8")
             page.write_text(
                 '[a](<docs/note (1).md>) [b](docs/note%20(1).md "Title") [c](./docs/../docs/note%20\\(1\\).md?plain=1#L3) [d](docs/)\n'
-                "[mail](mailto:ops@example.org) [phone](tel:+15550100) [web](HTTPS://example.invalid/a_(b)) [here](?plain=1#L3)\n",
+                "[mail](mailto:ops@example.org) [phone](tel:+15550100) [web](HTTPS://example.invalid/a_(b)) [web](//example.invalid/guide) "
+                "[here](?plain=1#L3)\n",
                 encoding="utf-8")
             self.assertEqual(broken_local_links([page], Path(tmp)), [])
 
@@ -94,7 +95,7 @@ class LocalLinkCheckTest(unittest.TestCase):
                 "../../outside.txt", "../../repo-evil/x.txt",
                 "../../repo/README.md", "../../REPO/README.md",  # out and back in: only works in a folder called "repo"
                 "%2e%2e/%2E%2E/outside.txt", "..%2f..%2Foutside.txt",
-                f"{Path(tmp).as_posix()}/outside.txt", f"{root.as_posix()}/README.md", "//example.org/../README.md",
+                f"{Path(tmp).as_posix()}/outside.txt", f"{root.as_posix()}/README.md",
                 "C:/../../README.md", "c:/../guide.md", "file:///../../README.md", "FILE:/../guide.md",
                 "gone%00.md", "x" * 300,  # names no file can have
             ]
